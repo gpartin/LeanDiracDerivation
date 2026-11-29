@@ -1,0 +1,36 @@
+{
+  "stage": "V4-002",
+  "status": "TANGENT_CACHE_CONSISTENCY",
+  "action_configuration": {
+    "link_source": "joint_face_laplacian_plus_frame_oscillator",
+    "scale": 1.0,
+    "spacetime_scale": 0.01662049861495845,
+    "parallel_matched_scale": 1.0,
+    "parallel_potential_scale": 1.0
+  },
+  "rows": [
+    {
+      "block": "previous",
+      "native_image_norm": 3105.075695336785,
+      "cached_image_norm": 3105.075695336785,
+      "absolute_error": 8.58256402788584e-13,
+      "relative_error": 2.764043414714549e-16
+    },
+    {
+      "block": "current",
+      "native_image_norm": 6197.0838338278,
+      "cached_image_norm": 6197.0838338278,
+      "absolute_error": 2.1740961173167607e-12,
+      "relative_error": 3.5082567472285917e-16
+    },
+    {
+      "block": "following",
+      "native_image_norm": 3105.149330282413,
+      "cached_image_norm": 3105.149330282413,
+      "absolute_error": 9.042288404016404e-13,
+      "relative_error": 2.9120301287390935e-16
+    }
+  ],
+  "maximum_relative_error": 3.5082567472285917e-16,
+  "verdict": "TANGENT_CACHE_MATCHES_ACTION"
+}

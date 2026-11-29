@@ -68,3 +68,24 @@ expected final marker is:
 ```text
 V4_V36_INTEGRATION_VERIFICATION_PASS
 ```
+
+### V4-002 V3.6 stability revalidation
+
+The current V4-002 evidence is intentionally an OPEN gate. From
+`experiments/v4_localized_electron`, run:
+
+```bash
+python v36_b1_stage_gate.py
+```
+
+The script reproduces `V4_002_V36_B1_LINEAR_STABILITY_OPEN` and exits nonzero
+because the acceptance gate fails. To regenerate the two exact DEL caches
+before replaying the recorded tests:
+
+```bash
+python v4_rebuild_moving_tangent.py --normalization v36-b1 --dt 0.00390625 --rest-cache v4_moving_rest_seed.npz --output v4_002_exact_v36_b1/tangent_blocks.npz
+python v4_rebuild_moving_tangent.py --normalization v36-b1 --dt 0.001953125 --rest-cache v4_moving_rest_seed.npz --output v4_002_exact_v36_b1_dt_half/tangent_blocks.npz
+```
+
+The full protocol and RCA are in `V4_002_V36_B1_PREFLIGHT.md` and
+`V4_002_V36_B1_RCA.md`. Historical `B=1197` artifacts are separate controls.

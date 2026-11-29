@@ -1,0 +1,1377 @@
+{
+  "stage": "V4-002",
+  "status": "PHYSICAL_SECTOR_REACHABILITY_AUDIT",
+  "action_module": "v36_b1_live_clifford_action.py",
+  "action_module_sha256": "cff01f99a6f6ef9d28b1f3d9bf30fa88cb95af665bf3de71b1ec9b14e1185ec2",
+  "chi_scale_source": null,
+  "chi_scales": {
+    "plus": {
+      "real": 0.0,
+      "imag": 0.0
+    },
+    "minus": {
+      "real": 0.0,
+      "imag": 0.0
+    }
+  },
+  "action_configuration": {
+    "link_source": "joint_face_laplacian_plus_frame_oscillator",
+    "action_scale": 1.0,
+    "spacetime_scale": 0.0166204986149584,
+    "parallel_matched_scale": 1.0,
+    "parallel_clock_potential_scale": 1.0
+  },
+  "tangent_cache": "tangent_blocks.npz",
+  "tangent_cache_sha256": "698b36179cbc3b8f9812dfe508864987651d031bed16443303fb7995948deff3",
+  "rest_cache": "v4_moving_rest_seed.npz",
+  "rest_cache_sha256": "6cbdb7af4853b703d96f2634cbab8e7ae8ee7d22e828c5bccfa42de6e22dedb3",
+  "dt": 0.00390625,
+  "cycles": 10.0,
+  "steps": 847,
+  "case_count": 16,
+  "cases": [
+    {
+      "flavor": "plus",
+      "axis": "x",
+      "axis_index": 0,
+      "sign": -1,
+      "momentum": [
+        -0.35,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "x",
+      "axis_index": 0,
+      "sign": 1,
+      "momentum": [
+        0.35,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "y",
+      "axis_index": 1,
+      "sign": -1,
+      "momentum": [
+        0.0,
+        -0.35,
+        0.0
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "y",
+      "axis_index": 1,
+      "sign": 1,
+      "momentum": [
+        0.0,
+        0.35,
+        0.0
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "z",
+      "axis_index": 2,
+      "sign": -1,
+      "momentum": [
+        0.0,
+        0.0,
+        -0.35
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "z",
+      "axis_index": 2,
+      "sign": 1,
+      "momentum": [
+        0.0,
+        0.0,
+        0.35
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "diagonal",
+      "axis_index": 3,
+      "sign": -1,
+      "momentum": [
+        -0.20207259421636903,
+        -0.20207259421636903,
+        -0.20207259421636903
+      ]
+    },
+    {
+      "flavor": "plus",
+      "axis": "diagonal",
+      "axis_index": 3,
+      "sign": 1,
+      "momentum": [
+        0.20207259421636903,
+        0.20207259421636903,
+        0.20207259421636903
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "x",
+      "axis_index": 0,
+      "sign": -1,
+      "momentum": [
+        -0.35,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "x",
+      "axis_index": 0,
+      "sign": 1,
+      "momentum": [
+        0.35,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "y",
+      "axis_index": 1,
+      "sign": -1,
+      "momentum": [
+        0.0,
+        -0.35,
+        0.0
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "y",
+      "axis_index": 1,
+      "sign": 1,
+      "momentum": [
+        0.0,
+        0.35,
+        0.0
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "z",
+      "axis_index": 2,
+      "sign": -1,
+      "momentum": [
+        0.0,
+        0.0,
+        -0.35
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "z",
+      "axis_index": 2,
+      "sign": 1,
+      "momentum": [
+        0.0,
+        0.0,
+        0.35
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "diagonal",
+      "axis_index": 3,
+      "sign": -1,
+      "momentum": [
+        -0.20207259421636903,
+        -0.20207259421636903,
+        -0.20207259421636903
+      ]
+    },
+    {
+      "flavor": "minus",
+      "axis": "diagonal",
+      "axis_index": 3,
+      "sign": 1,
+      "momentum": [
+        0.20207259421636903,
+        0.20207259421636903,
+        0.20207259421636903
+      ]
+    }
+  ],
+  "initial_real_phase_space_rank": 32,
+  "one_step_dirac_sector_leakage": 0.00046444433571436186,
+  "first_departure": {
+    "rows": [
+      {
+        "flavor": "plus",
+        "axis": "x",
+        "sign": -1,
+        "relative_configuration_error": 0.0008049538561350053,
+        "field_power_fractions": {
+          "Psi": 0.966335687056583,
+          "chi": 0.03366431294341692
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.058861740078893124,
+          "surroundings": 0.9411382599211069
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.4883240696148005,
+          "toward_chi_ray_in_plane": 0.4670640184444249,
+          "outside_local_Psi_chi_plane": 0.044611911940774636
+        },
+        "maximum_departure_site": [
+          3,
+          2,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "x",
+        "sign": 1,
+        "relative_configuration_error": 0.0007153086452091078,
+        "field_power_fractions": {
+          "Psi": 0.9507999478320543,
+          "chi": 0.049200052167945665
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.05945570141977754,
+          "surroundings": 0.9405442985802226
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.5034030671289023,
+          "toward_chi_ray_in_plane": 0.44936482254894966,
+          "outside_local_Psi_chi_plane": 0.04723211032214818
+        },
+        "maximum_departure_site": [
+          2,
+          1,
+          3
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "y",
+        "sign": -1,
+        "relative_configuration_error": 0.0007642286220384449,
+        "field_power_fractions": {
+          "Psi": 0.9664731837061671,
+          "chi": 0.03352681629383293
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.05245406102521524,
+          "surroundings": 0.9475459389747847
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.50811338770715,
+          "toward_chi_ray_in_plane": 0.4421648156976917,
+          "outside_local_Psi_chi_plane": 0.04972179659515812
+        },
+        "maximum_departure_site": [
+          3,
+          1,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "y",
+        "sign": 1,
+        "relative_configuration_error": 0.0007757684040843118,
+        "field_power_fractions": {
+          "Psi": 0.953748372979392,
+          "chi": 0.04625162702060792
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.056209611735067305,
+          "surroundings": 0.9437903882649327
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.47468083194472205,
+          "toward_chi_ray_in_plane": 0.4723887601066623,
+          "outside_local_Psi_chi_plane": 0.05293040794861544
+        },
+        "maximum_departure_site": [
+          2,
+          3,
+          2
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "z",
+        "sign": -1,
+        "relative_configuration_error": 0.0007707913124044744,
+        "field_power_fractions": {
+          "Psi": 0.9635956273138768,
+          "chi": 0.03640437268612326
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.054321629015021654,
+          "surroundings": 0.9456783709849784
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.5191132338494002,
+          "toward_chi_ray_in_plane": 0.43016701461707957,
+          "outside_local_Psi_chi_plane": 0.050719751533520076
+        },
+        "maximum_departure_site": [
+          2,
+          3,
+          2
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "z",
+        "sign": 1,
+        "relative_configuration_error": 0.0007608834346239289,
+        "field_power_fractions": {
+          "Psi": 0.9573070904697858,
+          "chi": 0.04269290953021418
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.05714150825103536,
+          "surroundings": 0.9428584917489646
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.4623246371450295,
+          "toward_chi_ray_in_plane": 0.48896578727947165,
+          "outside_local_Psi_chi_plane": 0.04870957557549875
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "diagonal",
+        "sign": -1,
+        "relative_configuration_error": 0.0007998569002101264,
+        "field_power_fractions": {
+          "Psi": 0.9692920144803711,
+          "chi": 0.030707985519628916
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.05819399794046533,
+          "surroundings": 0.9418060020595347
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.49417035319212776,
+          "toward_chi_ray_in_plane": 0.4611300927780738,
+          "outside_local_Psi_chi_plane": 0.044699554029798326
+        },
+        "maximum_departure_site": [
+          3,
+          1,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "plus",
+        "axis": "diagonal",
+        "sign": 1,
+        "relative_configuration_error": 0.0007458554820055551,
+        "field_power_fractions": {
+          "Psi": 0.9491425475526561,
+          "chi": 0.050857452447343784
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.061972690978293284,
+          "surroundings": 0.9380273090217067
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.44954403490205436,
+          "toward_chi_ray_in_plane": 0.5027941217082075,
+          "outside_local_Psi_chi_plane": 0.04766184338973813
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "x",
+        "sign": -1,
+        "relative_configuration_error": 0.0008845096880626683,
+        "field_power_fractions": {
+          "Psi": 0.9525780802257607,
+          "chi": 0.047421919774239256
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.041298859964697066,
+          "surroundings": 0.9587011400353028
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.44716888789965836,
+          "toward_chi_ray_in_plane": 0.48068419798216133,
+          "outside_local_Psi_chi_plane": 0.07214691411818028
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "x",
+        "sign": 1,
+        "relative_configuration_error": 0.0009449549027880221,
+        "field_power_fractions": {
+          "Psi": 0.9583827663776365,
+          "chi": 0.041617233622363504
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04792339273774189,
+          "surroundings": 0.9520766072622582
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.5207216570597968,
+          "toward_chi_ray_in_plane": 0.4253448210792293,
+          "outside_local_Psi_chi_plane": 0.05393352186097383
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "y",
+        "sign": -1,
+        "relative_configuration_error": 0.0008201449573089808,
+        "field_power_fractions": {
+          "Psi": 0.9573239682942721,
+          "chi": 0.0426760317057279
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04211526361764724,
+          "surroundings": 0.9578847363823527
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.4903393348588339,
+          "toward_chi_ray_in_plane": 0.44174103175218654,
+          "outside_local_Psi_chi_plane": 0.06791963338897954
+        },
+        "maximum_departure_site": [
+          3,
+          1,
+          2
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "y",
+        "sign": 1,
+        "relative_configuration_error": 0.0009254106113866733,
+        "field_power_fractions": {
+          "Psi": 0.9527210966270806,
+          "chi": 0.0472789033729194
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04445346625570492,
+          "surroundings": 0.9555465337442951
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.51804048229202,
+          "toward_chi_ray_in_plane": 0.42093202174152056,
+          "outside_local_Psi_chi_plane": 0.061027495966459344
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "z",
+        "sign": -1,
+        "relative_configuration_error": 0.0008883630235369729,
+        "field_power_fractions": {
+          "Psi": 0.9612671353448782,
+          "chi": 0.03873286465512177
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04330959459642392,
+          "surroundings": 0.9566904054035761
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.5091012534623276,
+          "toward_chi_ray_in_plane": 0.42819299192222365,
+          "outside_local_Psi_chi_plane": 0.06270575461544871
+        },
+        "maximum_departure_site": [
+          2,
+          1,
+          3
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "z",
+        "sign": 1,
+        "relative_configuration_error": 0.0008439769359358239,
+        "field_power_fractions": {
+          "Psi": 0.9507448019795829,
+          "chi": 0.04925519802041711
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04453564800244012,
+          "surroundings": 0.9554643519975599
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.4574469697960152,
+          "toward_chi_ray_in_plane": 0.4805278153007981,
+          "outside_local_Psi_chi_plane": 0.06202521490318638
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "diagonal",
+        "sign": -1,
+        "relative_configuration_error": 0.0008514535556945736,
+        "field_power_fractions": {
+          "Psi": 0.9580435199847989,
+          "chi": 0.04195648001520117
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.04073168485772183,
+          "surroundings": 0.9592683151422782
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.49141834994033706,
+          "toward_chi_ray_in_plane": 0.43758519755936953,
+          "outside_local_Psi_chi_plane": 0.07099645250029316
+        },
+        "maximum_departure_site": [
+          3,
+          1,
+          2
+        ],
+        "maximum_site_is_carrier": false
+      },
+      {
+        "flavor": "minus",
+        "axis": "diagonal",
+        "sign": 1,
+        "relative_configuration_error": 0.0009193036067918218,
+        "field_power_fractions": {
+          "Psi": 0.9525355336147051,
+          "chi": 0.047464466385294876
+        },
+        "location_power_fractions": {
+          "eight_carrier_sites": 0.046717532201090456,
+          "surroundings": 0.9532824677989096
+        },
+        "carrier_Psi_local_frame_power_fractions": {
+          "along_Psi_ray_amplitude_phase": 0.5211662731326738,
+          "toward_chi_ray_in_plane": 0.4227746401481619,
+          "outside_local_Psi_chi_plane": 0.056059086719164236
+        },
+        "maximum_departure_site": [
+          2,
+          0,
+          1
+        ],
+        "maximum_site_is_carrier": false
+      }
+    ],
+    "worst_case": {
+      "flavor": "minus",
+      "axis": "x",
+      "sign": 1,
+      "relative_configuration_error": 0.0009449549027880221,
+      "field_power_fractions": {
+        "Psi": 0.9583827663776365,
+        "chi": 0.041617233622363504
+      },
+      "location_power_fractions": {
+        "eight_carrier_sites": 0.04792339273774189,
+        "surroundings": 0.9520766072622582
+      },
+      "carrier_Psi_local_frame_power_fractions": {
+        "along_Psi_ray_amplitude_phase": 0.5207216570597968,
+        "toward_chi_ray_in_plane": 0.4253448210792293,
+        "outside_local_Psi_chi_plane": 0.05393352186097383
+      },
+      "maximum_departure_site": [
+        2,
+        0,
+        1
+      ],
+      "maximum_site_is_carrier": false
+    },
+    "interpretation": "Residual after one unrestricted native update and one common phase alignment. Local-frame fractions decompose the Psi residual on the eight occupied sites into its rest Psi ray, the in-plane chi companion, and the remaining C3 direction."
+  },
+  "maximum_phase_aligned_relative_error": 111.57843643026398,
+  "maximum_phase_space_norm_ratio": 111.66751713214545,
+  "final_minimum_phase_space_norm_ratio": 45.67111816457057,
+  "observed_maximum_envelope_growth_rate_per_unit_time": 1.4252356788247935,
+  "physical_launches_exhibit_material_growth": true,
+  "samples": [
+    {
+      "step": 0,
+      "cycles": 0.0,
+      "maximum_phase_aligned_relative_error": 3.0138597783407706e-16,
+      "maximum_norm_ratio": 1.0,
+      "minimum_norm_ratio": 0.9999999999999999,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.8467194385836777e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.8848911098019524e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.4156890112027934e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.4037943868560546e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.4304365474288044e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.4002103677198844e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 2.3425191749415036e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 2.386902178402523e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 2.5239736740847463e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 2.5062781270747426e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 2.1354223630797458e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 2.1646536893891766e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 2.184059036218239e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 2.2679141044432016e-16,
+          "phase_space_norm_ratio": 1.0
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 2.9976330455785373e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 3.0138597783407706e-16,
+          "phase_space_norm_ratio": 0.9999999999999999
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "cycles": 0.011812280932601607,
+      "maximum_phase_aligned_relative_error": 0.0006699849806564468,
+      "maximum_norm_ratio": 1.0002978890967882,
+      "minimum_norm_ratio": 1.0002182027153037,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0005712011484823934,
+          "phase_space_norm_ratio": 1.0002820397904675
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0005086077110205781,
+          "phase_space_norm_ratio": 1.0002378918635058
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0005413353602531318,
+          "phase_space_norm_ratio": 1.0002699967592914
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0005499694616123093,
+          "phase_space_norm_ratio": 1.00025453384487
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0005475421314645009,
+          "phase_space_norm_ratio": 1.0002630039430758
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0005408161152792812,
+          "phase_space_norm_ratio": 1.000265688760889
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0005703864310994625,
+          "phase_space_norm_ratio": 1.000289167538779
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0005335386473400933,
+          "phase_space_norm_ratio": 1.0002543955980092
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0006257621911378198,
+          "phase_space_norm_ratio": 1.0002537006981347
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0006699849806564468,
+          "phase_space_norm_ratio": 1.0002978890967882
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0005806705262297411,
+          "phase_space_norm_ratio": 1.0002182027153037
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0006545463852423193,
+          "phase_space_norm_ratio": 1.000278296380385
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.000628319133184874,
+          "phase_space_norm_ratio": 1.0002464646688844
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0005973277105409788,
+          "phase_space_norm_ratio": 1.0002548204812973
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.0006021782007606582,
+          "phase_space_norm_ratio": 1.000223978175468
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.0006512628104644075,
+          "phase_space_norm_ratio": 1.0002866722302717
+        }
+      ]
+    },
+    {
+      "step": 85,
+      "cycles": 1.0040438792711366,
+      "maximum_phase_aligned_relative_error": 0.7104212247328251,
+      "maximum_norm_ratio": 1.3590814081816638,
+      "minimum_norm_ratio": 1.1648569892795733,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.5349628738347489,
+          "phase_space_norm_ratio": 1.2959317026095856
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.4941945394227871,
+          "phase_space_norm_ratio": 1.1766480339220933
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.5042434318591378,
+          "phase_space_norm_ratio": 1.2611016603797494
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.5212374409537573,
+          "phase_space_norm_ratio": 1.2106383618686178
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.5421643635755452,
+          "phase_space_norm_ratio": 1.2928302244607148
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.4794195778235186,
+          "phase_space_norm_ratio": 1.183650468816498
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.5392604311581574,
+          "phase_space_norm_ratio": 1.320940532342807
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.4897524031619338,
+          "phase_space_norm_ratio": 1.1648569892795733
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.7104212247328251,
+          "phase_space_norm_ratio": 1.3590814081816638
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.6932085129242146,
+          "phase_space_norm_ratio": 1.2878324382296003
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.640934217591228,
+          "phase_space_norm_ratio": 1.2214015620532568
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.6964230313590585,
+          "phase_space_norm_ratio": 1.3332089511795935
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.6591755080721585,
+          "phase_space_norm_ratio": 1.2598101721711419
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.6653013824039109,
+          "phase_space_norm_ratio": 1.2977887244640511
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 0.6640057381897261,
+          "phase_space_norm_ratio": 1.2669656076447453
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 0.6939312927860746,
+          "phase_space_norm_ratio": 1.3175614931052486
+        }
+      ]
+    },
+    {
+      "step": 169,
+      "cycles": 1.9962754776096716,
+      "maximum_phase_aligned_relative_error": 1.6413450739415096,
+      "maximum_norm_ratio": 2.029407541453038,
+      "minimum_norm_ratio": 1.626237558301091,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.2654893979512858,
+          "phase_space_norm_ratio": 1.8459452174508135
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.1279409567597691,
+          "phase_space_norm_ratio": 1.626237558301091
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.1594515456248875,
+          "phase_space_norm_ratio": 1.7411285505029843
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.218322385093475,
+          "phase_space_norm_ratio": 1.7251352489396077
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.2487790229036406,
+          "phase_space_norm_ratio": 1.8251979756046368
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.1180172507397708,
+          "phase_space_norm_ratio": 1.642105135343398
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.2558732479168941,
+          "phase_space_norm_ratio": 1.868800879434304
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.1343326816732964,
+          "phase_space_norm_ratio": 1.6326821843023924
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.615380466726651,
+          "phase_space_norm_ratio": 2.0148216976330153
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.6113079310170992,
+          "phase_space_norm_ratio": 1.9519395376800524
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.413752307597176,
+          "phase_space_norm_ratio": 1.7171044786395844
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.6383423854183263,
+          "phase_space_norm_ratio": 2.029407541453038
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.4774652628927833,
+          "phase_space_norm_ratio": 1.8166859094289516
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.5499680724030773,
+          "phase_space_norm_ratio": 1.9255410018942791
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 1.462189798665612,
+          "phase_space_norm_ratio": 1.8006579224878738
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 1.6413450739415096,
+          "phase_space_norm_ratio": 2.0161592539989783
+        }
+      ]
+    },
+    {
+      "step": 423,
+      "cycles": 4.99659483449048,
+      "maximum_phase_aligned_relative_error": 9.43200409733926,
+      "maximum_norm_ratio": 9.566155955474468,
+      "minimum_norm_ratio": 5.7644244032498815,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 6.6251171076902,
+          "phase_space_norm_ratio": 6.887464840243864
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 5.831753929709473,
+          "phase_space_norm_ratio": 6.087138087859249
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 5.475541654851512,
+          "phase_space_norm_ratio": 5.7644244032498815
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 6.750888091982524,
+          "phase_space_norm_ratio": 6.999639980342917
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 6.0219737694568884,
+          "phase_space_norm_ratio": 6.309600779701147
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 6.023867455993127,
+          "phase_space_norm_ratio": 6.278931880569192
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 5.998903123696604,
+          "phase_space_norm_ratio": 6.299891558320203
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 6.292844359686989,
+          "phase_space_norm_ratio": 6.5467098135583734
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 8.971776845927584,
+          "phase_space_norm_ratio": 9.077953773676642
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 8.667684756300854,
+          "phase_space_norm_ratio": 8.787279330701514
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 6.594316400958462,
+          "phase_space_norm_ratio": 6.668938761291239
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 9.43200409733926,
+          "phase_space_norm_ratio": 9.566155955474468
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 7.123473381495484,
+          "phase_space_norm_ratio": 7.230708317482333
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 8.647746064881964,
+          "phase_space_norm_ratio": 8.747549156621252
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 6.847598523393168,
+          "phase_space_norm_ratio": 6.9295166726062485
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 9.309731225324668,
+          "phase_space_norm_ratio": 9.431762704454139
+        }
+      ]
+    },
+    {
+      "step": 847,
+      "cycles": 10.005001949913561,
+      "maximum_phase_aligned_relative_error": 111.57843643026398,
+      "maximum_norm_ratio": 111.66751713214545,
+      "minimum_norm_ratio": 45.67111816457057,
+      "rows": [
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 68.24008503255561,
+          "phase_space_norm_ratio": 68.32225157628655
+        },
+        {
+          "flavor": "plus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 61.25632014359416,
+          "phase_space_norm_ratio": 61.38335119977935
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 45.54863758214153,
+          "phase_space_norm_ratio": 45.67111816457057
+        },
+        {
+          "flavor": "plus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 74.38173140391442,
+          "phase_space_norm_ratio": 74.48031018108536
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 54.815421863249625,
+          "phase_space_norm_ratio": 54.938488844770355
+        },
+        {
+          "flavor": "plus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 67.48813180723803,
+          "phase_space_norm_ratio": 67.59196243130793
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 50.535505249873914,
+          "phase_space_norm_ratio": 50.638435593268945
+        },
+        {
+          "flavor": "plus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 70.65343589048962,
+          "phase_space_norm_ratio": 70.76238169885919
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": -1,
+          "phase_aligned_relative_error": 101.55686316021416,
+          "phase_space_norm_ratio": 101.59470409574052
+        },
+        {
+          "flavor": "minus",
+          "axis": "x",
+          "sign": 1,
+          "phase_aligned_relative_error": 105.49361785761751,
+          "phase_space_norm_ratio": 105.59337427795792
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": -1,
+          "phase_aligned_relative_error": 72.38067000706877,
+          "phase_space_norm_ratio": 72.43470486250912
+        },
+        {
+          "flavor": "minus",
+          "axis": "y",
+          "sign": 1,
+          "phase_aligned_relative_error": 109.1719783774651,
+          "phase_space_norm_ratio": 109.24322116281347
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": -1,
+          "phase_aligned_relative_error": 77.21794069004075,
+          "phase_space_norm_ratio": 77.28684852851286
+        },
+        {
+          "flavor": "minus",
+          "axis": "z",
+          "sign": 1,
+          "phase_aligned_relative_error": 105.69872328254041,
+          "phase_space_norm_ratio": 105.78053056717476
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": -1,
+          "phase_aligned_relative_error": 68.76601463680232,
+          "phase_space_norm_ratio": 68.79663179546635
+        },
+        {
+          "flavor": "minus",
+          "axis": "diagonal",
+          "sign": 1,
+          "phase_aligned_relative_error": 111.57843643026398,
+          "phase_space_norm_ratio": 111.66751713214545
+        }
+      ]
+    }
+  ],
+  "verdict": "PHYSICAL_LAUNCH_MATERIAL_GROWTH_OBSERVED",
+  "claim_boundary": "Tests the declared two-layer packet preparations for both cubical copies, both momentum signs, three axes, and a diagonal. It does not prove stability against arbitrary native-state perturbations, nonlinear finite-amplitude evolution, or external forcing. Dirac is an independent comparator only."
+}

@@ -1,0 +1,27 @@
+{
+  "stage": "V4-002",
+  "status": "LINEAR_STABILITY_SCREEN",
+  "action_module": "v36_b1_live_clifford_action.py",
+  "action_module_sha256": "cff01f99a6f6ef9d28b1f3d9bf30fa88cb95af665bf3de71b1ec9b14e1185ec2",
+  "action_description": "V3.6-B1-equal-grade-V4-frame",
+  "cache_file": "tangent_blocks.npz",
+  "cache_provenance": "fresh-exact-V3.6-B1-DEL-differentiation",
+  "cache_sha256": "49ab62a3772573668870f70e4aa9ae065691e25dd7d8250ec7847c310634eb7f",
+  "dt": 0.001953125,
+  "state_dimension": 1500,
+  "box_side": 5,
+  "phase_space_dimension": 3000,
+  "eigensolver": "arnoldi",
+  "computed_eigenvalue_count": 20,
+  "eigensolver_converged": false,
+  "leading_multiplier_real": 1.002917558307386,
+  "leading_multiplier_imag": 0.0014452017568811328,
+  "leading_multiplier_modulus": 1.00291859957295,
+  "leading_growth_rate_per_unit_time": 1.4921465498690545,
+  "leading_mode_field_power_fractions": {
+    "Psi": 0.251216672733267,
+    "chi": 0.7487833272667329
+  },
+  "verdict": "LINEAR_STABILITY_FAIL",
+  "claim_boundary": "This is a full two-layer tangent screen, not the nonlinear 100-cycle V4-002 acceptance gate."
+}

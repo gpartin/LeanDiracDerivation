@@ -9,6 +9,9 @@
   collisions with the cumulative V3.6 variation chain.
 - Reclassified V4-002--005 historical `B = 1197` numerical passes as controls
   pending same-action V3.6 revalidation; no moving-electron claim was promoted.
+- Reran V4-002 with fresh V3.6 `B = 1` exact-action caches at two timesteps.
+  Exact rest and local second-order behavior pass, but a converged coupled
+  linear instability leaves V4-002 OPEN; no action or threshold was changed.
 
 ## 3.6.0-research (2026-11-28)
 

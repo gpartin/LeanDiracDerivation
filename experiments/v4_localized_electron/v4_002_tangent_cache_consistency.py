@@ -20,6 +20,7 @@ def main() -> None:
     parser.add_argument("--tangent-cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=4002002)
+    parser.add_argument("--dt", type=float, default=native_time.DT)
     args = parser.parse_args()
 
     with np.load(args.rest_cache.resolve()) as archive:
@@ -27,7 +28,7 @@ def main() -> None:
     with np.load(args.tangent_cache.resolve()) as archive:
         cached = {name: archive[name].copy()
                   for name in ("previous", "current", "following")}
-    dt = native_time.DT
+    dt = args.dt
     theta = float(np.arccos(1-dt**2*native_time.CHI0**2/2))
     rotation = native_spectrum.rotation_matrix(rest.size, theta)
     layers = tuple(torch.tensor(value, dtype=torch.float64)
@@ -60,6 +61,7 @@ def main() -> None:
     result = {
         "stage": "V4-002",
         "status": "TANGENT_CACHE_CONSISTENCY",
+        "dt": dt,
         "action_configuration": {
             "link_source": action.LINK_SOURCE,
             "scale": action.SCALE,

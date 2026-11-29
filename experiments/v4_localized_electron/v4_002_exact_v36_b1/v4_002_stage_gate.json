@@ -1,0 +1,64 @@
+{
+  "stage": "V4-002",
+  "status": "OPEN",
+  "framework": "V3.6_RESEARCH_ACTION_B1_KAPPA19",
+  "source_sha256": {
+    "base_action": "8868f69e48f8759ef58ca34a871069acfd61947b67143a36fd7366205919c4d3",
+    "normalization_runtime": "c2b5a71d2c36f289856359085d872a066b0801135b995087b8b22b59a27faf00",
+    "action_facade": "cff01f99a6f6ef9d28b1f3d9bf30fa88cb95af665bf3de71b1ec9b14e1185ec2",
+    "tangent_builder": "f3465ed9ec7ea919b12e1ce8c2fee02e0de75efb3eea46c715fe58515e5b15cb",
+    "reachability_runner": "ded6d44d110c1c87e88dc61cf558e4b207917cdc0dc9fb845fe5f0c73f6aa524"
+  },
+  "action_configuration": {
+    "B": 1.0,
+    "kappa": 19.0,
+    "frame_scale": 1.0,
+    "spacetime_scale": 0.01662049861495845,
+    "parallel_matched_scale": 1.0,
+    "parallel_potential_scale": 1.0,
+    "optional_scales": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "checks": {
+    "v36_b1_configuration": true,
+    "exact_rest_orbit": true,
+    "exact_action_caches": true,
+    "second_order_one_step_leakage": true,
+    "physical_launches_bounded_10_cycles": false,
+    "timestep_independent_growth_rate": true,
+    "full_tangent_stable": false,
+    "zero_chi_launch_repairs_growth": false,
+    "kinetic_coordinate_rescaling_repairs_growth": false
+  },
+  "metrics": {
+    "rest_DEL_rms": 5.696749201160057e-13,
+    "maximum_cache_relative_error": 3.5082567472285917e-16,
+    "one_step_leakage_dt": 0.0004644570797788327,
+    "one_step_leakage_dt_over_2": 0.00011606702777248662,
+    "leakage_refinement_ratio": 0.24989828517148654,
+    "maximum_10_cycle_norm_ratio_dt": 111.67250001394834,
+    "maximum_10_cycle_norm_ratio_dt_over_2": 111.10872045575957,
+    "leading_growth_rate_dt": 1.4928838094266197,
+    "leading_growth_rate_dt_over_2": 1.4921465498690545,
+    "leading_mode_Psi_power_fraction": 0.25147181601129814,
+    "leading_mode_chi_power_fraction": 0.7485281839887017,
+    "zero_chi_control_10_cycle_norm_ratio": 111.66751713214545,
+    "kinetic_rescaled_control_10_cycle_norm_ratio": 111.82801737094336
+  },
+  "not_run_after_first_blocker": [
+    "100_cycle_launch_endurance",
+    "unrestricted_nonlinear_short_run",
+    "native_noether_charge",
+    "discrete_energy",
+    "box_refinement"
+  ],
+  "first_failed_layer": "LINEARIZED_COUPLED_PSI_CHI_STABILITY_AT_V36_B1",
+  "verdict": "V4_002_V36_B1_LINEAR_STABILITY_OPEN",
+  "claim_boundary": "The exact rest solution and local second-order update survive, but the declared launch excites a timestep-independent coupled linear instability. This is not a nonlinear electron no-go and does not authorize an equation change or canonical v40.1 claim."
+}

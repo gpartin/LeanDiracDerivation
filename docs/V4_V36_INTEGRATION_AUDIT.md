@@ -31,11 +31,18 @@ not a change to the equations.
 | Gate | V3.6-integrated status | Reason |
 |---|---|---|
 | V4-001 | PASS | Exact Lean theorem specialized to live `B = 1` |
-| V4-002 | REVALIDATION REQUIRED | Existing stability artifacts use the frozen `B = 1197` V4 action |
-| V4-003 | BLOCKED BY V4-002 REVALIDATION | Existing readout scales live `chi` by the old normalization |
+| V4-002 | OPEN: LINEAR STABILITY FAIL | Fresh `B = 1` exact-action caches show 10-cycle norm growth above 111 at both timesteps; the dominant coupled mode has converged growth rate about 1.49 |
+| V4-003 | BLOCKED BY V4-002 STABILITY | Existing readout scales live `chi` by the old normalization and the current carrier is unstable |
 | V4-004 | ALGEBRAIC LEMMA PASSES; INTEGRATED GATE BLOCKED | Spin theorem compiles, but the same-carrier/readout evidence depends on V4-003 |
 | V4-005 | ANALYTIC CURRENT LEMMA PASSES; INTEGRATED GATE BLOCKED | Packet-current identity compiles, but localized numerical evidence depends on V4-002/003 |
 | V4-006--010 | BLOCKED | A coherent V3.6 moving-carrier chain has not reached these gates |
+
+The 2026-11-29 revalidation uses fresh action derivatives at `dt=1/256` and
+`dt=1/512`. Both caches match direct JVPs below `3.51e-16`. One-step leakage
+falls by a factor `0.24990`, but the 10-cycle norm ratios are `111.6725` and
+`111.1087`. Full-state growth rates are `1.49288` and `1.49215`, with the
+leading mode approximately 75% `chi`. Zero-`chi` and kinetic-coordinate
+rescaled launches do not repair it. See `V4_002_V36_B1_RCA.md`.
 
 ## Claim boundary
 

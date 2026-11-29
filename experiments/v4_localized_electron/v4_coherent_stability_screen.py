@@ -46,6 +46,7 @@ def main() -> None:
     parser.add_argument("--tolerance", type=float, default=1e-9)
     parser.add_argument("--maxiter", type=int, default=12000)
     parser.add_argument("--ncv", type=int, default=96)
+    parser.add_argument("--dt", type=float, default=native_time.DT)
     parser.add_argument("--solver", choices=("arnoldi", "dense"),
                         default="arnoldi")
     args = parser.parse_args()
@@ -69,7 +70,7 @@ def main() -> None:
     if side**3 * 12 != dimension:
         raise ValueError("tangent cache is not a cubic native lattice")
     theta = float(np.arccos(
-        1 - native_time.DT**2 * native_time.CHI0**2 / 2))
+        1 - args.dt**2 * native_time.CHI0**2 / 2))
     rotate_minus = native_spectrum.rotation_matrix(dimension, -theta)
     rotate_plus = native_spectrum.rotation_matrix(dimension, theta)
     lhs = following @ rotate_plus
@@ -123,7 +124,7 @@ def main() -> None:
         "cache_file": cache.name,
         "cache_provenance": args.cache_provenance,
         "cache_sha256": sha256(cache),
-        "dt": native_time.DT,
+        "dt": args.dt,
         "state_dimension": dimension,
         "box_side": side,
         "phase_space_dimension": 2 * dimension,
@@ -134,7 +135,7 @@ def main() -> None:
         "leading_multiplier_imag": float(values[leading].imag),
         "leading_multiplier_modulus": float(moduli[leading]),
         "leading_growth_rate_per_unit_time": float(
-            np.log(moduli[leading]) / native_time.DT),
+            np.log(moduli[leading]) / args.dt),
         "leading_mode_field_power_fractions": {
             "Psi": float(np.sum(power[..., :2]) / total),
             "chi": float(np.sum(power[..., 2:]) / total),

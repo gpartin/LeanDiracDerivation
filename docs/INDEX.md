@@ -15,6 +15,10 @@
   action and the downstream V4 localized-electron research line.
 - `V4_COHERENT_RELEASE_PLAN.md`: controlling V4 same-action gate plan.
 - `V4_LOCALIZED_ELECTRON.md`: V4 research ledger and dated evidence history.
+- `../experiments/v4_localized_electron/V4_002_V36_B1_PREFLIGHT.md`: frozen
+  V3.6 stability rerun design and claim boundary.
+- `../experiments/v4_localized_electron/V4_002_V36_B1_RCA.md`: current V4-002
+  failure localization, attempted fixes, and action-change boundary.
 
 ## Historical cumulative release records
 

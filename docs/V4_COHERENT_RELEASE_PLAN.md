@@ -16,9 +16,11 @@ one of the two cubical Clifford copies.
 
 The active V4 branch is based on the V3.6 live action normalization `B = 1`,
 `kappa = 19`. V4-001 has been re-proved directly at that value. Numerical
-passes obtained with the historical frozen `B = 1197` action are controls and
-must be rerun before V4-002 or any dependent same-carrier gate can pass on the
-V3.6 chain. See [V4_V36_INTEGRATION_AUDIT.md](V4_V36_INTEGRATION_AUDIT.md).
+passes obtained with the historical frozen `B = 1197` action are controls.
+The V3.6 rerun is complete and V4-002 is OPEN: the exact rest state survives,
+but a timestep-independent coupled linear instability violates the launch
+bound. Dependent same-carrier gates remain blocked. See
+[V4_V36_INTEGRATION_AUDIT.md](V4_V36_INTEGRATION_AUDIT.md).
 
 ## Non-negotiable controls
 

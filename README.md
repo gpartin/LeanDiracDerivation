@@ -319,7 +319,9 @@ This is deliberately not yet called an electron theorem. Stability, the map
 from this same localized carrier to the V3 four-component sectors, operational
 spin one-half, translation, and same-carrier Dirac current remain open V4
 gates on the V3.6 chain. Earlier `B = 1197` numerical passes are retained as
-historical controls and require revalidation. See the
+historical controls. The V4-002 `B = 1` rerun preserves exact rest but exposes
+a timestep-independent coupled linear instability, so the stability gate is
+OPEN. See the
 [V4/V3.6 integration audit](docs/V4_V36_INTEGRATION_AUDIT.md) and
 [V4 gate ledger](docs/V4_LOCALIZED_ELECTRON.md).
 

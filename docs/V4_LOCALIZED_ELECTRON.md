@@ -9,8 +9,8 @@ different action hashes.
 V4 now begins from the V3.6 two-field C19 research action and retains every
 applicable cumulative theorem. V4-001 has been re-proved at the live
 normalization `B = 1`. The existing V4-002 through V4-005 numerical evidence
-uses a frozen historical `B = 1197` extension and therefore requires
-revalidation before it can count on the V3.6 chain. The V4 target is stronger:
+uses a frozen historical `B = 1197` extension. V4-002 has now been rerun with
+fresh `B = 1` action derivatives and is OPEN at linear stability. The V4 target is stronger:
 one freely evolving localized
 state must realize the rest mass, four-component readout, spin, translation,
 density, and current already derived for the free linear sector.
@@ -18,11 +18,11 @@ density, and current already derived for the free linear sector.
 | Gate | Required result | Status |
 |---|---|---|
 | V4-001 | Exact unrestricted localized rest orbit on all periodic boxes `L >= 3` | **PASS ON V3.6 `B = 1`; DIRECT LEAN SPECIALIZATION** |
-| V4-002 | Physical-sector rest and launch stability of that same orbit | **REVALIDATION REQUIRED ON V3.6; PRIOR PASS IS A `B = 1197` CONTROL** |
-| V4-003 | Fixed localized four-component readout with controlled remainder | **BLOCKED BY V4-002 REVALIDATION; PRIOR READOUT USES OLD NORMALIZATION** |
+| V4-002 | Physical-sector rest and launch stability of that same orbit | **OPEN ON V3.6: EXACT REST PASSES; COUPLED LINEAR STABILITY FAILS** |
+| V4-003 | Fixed localized four-component readout with controlled remainder | **BLOCKED BY V4-002 STABILITY; PRIOR READOUT USES OLD NORMALIZATION** |
 | V4-004 | Operational spin-one-half action on that localized carrier | **ALGEBRAIC LEAN RESULT PASSES; INTEGRATED GATE BLOCKED BY V4-003** |
 | V4-005 | Integer cell-shift covariance and signed native current for the same readout | **ANALYTIC LEAN RESULT PASSES; INTEGRATED GATE BLOCKED BY V4-002/003** |
-| V4-006 | Exact free one-cell relative-periodic handoff of both committed layers | **BLOCKED BY V4-002 REVALIDATION** |
+| V4-006 | Exact free one-cell relative-periodic handoff of both committed layers | **BLOCKED BY V4-002 STABILITY** |
 | V4-007 | Repeat the identical handoff into the next cell in both directions | **BLOCKED** |
 | V4-008 | Coarse-grained agreement of that hopping state with Dirac mass, transport, density, and current | **BLOCKED; HISTORICAL TANGENT EVIDENCE IS NOT A CURRENT PASS** |
 | V4-009 | Robustness, all three axes, diagonal control, and both cubical copies | **BLOCKED** |
@@ -38,6 +38,19 @@ they remain reproducible controls but do not satisfy the same-action rule for
 the V3.6 chain. Their earlier status text below is retained as dated history.
 The controlling current classification is recorded in
 [V4_V36_INTEGRATION_AUDIT.md](V4_V36_INTEGRATION_AUDIT.md).
+
+### 2026-11-29 V4-002 V3.6 revalidation
+
+Fresh exact-action tangent caches were generated at `dt=1/256` and
+`dt=1/512`; both agree with direct differentiation below `3.51e-16`. The exact
+rest state passes and one-step leakage shows the expected quarter reduction
+under timestep halving. The declared 16 physical launches nevertheless grow
+to norm ratios `111.6725` and `111.1087` in ten cycles. The corresponding
+full-state growth rates are `1.49288` and `1.49215`; the leading mode is about
+75% `chi` and 25% `Psi`. Removing the initial `chi` perturbation and preserving
+it in equal-kinetic coordinates both fail to repair the growth. V4-002 is
+therefore OPEN. No equation or threshold was changed. See
+`experiments/v4_localized_electron/V4_002_V36_B1_RCA.md`.
 
 ### 2026-11-25 scope correction and full-carrier movement research
 

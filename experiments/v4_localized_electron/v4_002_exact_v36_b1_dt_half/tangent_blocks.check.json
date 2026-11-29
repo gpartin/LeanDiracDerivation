@@ -1,0 +1,53 @@
+{
+  "status": "NATIVE_DEL_JVP_AGREEMENT",
+  "dt": 0.001953125,
+  "action_configuration": {
+    "B": 1.0,
+    "kappa": 19.0,
+    "link": "joint_face_laplacian_plus_frame_oscillator",
+    "scale": 1.0,
+    "spacetime": 0.01662049861495845,
+    "parallel_matched": 1.0,
+    "parallel_potential": 1.0,
+    "optional": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "chi_payload": 1.0
+  },
+  "action_sha256": "8868f69e48f8759ef58ca34a871069acfd61947b67143a36fd7366205919c4d3",
+  "rest_raw_sha256": "5df770deed55eda30942d9a5db50e19d0a5087b698c865f5600a37193c693b8e",
+  "tangent_cache_sha256": "49ab62a3772573668870f70e4aa9ae065691e25dd7d8250ec7847c310634eb7f",
+  "maximum_relative_error": 3.326822566227919e-16,
+  "rows": [
+    {
+      "block": "previous",
+      "relative_error": 2.764720971471119e-16
+    },
+    {
+      "block": "previous",
+      "relative_error": 3.0039574651614055e-16
+    },
+    {
+      "block": "current",
+      "relative_error": 3.0454170881787596e-16
+    },
+    {
+      "block": "current",
+      "relative_error": 3.326822566227919e-16
+    },
+    {
+      "block": "following",
+      "relative_error": 2.557683553874802e-16
+    },
+    {
+      "block": "following",
+      "relative_error": 2.890218619053761e-16
+    }
+  ],
+  "rebuild": true
+}

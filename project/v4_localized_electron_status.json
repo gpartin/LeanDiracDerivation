@@ -12,15 +12,15 @@
   ],
   "gates": {
     "V4-001": "PASS_V36_B1_EXACT_LEAN",
-    "V4-002": "REVALIDATION_REQUIRED_V36_B1",
-    "V4-003": "BLOCKED_BY_V4_002_REVALIDATION",
+    "V4-002": "OPEN_V36_B1_LINEAR_STABILITY_FAIL",
+    "V4-003": "BLOCKED_BY_V4_002_STABILITY",
     "V4-004": "ALGEBRAIC_LEAN_PASS_INTEGRATED_GATE_BLOCKED",
     "V4-005": "ANALYTIC_LEAN_PASS_INTEGRATED_GATE_BLOCKED",
-    "V4-006": "BLOCKED_BY_V4_002_REVALIDATION",
+    "V4-006": "BLOCKED_BY_V4_002_STABILITY",
     "V4-007": "BLOCKED",
     "V4-008": "BLOCKED_HISTORICAL_EVIDENCE_ONLY",
     "V4-009": "BLOCKED",
     "V4-010": "BLOCKED"
   },
-  "claim_boundary": "V4-001 passes directly on the V3.6 live B=1 action. The action-independent spin and packet-current Lean lemmas compile. V4-002 through V4-005 historical numerical results use the frozen B=1197 action/readout and are controls pending V3.6 revalidation. No stable moving carrier, complete crossing, repeatable transport, or localized electron is proved."
+  "claim_boundary": "V4-001 passes directly on the V3.6 live B=1 action. V4-002 was rerun with fresh exact-action caches at dt and dt/2 and is OPEN: the exact rest state and local second-order behavior pass, but the declared launches excite a timestep-independent coupled Psi-chi linear instability. Historical B=1197 passes remain controls. No stable moving carrier, complete crossing, repeatable transport, or localized electron is proved."
 }
