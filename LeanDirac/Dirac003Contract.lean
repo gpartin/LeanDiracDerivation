@@ -10,7 +10,7 @@ public import LeanDirac.Dirac003
 
 @[expose] public section
 
-namespace LeanDirac
+namespace LeanDirac.LocalizedDynamics
 
 /-!
 Independent source-shape contracts for the local DIRAC-003 boundary.
@@ -128,5 +128,5 @@ theorem chi_velocity_curve_derivative_is_native_momentum
     chi0 B state velocity bond etaChi
 
 end
-end LeanDirac
+end LeanDirac.LocalizedDynamics
 

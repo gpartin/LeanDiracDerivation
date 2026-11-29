@@ -1,26 +1,26 @@
 {
   "version": "V4-research",
-  "base_commit": "34502e7041091572052b1dd19b264bc129746d79",
-  "base_status": "V3_RELEASED_ON_MAIN",
+  "base_commit": "ba2cc3616cda93a80fe7140b5ede762bf52567e0",
+  "base_status": "V3.6_MERGED_INTO_V4_BRANCH",
   "action_changed": true,
   "canonical_stencil": "C19",
-  "first_theorem": "LeanDirac.V4.exact_localized_rest_seed",
+  "first_theorem": "LeanDirac.V4.exact_v36_localized_rest_seed",
   "axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "gates": {
-    "V4-001": "PASS",
-    "V4-002": "PASS_FROZEN_V4_RESEARCH_ACTION",
-    "V4-003": "PASS_FIXED_NATIVE_PHASE_SPACE_READOUT",
-    "V4-004": "PASS_LOCALIZED_READOUT_SPIN_HALF",
-    "V4-005": "PASS_SHORT_TIME_DIRAC_TRANSPORT_AND_NATIVE_CURRENT",
-    "V4-006": "OPEN_ONE_COMPLETE_CELL_CROSSING",
-    "V4-007": "OPEN",
-    "V4-008": "PARTIAL_STRONG_DYNAMICAL_DEPENDENCE_NO_NATIVE_SELECTION",
-    "V4-009": "OPEN",
-    "V4-010": "OPEN"
+    "V4-001": "PASS_V36_B1_EXACT_LEAN",
+    "V4-002": "REVALIDATION_REQUIRED_V36_B1",
+    "V4-003": "BLOCKED_BY_V4_002_REVALIDATION",
+    "V4-004": "ALGEBRAIC_LEAN_PASS_INTEGRATED_GATE_BLOCKED",
+    "V4-005": "ANALYTIC_LEAN_PASS_INTEGRATED_GATE_BLOCKED",
+    "V4-006": "BLOCKED_BY_V4_002_REVALIDATION",
+    "V4-007": "BLOCKED",
+    "V4-008": "BLOCKED_HISTORICAL_EVIDENCE_ONLY",
+    "V4-009": "BLOCKED",
+    "V4-010": "BLOCKED"
   },
-  "claim_boundary": "V4-001 through V4-005 pass their original scoped gates on the frozen research action. V4-006 matches both currents and their first advance through the native equations at the prior launch energy, retaining 83.78% Psi and 105.12% chi after five local midpoint updates. Lean proves the frequency-interference beat and required drive; the tested direct-Psi native term supplies only 13–25% of the constant-rate drive. No complete crossing, kinetic-energy law, or alternate action is admitted. Canonical V40 and public main are unchanged."
+  "claim_boundary": "V4-001 passes directly on the V3.6 live B=1 action. The action-independent spin and packet-current Lean lemmas compile. V4-002 through V4-005 historical numerical results use the frozen B=1197 action/readout and are controls pending V3.6 revalidation. No stable moving carrier, complete crossing, repeatable transport, or localized electron is proved."
 }

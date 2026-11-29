@@ -88,7 +88,7 @@ theorem dirac002_candidate_action_and_geometry : Dirac002Certificate where
     exact dirac002_positive_periodic_c19_two_field_action 2
       chi0 chiKineticNormalization state velocity
       (by norm_num [chi0])
-      (by rw [chi_kinetic_normalization_eq_1197]; norm_num)
+      (by rw [chi_kinetic_normalization_eq_one]; norm_num)
   preparedGeometry := dirac002_prepared_geometry
 
 end

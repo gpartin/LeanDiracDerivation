@@ -6,25 +6,38 @@ plan is controlling for V4 promotion.  This longer ledger retains the research
 history and must not be read as permission to combine passes obtained under
 different action hashes.
 
-V4 begins from the V40 two-field C19 action and retains every applicable V2/V3
-theorem. V4-002 freezes a declared reciprocal research extension of that
-action; canonical V40 remains unchanged unless the complete V4 chain passes
-and is promoted. The V4 target is stronger: one freely evolving localized
+V4 now begins from the V3.6 two-field C19 research action and retains every
+applicable cumulative theorem. V4-001 has been re-proved at the live
+normalization `B = 1`. The existing V4-002 through V4-005 numerical evidence
+uses a frozen historical `B = 1197` extension and therefore requires
+revalidation before it can count on the V3.6 chain. The V4 target is stronger:
+one freely evolving localized
 state must realize the rest mass, four-component readout, spin, translation,
 density, and current already derived for the free linear sector.
 
 | Gate | Required result | Status |
 |---|---|---|
-| V4-001 | Exact unrestricted localized rest orbit on all periodic boxes `L >= 3` | **PASS; CLEAN-BRANCH REBUILD RECORDED IN `v4_001_revalidation.json`** |
-| V4-002 | Physical-sector rest and launch stability of that same orbit | **PASS; verified on the declared launch family** |
-| V4-003 | Fixed localized four-component readout with controlled remainder | **PASS; verified on the declared localized envelope** |
-| V4-004 | Operational spin-one-half action on that localized carrier | **PASS; existing cubical readout theorem retained and rechecked** |
-| V4-005 | Integer cell-shift covariance and signed native current for the same readout | **PASS at short-time tangent order; rechecked** |
-| V4-006 | Exact free one-cell relative-periodic handoff of both committed layers | **OPEN; native nonlinear orbit not found** |
-| V4-007 | Repeat the identical handoff into the next cell in both directions | **NOT STARTED; BLOCKED BY V4-006** |
-| V4-008 | Coarse-grained agreement of that hopping state with Dirac mass, transport, density, and current | **NOT STARTED; BLOCKED BY V4-006; HISTORICAL TANGENT EVIDENCE IS NOT A PASS** |
-| V4-009 | Robustness, all three axes, diagonal control, and both cubical copies | **NOT STARTED; BLOCKED BY V4-006** |
-| V4-010 | Cumulative localized Dirac-electron theorem and clean release audit | **NOT STARTED; BLOCKED BY V4-006** |
+| V4-001 | Exact unrestricted localized rest orbit on all periodic boxes `L >= 3` | **PASS ON V3.6 `B = 1`; DIRECT LEAN SPECIALIZATION** |
+| V4-002 | Physical-sector rest and launch stability of that same orbit | **REVALIDATION REQUIRED ON V3.6; PRIOR PASS IS A `B = 1197` CONTROL** |
+| V4-003 | Fixed localized four-component readout with controlled remainder | **BLOCKED BY V4-002 REVALIDATION; PRIOR READOUT USES OLD NORMALIZATION** |
+| V4-004 | Operational spin-one-half action on that localized carrier | **ALGEBRAIC LEAN RESULT PASSES; INTEGRATED GATE BLOCKED BY V4-003** |
+| V4-005 | Integer cell-shift covariance and signed native current for the same readout | **ANALYTIC LEAN RESULT PASSES; INTEGRATED GATE BLOCKED BY V4-002/003** |
+| V4-006 | Exact free one-cell relative-periodic handoff of both committed layers | **BLOCKED BY V4-002 REVALIDATION** |
+| V4-007 | Repeat the identical handoff into the next cell in both directions | **BLOCKED** |
+| V4-008 | Coarse-grained agreement of that hopping state with Dirac mass, transport, density, and current | **BLOCKED; HISTORICAL TANGENT EVIDENCE IS NOT A CURRENT PASS** |
+| V4-009 | Robustness, all three axes, diagonal control, and both cubical copies | **BLOCKED** |
+| V4-010 | Cumulative localized Dirac-electron theorem and clean release audit | **BLOCKED** |
+
+### 2026-11-29 V3.6 integration correction
+
+The cumulative V3.6 action changes the live relative kinetic normalization to
+`B = 1`. Lean proves that the exact V4 fixed-center orbit remains valid at
+that endpoint through `exact_v36_localized_rest_seed`. The historical
+V4-002--005 artifacts were generated with a frozen `B = 1197` action/readout;
+they remain reproducible controls but do not satisfy the same-action rule for
+the V3.6 chain. Their earlier status text below is retained as dated history.
+The controlling current classification is recorded in
+[V4_V36_INTEGRATION_AUDIT.md](V4_V36_INTEGRATION_AUDIT.md).
 
 ### 2026-11-25 scope correction and full-carrier movement research
 
@@ -251,8 +264,9 @@ live `chi` halo on every periodic C19 box of side at least three. It also proves
 zero local imbalance and nontrivial phase advance in both fields. The theorem
 uses no holding force, background reset, projection, or Dirac matrix.
 
-The result is symbolic in `B` and holds for `B > 1` under the stated timestep
-condition. It therefore does not select `B = 1197`.
+The general result is symbolic in `B` and holds for `B >= 1` under the stated
+positive-radius, positive-timestep, and centered-step condition. The direct
+V3.6 corollary instantiates `B = 1`; it does not use `B = 1197`.
 
 ## V4-002 full tangent result
 

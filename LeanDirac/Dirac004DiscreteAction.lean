@@ -10,7 +10,7 @@ public import LeanDirac.Dirac004
 
 @[expose] public section
 
-namespace LeanDirac
+namespace LeanDirac.LocalizedDynamics
 
 /-!
 This module closes the DIRAC-004 derivation boundary without defining the
@@ -929,7 +929,7 @@ theorem dirac004_c19_update_iff_discrete_action_stationary
     DiscreteActionUpdateCertificate chi0 chiKineticNormalization dt
       (c19Bond geometry) previous current := by
   have hB : chiKineticNormalization ≠ 0 := by
-    rw [chi_kinetic_normalization_eq_1197]
+    rw [chi_kinetic_normalization_eq_one]
     norm_num
   constructor
   · exact native_next_is_discrete_action_stationary
@@ -953,5 +953,5 @@ theorem dirac004_c19_update_iff_discrete_action_stationary
       current (c19Bond geometry) hB eta
 
 end
-end LeanDirac
+end LeanDirac.LocalizedDynamics
 

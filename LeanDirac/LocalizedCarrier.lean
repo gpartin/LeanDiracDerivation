@@ -11,6 +11,7 @@ public import LeanDirac.CornerRayAlgebra
 @[expose] public section
 
 namespace LeanDirac
+open LeanDirac.LocalizedDynamics
 
 /-!
 # Localized carrier on a periodic cubic lattice

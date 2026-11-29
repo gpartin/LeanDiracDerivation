@@ -11,6 +11,7 @@ public import LeanDirac.Dirac004DiscreteAction
 @[expose] public section
 
 namespace LeanDirac
+open LeanDirac.LocalizedDynamics
 
 /-! Locality of both native forces and of the simultaneous two-layer update. -/
 

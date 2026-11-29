@@ -12,6 +12,7 @@ ROOT = HERE.parents[1]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 THEOREMS = (
     "LeanDirac.V4.exact_localized_rest_seed",
+    "LeanDirac.V4.exact_v36_localized_rest_seed",
     "LeanDirac.V4.prior_free_lorentz_spin_certificate",
 )
 

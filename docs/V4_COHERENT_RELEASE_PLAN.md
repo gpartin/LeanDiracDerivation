@@ -12,9 +12,19 @@ This plan concerns an already-running localized carrier.  It does not claim an
 origin story, unique vacuum selection, Maxwell reconstruction, or selection of
 one of the two cubical Clifford copies.
 
+## V3.6 base lock
+
+The active V4 branch is based on the V3.6 live action normalization `B = 1`,
+`kappa = 19`. V4-001 has been re-proved directly at that value. Numerical
+passes obtained with the historical frozen `B = 1197` action are controls and
+must be rerun before V4-002 or any dependent same-carrier gate can pass on the
+V3.6 chain. See [V4_V36_INTEGRATION_AUDIT.md](V4_V36_INTEGRATION_AUDIT.md).
+
 ## Non-negotiable controls
 
-1. Both native fields are complex three-component fields on the C19 lattice.
+1. Both native fields are complex three-component fields on the C19 lattice,
+   with the V3.6 live relative kinetic normalization unless a run is labeled
+   as a historical control.
 2. The action is real, local, reciprocal, and cubic symmetric.  Both native
    equations are obtained by variation of that one action.
 3. No Dirac matrix, prepared corner label, projector, target trajectory,

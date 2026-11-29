@@ -10,7 +10,7 @@ public import LeanDirac.Dirac002
 
 @[expose] public section
 
-namespace LeanDirac
+namespace LeanDirac.LocalizedDynamics
 
 /-!
 DIRAC-003 derives the reciprocal local force and conjugate-momentum families
@@ -1145,5 +1145,5 @@ theorem dirac003_c19_local_variations_from_actual_action
     chi0 B state velocity (c19Bond geometry)
 
 end
-end LeanDirac
+end LeanDirac.LocalizedDynamics
 

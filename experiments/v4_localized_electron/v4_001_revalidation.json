@@ -1,19 +1,20 @@
 {
   "stage": "V4-001",
   "status": "PASS",
-  "date": "2026-11-25",
+  "date": "2026-11-29",
   "branch": "feature/v4-coherent-chain",
-  "checkpoint": "fd189fe9b5d6d489c85507425ee33b999147dacc",
+  "checkpoint": "pending-v36-integration-commit",
   "source": "LeanDirac/V4/LocalizedRestSeed.lean",
-  "source_sha256": "082a89ffa9b0ad0209f902867cd76c8fae2092d5474482ae53f230d13973c5c7",
-  "theorem": "LeanDirac.V4.exact_localized_rest_seed",
+  "source_sha256": "32e6c826c420dd9557f00420c647cf274f63dab40f0a9ecb0d826357bdc1c57c",
+  "theorem": "LeanDirac.V4.exact_v36_localized_rest_seed",
   "build_command": "lake build LeanDirac.V4.LocalizedRestSeed",
   "build_result": "PASS",
   "axioms": ["propext", "Classical.choice", "Quot.sound"],
   "proved": [
     "exact unrestricted two-layer native recurrence on periodic C19 boxes of side at least three",
     "zero local imbalance",
-    "nontrivial Psi and chi phase advance"
+    "nontrivial Psi and chi phase advance",
+    "explicit specialization to the V3.6 live normalization B = 1"
   ],
   "not_proved": [
     "nonlinear stability",

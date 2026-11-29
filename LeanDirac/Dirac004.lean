@@ -10,7 +10,7 @@ public import LeanDirac.Dirac003Contract
 
 @[expose] public section
 
-namespace LeanDirac
+namespace LeanDirac.LocalizedDynamics
 
 /-!
 This supporting module constructs the force-coordinate and centered-update
@@ -297,7 +297,7 @@ theorem dirac004_c19_reversible_action_update
     NativeUpdateCertificate chi0 chiKineticNormalization dt
       (c19Bond geometry) previous current := by
   have hB : chiKineticNormalization ≠ 0 := by
-    rw [chi_kinetic_normalization_eq_1197]
+    rw [chi_kinetic_normalization_eq_one]
     norm_num
   constructor
   · exact native_next_is_reversible chi0 chiKineticNormalization dt
@@ -318,5 +318,5 @@ theorem dirac004_c19_reversible_action_update
       (c19Bond geometry) previous current hB hdt site component
 
 end
-end LeanDirac
+end LeanDirac.LocalizedDynamics
 

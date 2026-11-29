@@ -11,6 +11,7 @@ public import LeanDirac.Dirac004DiscreteAction
 @[expose] public section
 
 namespace LeanDirac
+open LeanDirac.LocalizedDynamics
 
 /-! Linear algebra of the corner rays for the native two-field action. -/
 

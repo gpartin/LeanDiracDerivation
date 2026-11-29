@@ -22,11 +22,11 @@ prepared-background, spinor, electron, or Dirac claim.
 
 theorem dirac001_native_framework (state : State Site) :
     chi0 = 19 ∧
-    kappa = 1 / 63 ∧
-    chiKineticNormalization = 1197 ∧
+    kappa = 19 ∧
+    chiKineticNormalization = 1 ∧
     state = ⟨state.psi, state.chi⟩ ∧
     ∀ neighbor : C19Neighbor, 0 < c19Weight neighbor := by
-  exact ⟨rfl, rfl, chi_kinetic_normalization_eq_1197,
+  exact ⟨rfl, kappa_eq_nineteen, chi_kinetic_normalization_eq_one,
     state_has_exactly_two_field_families state, c19_weight_positive⟩
 
 end LeanDirac

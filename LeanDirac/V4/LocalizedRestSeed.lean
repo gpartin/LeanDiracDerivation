@@ -6,8 +6,8 @@ Authors: G. D. Partin
 
 module
 
-public import LeanDirac.V2.LorentzSpin
-public import LeanDirac.V2.RestOrbit
+public import LeanDirac.LorentzSpin
+public import LeanDirac.RestOrbit
 
 @[expose] public section
 
@@ -27,6 +27,7 @@ or prove translation.  Those are later V4 gates.
 -/
 
 open LeanDirac.V2
+open LeanDirac.LocalizedDynamics
 
 noncomputable section
 
@@ -45,22 +46,33 @@ structure ExactLocalizedRestSeedCertificate
 
 theorem exact_localized_rest_seed
     {L : ℕ} [NeZero L] (hL : 3 ≤ L)
-    (r B dt : ℝ) (hr : 0 < r) (hB : 1 < B)
+    (r B dt : ℝ) (hr : 0 < r) (hB : 1 ≤ B)
     (hdt : 0 < dt) (hd : dt^2 * r^2 / 4 < 1) :
     ExactLocalizedRestSeedCertificate L r B dt where
-  nativeOrbit := balanced_rest_orbit hL r B dt hr hB hd
+  nativeOrbit := balanced_rest_orbit hL r B dt hr hB hdt hd
   phasesAdvance := balanced_phases_advance r B dt hr hB hdt hd
+
+/-- The exact localized rest seed exists for the live V3.6 kinetic
+normalization `B = 1`; no historical normalization is required. -/
+theorem exact_v36_localized_rest_seed
+    {L : ℕ} [NeZero L] (hL : 3 ≤ L)
+    (r dt : ℝ) (hr : 0 < r) (hdt : 0 < dt)
+    (hd : dt^2 * r^2 / 4 < 1) :
+    ExactLocalizedRestSeedCertificate L r chiKineticNormalization dt := by
+  rw [chi_kinetic_normalization_eq_one]
+  exact exact_localized_rest_seed hL r 1 dt hr (by norm_num) hdt hd
 
 /-- V4 changes no V3 result: the free continuum Lorentz/spin certificate
 remains independently available.  This theorem intentionally does not assert
 that its spinor is already the localized rest seed above. -/
 theorem prior_free_lorentz_spin_certificate :
-    LeanDirac.V2.LorentzSpinHalfCertificate :=
-  LeanDirac.V2.lorentz_spin_half_from_native_action
+    LeanDirac.LorentzSpinHalfCertificate :=
+  LeanDirac.lorentz_spin_half_from_native_action
 
 end
 end LeanDirac.V4
 
 #print axioms LeanDirac.V4.exact_localized_rest_seed
+#print axioms LeanDirac.V4.exact_v36_localized_rest_seed
 #print axioms LeanDirac.V4.prior_free_lorentz_spin_certificate
 

@@ -7,7 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanDirac.V4.LocalizedSpin
-public import LeanDirac.V2.PositiveFrequencyPacketBridge
+public import LeanDirac.PositiveFrequencyPacketBridge
 
 @[expose] public section
 
