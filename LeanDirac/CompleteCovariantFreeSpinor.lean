@@ -12,9 +12,6 @@ public import LeanDirac.MomentumHelicity
 public import LeanDirac.NonforwardGordon
 public import LeanDirac.PropagatorResidues
 
-@[expose] public section
-
-
 /-!
 # complete covariant free-spinor closure
 
@@ -22,6 +19,9 @@ This certificate packages the covariant-spinor handoffs. It extends the
 free-fermion and free-spinor certificates. The scope remains the free
 linearized sector of the declared action.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

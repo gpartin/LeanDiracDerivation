@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.NativeAction
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # C19 Fourier symbol from the native geometry
 
@@ -19,6 +15,12 @@ This module contains only Fourier analysis of the canonical C19 bonds.  It
 imports the native action and geometry, but no prepared rays, background,
 Dirac stage, spinor, or Clifford matrix.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators Complex
@@ -123,7 +125,7 @@ theorem c19_transport_symbol_zero :
 
 def c19ContinuumSpeed : ℝ := Real.sqrt 12
 
-theorem c19_continuum_speed_square : c19ContinuumSpeed^2 = 12 := by
+theorem c19_continuum_speed_square : c19ContinuumSpeed ^ 2 = 12 := by
   norm_num [c19ContinuumSpeed]
 
 theorem normSq_one_sub_exp_I (angle : ℝ) :
@@ -215,26 +217,26 @@ theorem c19_phase_angle_abs_le_two_mul
 theorem cosine_phase_error_bound
     (angle radius : ℝ) (_hradius : 0 ≤ radius)
     (hangle : |angle| ≤ 2 * radius) (hsmall : 2 * radius ≤ 1) :
-    |2 * (1 - Real.cos angle) - angle^2| ≤ (5/3 : ℝ) * radius^4 := by
+    |2 * (1 - Real.cos angle) - angle ^ 2| ≤ (5/3 : ℝ) * radius ^ 4 := by
   have hunit : |angle| ≤ 1 := hangle.trans hsmall
   have hcos := Real.cos_bound hunit
-  have hpow : |angle|^4 ≤ (2 * radius)^4 :=
+  have hpow : |angle|^4 ≤ (2 * radius) ^ 4 :=
     pow_le_pow_left₀ (abs_nonneg angle) hangle 4
   calc
-    |2 * (1 - Real.cos angle) - angle^2| =
-        2 * |Real.cos angle - (1 - angle^2 / 2)| := by
-          rw [show 2 * (1 - Real.cos angle) - angle^2 =
-            -2 * (Real.cos angle - (1 - angle^2 / 2)) by ring]
+    |2 * (1 - Real.cos angle) - angle ^ 2| =
+        2 * |Real.cos angle - (1 - angle ^ 2 / 2)| := by
+          rw [show 2 * (1 - Real.cos angle) - angle ^ 2 =
+            -2 * (Real.cos angle - (1 - angle ^ 2 / 2)) by ring]
           simp
     _ ≤ 2 * (|angle|^4 * (5/96 : ℝ)) := by nlinarith
-    _ ≤ 2 * ((2 * radius)^4 * (5/96 : ℝ)) := by nlinarith
-    _ = (5/3 : ℝ) * radius^4 := by ring
+    _ ≤ 2 * ((2 * radius) ^ 4 * (5/96 : ℝ)) := by nlinarith
+    _ = (5/3 : ℝ) * radius ^ 4 := by ring
 
 theorem c19_spatial_remainder_bound
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
     (hsmall : 2 * radius ≤ 1) :
-    |c19SpatialRemainder momentum| ≤ 40 * radius^4 := by
+    |c19SpatialRemainder momentum| ≤ 40 * radius ^ 4 := by
   rw [c19_spatial_remainder_is_bond_error_sum]
   calc
     |∑ direction, c19Weight direction *
@@ -244,7 +246,7 @@ theorem c19_spatial_remainder_bound
         (2 * (1 - Real.cos (c19PhaseAngle momentum direction)) -
           c19PhaseAngle momentum direction ^ 2)| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ direction, c19Weight direction * ((5/3 : ℝ) * radius^4) := by
+    _ ≤ ∑ direction, c19Weight direction * ((5/3 : ℝ) * radius ^ 4) := by
       apply Finset.sum_le_sum
       intro direction _
       rw [abs_mul, abs_of_pos (c19_weight_positive direction)]
@@ -254,7 +256,7 @@ theorem c19_spatial_remainder_bound
           (c19_phase_angle_abs_le_two_mul momentum radius hradius
             hmomentum direction) hsmall)
         (le_of_lt (c19_weight_positive direction))
-    _ = 40 * radius^4 := by
+    _ = 40 * radius ^ 4 := by
       have hweights : ∑ direction, c19Weight direction = 24 := by
         norm_num [c19Weight, Fin.sum_univ_succ]
       rw [← Finset.sum_mul, hweights]

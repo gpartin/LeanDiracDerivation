@@ -9,9 +9,6 @@ module
 public import LeanDirac.SubstrateActionVariation
 public import LeanDirac.EqualMetricReferenceDirac
 
-@[expose] public section
-
-
 /-!
 # Exact free-transverse action compatibility
 
@@ -22,7 +19,13 @@ equal-metric tangent reference agree on this restricted family for every
 perturbation amplitude, before taking a tangent or continuum limit.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 noncomputable section
 
@@ -176,7 +179,7 @@ theorem periodic_normalized_substrate_lagrangian_eq_reference
   exact periodic_substrate_lagrangian_eq_reference
     chi0 chiKineticNormalization eps mode position velocity
 
-structure TransverseActionCompatibilityCertificate : Prop where
+structure TransverseActionCompatibilityCertificate (Site : Type) : Prop where
   vacuumZero : forall {VacuumSite VacuumEdge : Type}
     [Fintype VacuumSite] [Fintype VacuumEdge]
     (r : Real) (bond : VacuumEdge -> Bond VacuumSite),
@@ -217,7 +220,7 @@ structure TransverseActionCompatibilityCertificate : Prop where
         (periodicC19Geometry L)
 
 theorem substrate_transverse_action_compatibility :
-    TransverseActionCompatibilityCertificate where
+    TransverseActionCompatibilityCertificate Site where
   vacuumZero := substrate_uniform_axial_vacuum_potential_zero
   vacuumGlobalMinimum := substrate_uniform_axial_vacuum_is_global_minimum
   siteEquality := substrate_uniform_transverse_site_potential_eq_reference

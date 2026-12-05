@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.BilinearObservables
 
-@[expose] public section
-
-
 /-!
 # cube-derived spin spectrum and scoped helicity
 
@@ -19,6 +16,9 @@ the `pz` momentum coordinate.  This stage constructs the two axis-aligned
 positive-frequency moving spinors and proves their half-valued helicities.  It
 does not add a new spin postulate.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

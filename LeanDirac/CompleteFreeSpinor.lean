@@ -8,12 +8,12 @@ module
 
 public import LeanDirac.ScopeAudit
 
-@[expose] public section
-
-
 /-!
 # Complete free-spinor observable certificate
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

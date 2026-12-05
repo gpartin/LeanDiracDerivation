@@ -8,15 +8,16 @@ module
 
 public import LeanDirac.CompleteCovariantFreeSpinor
 
-@[expose] public section
-
-
 /-!
 # framework and gap lock
 
-the covariant-observable result is a theorem-only extension of the covariant-spinor result.  This certificate deliberately
-records the inherited free-sector result before any new notation is added.
+The covariant-observable result is a theorem-only extension of the
+covariant-spinor result.  This certificate deliberately records the inherited
+free-sector result before any new notation is added.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

@@ -9,9 +9,6 @@ module
 public import LeanDirac.GeneratedLorentzTransformations
 public import LeanDirac.NonforwardGordon
 
-@[expose] public section
-
-
 /-!
 # complete covariant bilinear family
 
@@ -20,13 +17,18 @@ in the covariant-spinor result.  In particular, gamma-five is derived here rathe
 new matrix.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
 
 noncomputable section
 
 def covariantObservableGammaFive (z : CubicalCell4) : CubicalCell4 :=
   fun component => Complex.I *
-    covariantSpinorGamma 0 (covariantSpinorGamma 1 (covariantSpinorGamma 2 (covariantSpinorGamma 3 z))) component
+    covariantSpinorGamma 0
+      (covariantSpinorGamma 1
+        (covariantSpinorGamma 2 (covariantSpinorGamma 3 z))) component
 
 def covariantObservableScalarBilinear (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left (fun z => z) right
@@ -40,7 +42,8 @@ def covariantObservableVectorBilinear
 
 def covariantObservableAxialBilinear
     (mu : Fin 4) (left right : CubicalCell4) : ℂ :=
-  covariantSpinorDiracBilinear left (fun z => covariantSpinorGamma mu (covariantObservableGammaFive z)) right
+  covariantSpinorDiracBilinear left
+    (fun z => covariantSpinorGamma mu (covariantObservableGammaFive z)) right
 
 def covariantObservableTensorBilinear
     (mu nu : Fin 4) (left right : CubicalCell4) : ℂ :=

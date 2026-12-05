@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.CubicalClifford
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Exhaustive classification of the two cubical four-component sectors
 
@@ -25,6 +21,10 @@ This is an algebraic prediction of the declared cubical root.  It does not
 assert that a measurement dynamically selects one sector, nor that the two
 sectors are two independently localized particles.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 noncomputable section
 open Complex
@@ -75,43 +75,62 @@ def cubicalNegativeFlavorRead (amplitude : CubicalCell8) : CubicalCell4
   | 2 => amplitude 4
   | _ => -amplitude 1
 
+private theorem cubical_flavor_readout_coordinates (amplitude : CubicalCell8) :
+    cubicalFlavor amplitude 2 = I * amplitude 1 ∧
+    cubicalFlavor amplitude 3 = -I * amplitude 0 ∧
+    cubicalFlavor amplitude 6 = I * amplitude 5 ∧
+    cubicalFlavor amplitude 7 = -I * amplitude 4 := by
+  simp [cubicalFlavor, cubicalFlavorSign, cubicalFlip1, cubicalFlip2,
+    cubicalBit2]
+
 theorem positive_flavor_is_exactly_plus_embedding
     (amplitude : CubicalCell8) (hflavor : cubicalFlavor amplitude = amplitude) :
     cubicalDiracEmbedPlus (cubicalPositiveFlavorRead amplitude) = amplitude := by
-  have h0 := congrFun hflavor 0
-  have h1 := congrFun hflavor 1
-  have h2 := congrFun hflavor 2
-  have h3 := congrFun hflavor 3
-  have h4 := congrFun hflavor 4
-  have h5 := congrFun hflavor 5
-  have h6 := congrFun hflavor 6
-  have h7 := congrFun hflavor 7
+  obtain ⟨hTwo, hThree, hSix, hSeven⟩ :=
+    cubical_flavor_readout_coordinates amplitude
   funext corner
-  fin_cases corner <;>
-    simp [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
-      cubicalPositiveFlavorRead, cubicalFlavor, cubicalFlavorSign,
-      cubicalFlip1, cubicalFlip2, cubicalBit2] at h0 h1 h2 h3 h4 h5 h6 h7 ⊢ <;>
-    assumption
+  fin_cases corner
+  · exact neg_neg _
+  · rfl
+  · simpa [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
+      cubicalPositiveFlavorRead]
+      using hTwo.symm.trans (congrFun hflavor 2)
+  · simpa [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
+      cubicalPositiveFlavorRead]
+      using hThree.symm.trans (congrFun hflavor 3)
+  · rfl
+  · rfl
+  · simpa [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
+      cubicalPositiveFlavorRead]
+      using hSix.symm.trans (congrFun hflavor 6)
+  · simpa [cubicalDiracEmbedPlus, cubicalEmbedPlus, standardToCubicalPlus,
+      cubicalPositiveFlavorRead]
+      using hSeven.symm.trans (congrFun hflavor 7)
 
 theorem negative_flavor_is_exactly_minus_embedding
     (amplitude : CubicalCell8)
     (hflavor : cubicalFlavor amplitude = fun corner => -amplitude corner) :
     cubicalDiracEmbedMinus (cubicalNegativeFlavorRead amplitude) = amplitude := by
-  have h0 := congrFun hflavor 0
-  have h1 := congrFun hflavor 1
-  have h2 := congrFun hflavor 2
-  have h3 := congrFun hflavor 3
-  have h4 := congrFun hflavor 4
-  have h5 := congrFun hflavor 5
-  have h6 := congrFun hflavor 6
-  have h7 := congrFun hflavor 7
+  obtain ⟨hTwo, hThree, hSix, hSeven⟩ :=
+    cubical_flavor_readout_coordinates amplitude
   funext corner
-  fin_cases corner <;>
-    simp [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
-      cubicalNegativeFlavorRead, cubicalFlavor, cubicalFlavorSign,
-      cubicalFlip1, cubicalFlip2, cubicalBit2] at h0 h1 h2 h3 h4 h5 h6 h7 ⊢ <;>
-    first | assumption | linear_combination (-1 : ℂ) * h2 |
-      linear_combination (-1 : ℂ) * h6
+  fin_cases corner
+  · rfl
+  · exact neg_neg _
+  · simpa [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
+      cubicalNegativeFlavorRead]
+      using congrArg Neg.neg (hTwo.symm.trans (congrFun hflavor 2))
+  · simpa [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
+      cubicalNegativeFlavorRead]
+      using congrArg Neg.neg (hThree.symm.trans (congrFun hflavor 3))
+  · rfl
+  · rfl
+  · simpa [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
+      cubicalNegativeFlavorRead]
+      using congrArg Neg.neg (hSix.symm.trans (congrFun hflavor 6))
+  · simpa [cubicalDiracEmbedMinus, cubicalEmbedMinus, standardToCubicalMinus,
+      cubicalNegativeFlavorRead]
+      using congrArg Neg.neg (hSeven.symm.trans (congrFun hflavor 7))
 
 theorem cubical_flavor_copies_intersect_only_at_zero
     (amplitude : CubicalCell8)

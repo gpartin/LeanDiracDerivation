@@ -9,10 +9,6 @@ module
 public import LeanDirac.UniformVacuumCurrentBridge
 public import LeanDirac.UniformVacuumDiscreteTime
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Position-space free Dirac equation for finite Fourier fields
 
@@ -21,6 +17,13 @@ diagonal in lattice momentum.  This module performs the inverse step for an
 arbitrary finite superposition.  It proves the displayed position-space
 Dirac equation, not merely its dispersion relation.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex BigOperators
 noncomputable section

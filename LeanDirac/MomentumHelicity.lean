@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CovariantSpinors
 
-@[expose] public section
-
-
 /-!
 # arbitrary-momentum helicity
 
@@ -19,6 +16,9 @@ from the same cube-derived Pauli response in an arbitrary nonzero momentum
 direction.  The radius is constrained to be the momentum norm; it is not an
 independent fitted scale.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -53,7 +53,7 @@ def covariantSpinorHelicityProjector
 
 theorem covariant_spinor_two_channel_helicity_square
     (radius px py pz : ℝ)
-    (hradius : radius^2 = px^2 + py^2 + pz^2)
+    (hradius : radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2)
     (hne : radius ≠ 0) (q : UniformCell2) :
     covariantSpinorTwoChannelHelicity radius px py pz
         (covariantSpinorTwoChannelHelicity radius px py pz q) =
@@ -61,7 +61,7 @@ theorem covariant_spinor_two_channel_helicity_square
   rw [show covariantSpinorTwoChannelHelicity radius px py pz
       (covariantSpinorTwoChannelHelicity radius px py pz q) =
       fun component =>
-        ((-1 / (2 * radius) : ℂ)^2) *
+        ((-1 / (2 * radius) : ℂ) ^ 2) *
           positivePauliSpatial px py pz
             (positivePauliSpatial px py pz q) component by
     funext component
@@ -69,8 +69,8 @@ theorem covariant_spinor_two_channel_helicity_square
       simp [covariantSpinorTwoChannelHelicity, positivePauliSpatial] <;> ring]
   rw [positive_pauli_spatial_square]
   funext component
-  have hradiusC : (((px^2 + py^2 + pz^2 : ℝ)) : ℂ) =
-      (radius : ℂ)^2 := by exact_mod_cast hradius.symm
+  have hradiusC : (((px ^ 2 + py ^ 2 + pz ^ 2 : ℝ)) : ℂ) =
+      (radius : ℂ) ^ 2 := by exact_mod_cast hradius.symm
   simp only
   rw [hradiusC]
   field_simp [hne]
@@ -78,7 +78,7 @@ theorem covariant_spinor_two_channel_helicity_square
 
 theorem covariant_spinor_momentum_helicity_square
     (radius px py pz : ℝ)
-    (hradius : radius^2 = px^2 + py^2 + pz^2)
+    (hradius : radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2)
     (hpositive : 0 < radius) (z : CubicalCell4) :
     covariantSpinorMomentumHelicity radius px py pz
         (covariantSpinorMomentumHelicity radius px py pz z) =
@@ -117,15 +117,15 @@ theorem covariant_spinor_momentum_helicity_linear
 
 theorem covariant_spinor_helicity_projector_idempotent
     (sign radius px py pz : ℝ)
-    (hsign : sign^2 = 1)
-    (hradius : radius^2 = px^2 + py^2 + pz^2)
+    (hsign : sign ^ 2 = 1)
+    (hradius : radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2)
     (hpositive : 0 < radius) (z : CubicalCell4) :
     covariantSpinorHelicityProjector sign radius px py pz
         (covariantSpinorHelicityProjector sign radius px py pz z) =
       covariantSpinorHelicityProjector sign radius px py pz z := by
   have hsq := covariant_spinor_momentum_helicity_square
     radius px py pz hradius hpositive z
-  have hsignC : (sign : ℂ)^2 = 1 := by exact_mod_cast hsign
+  have hsignC : (sign : ℂ) ^ 2 = 1 := by exact_mod_cast hsign
   have hlinear := covariant_spinor_momentum_helicity_linear radius px py pz
     (1 / 2 : ℂ) (sign : ℂ) z
       (covariantSpinorMomentumHelicity radius px py pz z)
@@ -152,8 +152,8 @@ theorem covariant_spinor_helicity_projector_idempotent
 
 theorem covariant_spinor_helicity_projector_is_eigenbranch
     (sign radius px py pz : ℝ)
-    (hsign : sign^2 = 1)
-    (hradius : radius^2 = px^2 + py^2 + pz^2)
+    (hsign : sign ^ 2 = 1)
+    (hradius : radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2)
     (hpositive : 0 < radius) (z : CubicalCell4) :
     covariantSpinorMomentumHelicity radius px py pz
         (covariantSpinorHelicityProjector sign radius px py pz z) =
@@ -162,7 +162,7 @@ theorem covariant_spinor_helicity_projector_is_eigenbranch
           covariantSpinorHelicityProjector sign radius px py pz z component := by
   have hsq := covariant_spinor_momentum_helicity_square
     radius px py pz hradius hpositive z
-  have hsignC : (sign : ℂ)^2 = 1 := by exact_mod_cast hsign
+  have hsignC : (sign : ℂ) ^ 2 = 1 := by exact_mod_cast hsign
   rw [show covariantSpinorMomentumHelicity radius px py pz
       (covariantSpinorHelicityProjector sign radius px py pz z) =
       fun component =>
@@ -181,7 +181,7 @@ theorem covariant_spinor_helicity_projector_is_eigenbranch
 
 structure MomentumHelicityCertificate : Prop where
   square : ∀ radius px py pz,
-    radius^2 = px^2 + py^2 + pz^2 → 0 < radius → ∀ z,
+    radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 → 0 < radius → ∀ z,
       covariantSpinorMomentumHelicity radius px py pz
           (covariantSpinorMomentumHelicity radius px py pz z) =
         fun component => (1 / 4 : ℂ) * z component
@@ -190,12 +190,12 @@ structure MomentumHelicityCertificate : Prop where
       covariantSpinorHelicityProjector 1 radius px py pz z component +
         covariantSpinorHelicityProjector (-1) radius px py pz z component) = z
   idempotent : ∀ sign radius px py pz,
-    sign^2 = 1 → radius^2 = px^2 + py^2 + pz^2 → 0 < radius → ∀ z,
+    sign ^ 2 = 1 → radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 → 0 < radius → ∀ z,
       covariantSpinorHelicityProjector sign radius px py pz
           (covariantSpinorHelicityProjector sign radius px py pz z) =
         covariantSpinorHelicityProjector sign radius px py pz z
   eigenbranch : ∀ sign radius px py pz,
-    sign^2 = 1 → radius^2 = px^2 + py^2 + pz^2 → 0 < radius → ∀ z,
+    sign ^ 2 = 1 → radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 → 0 < radius → ∀ z,
       covariantSpinorMomentumHelicity radius px py pz
           (covariantSpinorHelicityProjector sign radius px py pz z) =
         fun component =>

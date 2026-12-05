@@ -8,16 +8,16 @@ module
 
 public import LeanDirac.SpinorSectorBasis
 
-@[expose] public section
-
-
 /-!
 # covariant spin sums
 
 The sums are built from the two native-channel branch bases.  With the
-repository normalization `u^dagger u = energy` and `ubar u = mass`, the
+repository normalization `u ^ dagger u = energy` and `ubar u = mass`, the
 standard covariant numerators carry a factor of one half.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -73,9 +73,9 @@ private theorem covariant_spinor_scale_ratio_half
 private theorem covariant_spinor_ratio_square_momentum_square
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     positiveFrequencyRatio mass energy ^ 2 *
-        (px^2 + py^2 + pz^2) = (energy - mass) / 2 := by
+        (px ^ 2 + py ^ 2 + pz ^ 2) = (energy - mass) / 2 := by
   have hdenom : energy + mass ≠ 0 := ne_of_gt hpositive
   have hscale := positive_frequency_scale_square mass energy
     (le_of_lt hpositive)
@@ -86,15 +86,15 @@ private theorem covariant_spinor_ratio_square_momentum_square
 private structure CovariantSpinorSpinSumNormalizationFacts
     (mass energy px py pz : ℝ) : Prop where
   scaleSq :
-    (positiveFrequencyScale mass energy : ℂ)^2 =
+    (positiveFrequencyScale mass energy : ℂ) ^ 2 =
       ((energy : ℂ) + (mass : ℂ)) / 2
   scaleRatio :
     (positiveFrequencyScale mass energy : ℂ) *
       (positiveFrequencyRatio mass energy : ℂ) = 1 / 2
   lowerSq :
-    (positiveFrequencyRatio mass energy : ℂ)^2 * (px : ℂ)^2 +
-        (positiveFrequencyRatio mass energy : ℂ)^2 * (py : ℂ)^2 +
-        (positiveFrequencyRatio mass energy : ℂ)^2 * (pz : ℂ)^2 =
+    (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (px : ℂ) ^ 2 +
+        (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (py : ℂ) ^ 2 +
+        (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (pz : ℂ) ^ 2 =
       ((energy : ℂ) - (mass : ℂ)) / 2
   crossLeft : ∀ z : ℂ,
     (positiveFrequencyRatio mass energy : ℂ) * z *
@@ -106,7 +106,7 @@ private structure CovariantSpinorSpinSumNormalizationFacts
 private theorem covariant_spinor_spin_sum_normalization_facts
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     CovariantSpinorSpinSumNormalizationFacts mass energy px py pz := by
   have hscale := positive_frequency_scale_square mass energy
     (le_of_lt hpositive)
@@ -114,7 +114,7 @@ private theorem covariant_spinor_spin_sum_normalization_facts
   have hlower := covariant_spinor_ratio_square_momentum_square
     mass energy px py pz hpositive hshell
   have hscaleC :
-      (positiveFrequencyScale mass energy : ℂ)^2 =
+      (positiveFrequencyScale mass energy : ℂ) ^ 2 =
         (((energy + mass) / 2 : ℝ) : ℂ) := by exact_mod_cast hscale
   have hcrossC :
       (positiveFrequencyScale mass energy : ℂ) *
@@ -125,14 +125,14 @@ private theorem covariant_spinor_spin_sum_normalization_facts
       _ = (((1 / 2 : ℝ)) : ℂ) := by rw [hcross]
       _ = (1 / 2 : ℂ) := by norm_num
   have hlowerC :
-      (positiveFrequencyRatio mass energy : ℂ)^2 *
-          ((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) =
+      (positiveFrequencyRatio mass energy : ℂ) ^ 2 *
+          ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) =
         (((energy - mass) / 2 : ℝ) : ℂ) := by exact_mod_cast hlower
   push_cast at hscaleC hlowerC
   have hlowerExpanded :
-      (positiveFrequencyRatio mass energy : ℂ)^2 * (px : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (py : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (pz : ℂ)^2 =
+      (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (px : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (py : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (pz : ℂ) ^ 2 =
         ((energy : ℂ) - (mass : ℂ)) / 2 := by
     linear_combination hlowerC
   refine ⟨hscaleC, hcrossC, hlowerExpanded, ?_, ?_⟩
@@ -150,21 +150,21 @@ private theorem covariant_spinor_spin_sum_normalization_facts
 theorem covariant_spinor_positive_covariant_spin_sum
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     covariantSpinorPositiveSpinSum mass energy px py pz =
       covariantSpinorPositiveCovariantNumerator mass energy px py pz := by
   have facts := covariant_spinor_spin_sum_normalization_facts
     mass energy px py pz hpositive hshell
   have hlowerNegativeX :
-      -((positiveFrequencyRatio mass energy : ℂ)^2 * (px : ℂ)^2) -
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (py : ℂ)^2 -
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (pz : ℂ)^2 =
+      -((positiveFrequencyRatio mass energy : ℂ) ^ 2 * (px : ℂ) ^ 2) -
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (py : ℂ) ^ 2 -
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (pz : ℂ) ^ 2 =
         (energy : ℂ) * (-1 / 2) + (mass : ℂ) * (1 / 2) := by
     linear_combination -facts.lowerSq
   have hlowerNegativeZ :
-      -((positiveFrequencyRatio mass energy : ℂ)^2 * (pz : ℂ)^2) -
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (px : ℂ)^2 -
-          (positiveFrequencyRatio mass energy : ℂ)^2 * (py : ℂ)^2 =
+      -((positiveFrequencyRatio mass energy : ℂ) ^ 2 * (pz : ℂ) ^ 2) -
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (px : ℂ) ^ 2 -
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 * (py : ℂ) ^ 2 =
         (energy : ℂ) * (-1 / 2) + (mass : ℂ) * (1 / 2) := by
     linear_combination -facts.lowerSq
   funext row column
@@ -188,8 +188,6 @@ theorem covariant_spinor_positive_covariant_spin_sum
   all_goals try rw [hlowerNegativeX]
   all_goals try rw [hlowerNegativeZ]
   all_goals first
-    | assumption
-    | rfl
     | linear_combination facts.scaleRatio
     | linear_combination facts.lowerSq
     | linear_combination facts.scaleSq
@@ -198,7 +196,7 @@ theorem covariant_spinor_positive_covariant_spin_sum
 theorem covariant_spinor_antiparticle_covariant_spin_sum
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     covariantSpinorAntiparticleSpinSum mass energy px py pz =
       covariantSpinorAntiparticleCovariantNumerator mass energy px py pz := by
   have facts := covariant_spinor_spin_sum_normalization_facts
@@ -207,7 +205,8 @@ theorem covariant_spinor_antiparticle_covariant_spin_sum
   fin_cases row <;> fin_cases column <;>
     simp [covariantSpinorAntiparticleSpinSum, covariantSpinorAntiparticleCovariantNumerator,
       covariantSpinorCovariantOuterEntry, covariantSpinorDiracAdjointComponent,
-      covariantSpinorAntiparticleSpinor, covariantSpinorTwoChannelBasis, covariantSpinorOperatorEntry,
+      covariantSpinorAntiparticleSpinor, covariantSpinorTwoChannelBasis,
+      covariantSpinorOperatorEntry,
       covariantSpinorMomentumSlash, covariantSpinorCovariantMomentum, covariantSpinorGamma,
       cubicalGammaTime, cubicalGammaSpace, cubicalAlpha,
       normalizedNegativeFrequencyEmbedding, positivePauliSpatial,
@@ -223,8 +222,6 @@ theorem covariant_spinor_antiparticle_covariant_spin_sum
   all_goals try rw [facts.crossRight]
   all_goals try rw [facts.lowerSq]
   all_goals first
-    | assumption
-    | rfl
     | linear_combination facts.scaleRatio
     | linear_combination facts.lowerSq
     | linear_combination facts.scaleSq
@@ -233,12 +230,12 @@ theorem covariant_spinor_antiparticle_covariant_spin_sum
 structure CovariantSpinSumCertificate : Prop where
   positive : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 →
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
       covariantSpinorPositiveSpinSum mass energy px py pz =
         covariantSpinorPositiveCovariantNumerator mass energy px py pz
   antiparticle : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 →
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
       covariantSpinorAntiparticleSpinSum mass energy px py pz =
         covariantSpinorAntiparticleCovariantNumerator mass energy px py pz
 

@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CovariantSpinors
 
-@[expose] public section
-
-
 /-!
 # exact two-state energy sectors
 
@@ -19,6 +16,9 @@ embedding is an injective image of exactly two native complex amplitudes.
 Together with the pre-existing inverse spectral readout, this gives a genuine
 two-plus-two branch decomposition rather than four projected seed vectors.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -60,7 +60,7 @@ theorem covariant_spinor_positive_negative_inner_orthogonal
 theorem covariant_spinor_positive_spinors_energy_orthogonal
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (first second : Fin 2) :
     cubicalCell4Inner
         (covariantSpinorPositiveSpinor mass energy px py pz first)
@@ -69,9 +69,9 @@ theorem covariant_spinor_positive_spinors_energy_orthogonal
   have hcoeff := spectral_normalization_coefficient
     mass energy px py pz hpositive hshell
   have hcoeffC :
-      (positiveFrequencyScale mass energy : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 *
-            ((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) =
+      (positiveFrequencyScale mass energy : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 *
+            ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) =
         (energy : ℂ) := by
     exact_mod_cast hcoeff
   fin_cases first <;> fin_cases second <;>
@@ -86,7 +86,7 @@ theorem covariant_spinor_positive_spinors_energy_orthogonal
 theorem covariant_spinor_negative_spinors_energy_orthogonal
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (first second : Fin 2) :
     cubicalCell4Inner
         (covariantSpinorNegativeBranchSpinor mass energy px py pz first)
@@ -95,9 +95,9 @@ theorem covariant_spinor_negative_spinors_energy_orthogonal
   have hcoeff := spectral_normalization_coefficient
     mass energy px py pz hpositive hshell
   have hcoeffC :
-      (positiveFrequencyScale mass energy : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 *
-            ((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) =
+      (positiveFrequencyScale mass energy : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 *
+            ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) =
         (energy : ℂ) := by
     exact_mod_cast hcoeff
   fin_cases first <;> fin_cases second <;>
@@ -112,7 +112,7 @@ theorem covariant_spinor_negative_spinors_energy_orthogonal
 theorem covariant_spinor_every_spinor_has_unique_two_plus_two_coordinates
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (z : CubicalCell4) :
     ∃! coordinates : UniformCell2 × UniformCell2,
       (fun component =>
@@ -171,21 +171,21 @@ structure SpinorSectorBasisCertificate : Prop where
         (normalizedNegativeFrequencyEmbedding mass energy px py pz negative) = 0
   positiveGram : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ first second,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ first second,
       cubicalCell4Inner
           (covariantSpinorPositiveSpinor mass energy px py pz first)
           (covariantSpinorPositiveSpinor mass energy px py pz second) =
         if first = second then (energy : ℂ) else 0
   negativeGram : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ first second,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ first second,
       cubicalCell4Inner
           (covariantSpinorNegativeBranchSpinor mass energy px py pz first)
           (covariantSpinorNegativeBranchSpinor mass energy px py pz second) =
         if first = second then (energy : ℂ) else 0
   uniqueCoordinates : ∀ mass energy px py pz,
     energy ≠ 0 → 0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ z,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ z,
       ∃! coordinates : UniformCell2 × UniformCell2,
         (fun component =>
           normalizedPositiveFrequencyEmbedding mass energy px py pz

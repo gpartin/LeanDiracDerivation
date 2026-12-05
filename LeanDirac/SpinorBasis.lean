@@ -8,12 +8,12 @@ module
 
 public import LeanDirac.FreeSpinorFramework
 
-@[expose] public section
-
-
 /-!
 # complete orthonormal spinor basis
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

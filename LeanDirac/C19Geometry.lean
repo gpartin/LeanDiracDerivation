@@ -8,15 +8,17 @@ module
 
 public import LeanDirac.Foundation
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 DIRAC-001 substrate geometry. C19 consists of the owning center site plus
 eighteen neighbors: six face neighbors and twelve edge neighbors. This module
 indexes those eighteen neighbors; the center is represented by `Site` itself.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 abbrev C19Neighbor := Fin 18
 

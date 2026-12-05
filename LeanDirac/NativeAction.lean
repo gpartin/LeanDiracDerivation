@@ -9,11 +9,13 @@ module
 public import LeanDirac.ExteriorArea
 public import LeanDirac.C19Geometry
 
+/-! Equal-metric tangent action used by the Dirac factorization. -/
+
 @[expose] public section
 
 namespace LeanDirac
 
-/-! Equal-metric tangent action used by the Dirac factorization. -/
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators
@@ -21,7 +23,7 @@ open BigOperators
 def sitePotential (chi0 : ℝ) (state : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
   let rhoChi := density (state.chi site)
-  (rhoChi - chi0^2)^2 / 4 + rhoChi * rhoPsi / 2 + rhoPsi^2 / 4
+  (rhoChi - chi0 ^ 2) ^ 2 / 4 + rhoChi * rhoPsi / 2 + rhoPsi ^ 2 / 4
 
 def potential [Fintype Site] [Fintype Edge]
     (chi0 : ℝ) (state : State Site) (bond : Edge → Bond Site) : ℝ :=
@@ -117,16 +119,15 @@ theorem c19_hamiltonian_nonnegative [Fintype Site]
 
 theorem total_capacity_coefficients_unique
     (a mu chi0 : ℝ) (hunit : 4 * a = 1)
-    (hvacuum : 2 * mu = chi0^2) :
-    a = 1/4 ∧ mu = chi0^2/2 := by
+    (hvacuum : 2 * mu = chi0 ^ 2) :
+    a = 1 / 4 ∧ mu = chi0 ^ 2 / 2 := by
   constructor <;> linarith
 
 theorem total_capacity_expansion (rhoChi rhoPsi chi0 : ℝ) :
-    (rhoChi + rhoPsi)^2 / 4 - chi0^2 * rhoChi / 2 + chi0^4 / 4 =
-      (rhoChi - chi0^2)^2 / 4 +
-        rhoChi * rhoPsi / 2 + rhoPsi^2 / 4 := by
+    (rhoChi + rhoPsi) ^ 2 / 4 - chi0 ^ 2 * rhoChi / 2 + chi0 ^ 4 / 4 =
+      (rhoChi - chi0 ^ 2) ^ 2 / 4 +
+        rhoChi * rhoPsi / 2 + rhoPsi ^ 2 / 4 := by
   ring
 
 end
 end LeanDirac
-

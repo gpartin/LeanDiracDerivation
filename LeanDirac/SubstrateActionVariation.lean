@@ -9,9 +9,6 @@ module
 public import LeanDirac.SubstrateAction
 public import LeanDirac.NativeVariation
 
-@[expose] public section
-
-
 /-!
 # Substrate-action first variation
 
@@ -19,13 +16,18 @@ This module differentiates the substrate potential directly. It remains
 upstream of every Dirac, Clifford, and spinor completion theorem.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators
 
 def substrateRadialWellFirstVariation (chi0Value rhoChi chiPair : Real) : Real :=
-  3 * (rhoChi - chi0Value^2)^5 / chi0Value^8 * chiPair
+  3 * (rhoChi - chi0Value ^ 2) ^ 5 / chi0Value ^ 8 * chiPair
 
 theorem substrate_radial_well_hasDerivAt
     (chi0Value : Real) (state direction : State Site) (site : Site) :
@@ -43,8 +45,8 @@ theorem substrate_radial_well_hasDerivAt
     convert hChi using 1
     funext eps
     simp [stateLine, c3Line, c3QuadraticLine]
-  have h := ((hChi'.sub_const (chi0Value^2)).pow 6).div_const
-    (4 * chi0Value^8)
+  have h := ((hChi'.sub_const (chi0Value ^ 2)).pow 6).div_const
+    (4 * chi0Value ^ 8)
   convert h using 1
   · funext eps
     simp [substrateRadialWell, Pi.pow_apply]
@@ -177,7 +179,7 @@ theorem substrate_potential_hasDerivAt [Fintype Site] [Fintype Edge]
     simp [substratePotential]
   · rfl
 
-structure SubstrateActionVariationCertificate : Prop where
+structure SubstrateActionVariationCertificate (Site : Type) : Prop where
   siteVariation : forall (chi0Value : Real)
     (state direction : State Site) (site : Site),
     AnalyticHasDerivAt
@@ -198,7 +200,7 @@ structure SubstrateActionVariationCertificate : Prop where
         substratePotential chi0Value (stateLine state direction eps) bond)
       (substratePotentialFirstVariation chi0Value state direction bond) 0
 
-theorem substrate_action_variation : SubstrateActionVariationCertificate where
+theorem substrate_action_variation : SubstrateActionVariationCertificate Site where
   siteVariation := substrate_site_potential_hasDerivAt
   springVariation := substrate_chi_spring_bond_hasDerivAt
   potentialVariation := substrate_potential_hasDerivAt

@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.FirstPrinciplesFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Second-order phase coordinates for the native centered recurrence
 
@@ -23,6 +19,10 @@ identical recurrence.  Its one-step local defect relative to the exact native
 tangent generator is exactly cubic in `dt`.
 -/
 
+@[expose] public section
+
+namespace LeanDirac
+
 open Complex Filter Topology
 noncomputable section
 
@@ -30,14 +30,14 @@ def uniformVerletPrevious
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 := fun component =>
   phase.1 component - (dt : ℂ) * phase.2 component -
-    ((dt^2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
+    ((dt ^ 2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
       phase.1 component
 
 def uniformVerletNext
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 := fun component =>
   phase.1 component + (dt : ℂ) * phase.2 component -
-    ((dt^2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
+    ((dt ^ 2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
       phase.1 component
 
 def uniformVerletNextVelocity
@@ -74,7 +74,7 @@ theorem uniform_verlet_position_is_centered_recurrence
     uniformVerletNext r dt momentum phase = fun component =>
       2 * phase.1 component -
         uniformVerletPrevious r dt momentum phase component -
-        (dt^2 * uniformVacuumModalSquare r momentum : ℝ) *
+        (dt ^ 2 * uniformVacuumModalSquare r momentum : ℝ) *
           phase.1 component := by
   funext component
   simp [uniformVerletNext, uniformVerletPrevious]
@@ -87,22 +87,22 @@ def uniformNativeTaylor2
   let second := uniformVacuumNativeGenerator r momentum first
   (fun component =>
       phase.1 component + (dt : ℂ) * first.1 component +
-        ((dt^2 / 2 : ℝ) : ℂ) * second.1 component,
+        ((dt ^ 2 / 2 : ℝ) : ℂ) * second.1 component,
     fun component =>
       phase.2 component + (dt : ℂ) * first.2 component +
-        ((dt^2 / 2 : ℝ) : ℂ) * second.2 component)
+        ((dt ^ 2 / 2 : ℝ) : ℂ) * second.2 component)
 
 def uniformVerletLocalDefect
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
   (fun _ => 0,
     fun component =>
-      (((dt^3 / 4) * (uniformVacuumModalSquare r momentum)^2 : ℝ) : ℂ) *
+      (((dt ^ 3 / 4) * (uniformVacuumModalSquare r momentum) ^ 2 : ℝ) : ℂ) *
         phase.1 component)
 
 /-- Exact local-error identity.  The actual centered native step equals the
 second-order Taylor step of its own action-derived tangent generator plus a
-single displayed `dt^3` defect. -/
+single displayed `dt ^ 3` defect. -/
 theorem uniform_verlet_step_is_second_order
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) :
@@ -130,7 +130,7 @@ theorem uniform_verlet_local_defect_readout_scale
     uniformActionToStandardDirac r momentum
         (uniformVerletLocalDefect r dt momentum phase) =
       fun component =>
-        ((dt^3 : ℝ) : ℂ) *
+        ((dt ^ 3 : ℝ) : ℂ) *
           uniformActionToStandardDirac r momentum
             (uniformVerletLocalDefect r 1 momentum phase) component := by
   funext component
@@ -142,7 +142,7 @@ theorem uniform_verlet_local_defect_readout_scale
       cubicalStandardAlphaZ] <;>
     ring
 
-/-- Dividing the one-step error by `dt^2` still tends to zero.  This is the
+/-- Dividing the one-step error by `dt ^ 2` still tends to zero.  This is the
 local consistency ingredient for a globally second-order convergence proof;
 stability is established separately and no accumulated-error bound is
 claimed by this theorem alone. -/
@@ -154,14 +154,14 @@ theorem uniform_verlet_local_defect_is_little_o_dt_sq
         if dt = 0 then 0 else
           uniformActionToStandardDirac r momentum
               (uniformVerletLocalDefect r dt momentum phase) component /
-            ((dt^2 : ℝ) : ℂ))
+            ((dt ^ 2 : ℝ) : ℂ))
       (nhds 0) (nhds 0) := by
   have hfun :
       (fun dt : ℝ =>
         if dt = 0 then 0 else
           uniformActionToStandardDirac r momentum
                 (uniformVerletLocalDefect r dt momentum phase) component /
-              ((dt^2 : ℝ) : ℂ)) =
+              ((dt ^ 2 : ℝ) : ℂ)) =
       (fun dt : ℝ =>
         (dt : ℂ) *
           uniformActionToStandardDirac r momentum

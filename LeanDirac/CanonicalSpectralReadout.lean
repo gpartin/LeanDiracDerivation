@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.PositiveFrequencyCurrentBridge
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Canonical spectral readout of the native Klein--Gordon phase space
 
@@ -20,6 +16,10 @@ uniquely into positive- and negative-frequency amplitudes.  This file maps
 those amplitudes to the corresponding energy eigenspaces of the cube-derived
 Hamiltonian, and constructs the inverse map explicitly.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex BigOperators
 noncomputable section
@@ -86,7 +86,7 @@ def normalizedNegativeFrequencyEmbedding
 theorem normalized_negative_frequency_is_energy_eigenstate
     (mass energy px py pz : ℝ)
     (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) :
     cubicalStandardHamiltonian (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
         (normalizedNegativeFrequencyEmbedding mass energy px py pz q) =
@@ -97,26 +97,26 @@ theorem normalized_negative_frequency_is_energy_eigenstate
       positiveFrequencyScale mass energy := by
     simp [positiveFrequencyRatio, hdenom]
   have hmassShell : mass * (energy + mass) +
-        (px^2 + py^2 + pz^2) = energy * (energy + mass) := by
+        (px ^ 2 + py ^ 2 + pz ^ 2) = energy * (energy + mass) := by
     nlinarith
   have htop : mass * positiveFrequencyRatio mass energy -
         positiveFrequencyScale mass energy =
       -energy * positiveFrequencyRatio mass energy := by
     nlinarith [hratio]
   have hbottom :
-      -(px^2 + py^2 + pz^2) * positiveFrequencyRatio mass energy -
+      -(px ^ 2 + py ^ 2 + pz ^ 2) * positiveFrequencyRatio mass energy -
         mass * positiveFrequencyScale mass energy =
       -energy * positiveFrequencyScale mass energy := by
     calc
-      -(px^2 + py^2 + pz^2) * positiveFrequencyRatio mass energy -
+      -(px ^ 2 + py ^ 2 + pz ^ 2) * positiveFrequencyRatio mass energy -
           mass * positiveFrequencyScale mass energy =
         -positiveFrequencyRatio mass energy *
-          ((px^2 + py^2 + pz^2) + mass * (energy + mass)) := by
+          ((px ^ 2 + py ^ 2 + pz ^ 2) + mass * (energy + mass)) := by
             rw [← hratio]
             ring
       _ = -positiveFrequencyRatio mass energy *
           (energy * (energy + mass)) := by
-        rw [show (px^2 + py^2 + pz^2) + mass * (energy + mass) =
+        rw [show (px ^ 2 + py ^ 2 + pz ^ 2) + mass * (energy + mass) =
           energy * (energy + mass) by nlinarith [hmassShell]]
       _ = -energy * positiveFrequencyScale mass energy := by
         rw [← hratio]
@@ -126,7 +126,7 @@ theorem normalized_negative_frequency_is_energy_eigenstate
       -(energy : ℂ) * (positiveFrequencyRatio mass energy : ℂ) := by
     exact_mod_cast htop
   have hbottomC :
-      -((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) *
+      -((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) *
           (positiveFrequencyRatio mass energy : ℂ) -
         (mass : ℂ) * (positiveFrequencyScale mass energy : ℂ) =
       -(energy : ℂ) * (positiveFrequencyScale mass energy : ℂ) := by
@@ -211,7 +211,7 @@ theorem canonical_spectral_readout_negative_phase
 
 theorem native_amplitudes_of_kg_generator
     (mass energy px py pz : ℝ) (henergy : energy ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (phase : UniformTwoChannelPhase) :
     nativePositiveAmplitude energy
         (uniformTwoChannelKleinGordonVector (mass : ℂ)
@@ -225,8 +225,8 @@ theorem native_amplitudes_of_kg_generator
         fun component =>
           I * (energy : ℂ) *
             nativeNegativeAmplitude energy phase component := by
-  have hshellC : ((mass : ℂ)^2 + (px : ℂ)^2 +
-      (py : ℂ)^2 + (pz : ℂ)^2) = (energy : ℂ)^2 := by
+  have hshellC : ((mass : ℂ) ^ 2 + (px : ℂ) ^ 2 +
+      (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) = (energy : ℂ) ^ 2 := by
     exact_mod_cast hshell.symm
   constructor <;> funext component <;>
     simp [nativePositiveAmplitude, nativeNegativeAmplitude,
@@ -278,7 +278,7 @@ phase space with the same cubical Hamiltonian. -/
 theorem canonical_spectral_readout_intertwines
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralReadout mass energy px py pz
         (uniformTwoChannelKleinGordonVector (mass : ℂ)
@@ -357,10 +357,10 @@ def canonicalSpectralReadoutInverse
 theorem spectral_normalization_coefficient
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     positiveFrequencyScale mass energy ^ 2 +
         positiveFrequencyRatio mass energy ^ 2 *
-          (px^2 + py^2 + pz^2) = energy := by
+          (px ^ 2 + py ^ 2 + pz ^ 2) = energy := by
   have hdenom : energy + mass ≠ 0 := ne_of_gt hpositive
   have hscale := positive_frequency_scale_square mass energy (le_of_lt hpositive)
   rw [positiveFrequencyRatio]
@@ -371,7 +371,7 @@ theorem spectral_normalization_coefficient
 theorem spectral_coordinates_extract_embeddings
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (positive negative : UniformCell2) :
     let z : CubicalCell4 := fun component =>
       normalizedPositiveFrequencyEmbedding mass energy px py pz positive component +
@@ -382,9 +382,9 @@ theorem spectral_coordinates_extract_embeddings
   have hcoeff := spectral_normalization_coefficient
     mass energy px py pz hpositive hshell
   have hcoeffC :
-      (positiveFrequencyScale mass energy : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 *
-            ((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) =
+      (positiveFrequencyScale mass energy : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 *
+            ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) =
         (energy : ℂ) := by
     exact_mod_cast hcoeff
   constructor <;> funext component <;> fin_cases component <;>
@@ -403,7 +403,7 @@ theorem spectral_coordinates_extract_embeddings
 theorem canonical_spectral_readout_left_inverse
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralReadoutInverse mass energy px py pz
         (canonicalSpectralReadout mass energy px py pz phase) = phase := by
@@ -418,7 +418,7 @@ theorem canonical_spectral_readout_left_inverse
 theorem canonical_spectral_readout_injective
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     Function.Injective (canonicalSpectralReadout mass energy px py pz) := by
   intro first second heq
   have := congrArg
@@ -429,7 +429,7 @@ theorem canonical_spectral_readout_injective
 theorem spectral_embeddings_reconstruct_cell
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (z : CubicalCell4) :
     (fun component =>
       normalizedPositiveFrequencyEmbedding mass energy px py pz
@@ -439,9 +439,9 @@ theorem spectral_embeddings_reconstruct_cell
   have hcoeff := spectral_normalization_coefficient
     mass energy px py pz hpositive hshell
   have hcoeffC :
-      (positiveFrequencyScale mass energy : ℂ)^2 +
-          (positiveFrequencyRatio mass energy : ℂ)^2 *
-            ((px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2) =
+      (positiveFrequencyScale mass energy : ℂ) ^ 2 +
+          (positiveFrequencyRatio mass energy : ℂ) ^ 2 *
+            ((px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2) =
         (energy : ℂ) := by
     exact_mod_cast hcoeff
   funext component
@@ -461,7 +461,7 @@ theorem spectral_embeddings_reconstruct_cell
 theorem canonical_spectral_readout_right_inverse
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (z : CubicalCell4) :
     canonicalSpectralReadout mass energy px py pz
         (canonicalSpectralReadoutInverse mass energy px py pz z) = z := by
@@ -476,7 +476,7 @@ theorem canonical_spectral_readout_right_inverse
 theorem canonical_spectral_readout_bijective
     (mass energy px py pz : ℝ)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
     Function.Bijective (canonicalSpectralReadout mass energy px py pz) := by
   constructor
   · exact canonical_spectral_readout_injective
@@ -493,10 +493,10 @@ explicit finite-spacing sine remainder. -/
 theorem canonical_spectral_positive_phase_has_native_density_current
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (henergy : energy ≠ 0) (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 +
-      (c19ContinuumSpeed * momentum 0)^2 +
-      (c19ContinuumSpeed * momentum 1)^2 +
-      (c19ContinuumSpeed * momentum 2)^2)
+    (hshell : energy ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (axis : Fin 3) (q : UniformCell2) :
     cubicalCell4Density
         (canonicalSpectralReadout mass energy

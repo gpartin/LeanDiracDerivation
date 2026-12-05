@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.NativeAction
 
-@[expose] public section
-
-
 /-!
 # Substrate action
 
@@ -20,20 +17,25 @@ metric, and directed C19 wedge-area energy. It uses the sixth-power radial
 well and the directed C19 chi spring.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators
 
 def substrateRadialWell (chi0Value rhoChi : Real) : Real :=
-  (rhoChi - chi0Value^2)^6 / (4 * chi0Value^8)
+  (rhoChi - chi0Value ^ 2) ^ 6 / (4 * chi0Value ^ 8)
 
 def substrateSitePotential (chi0Value : Real) (state : State Site)
     (site : Site) : Real :=
   let rhoPsi := density (state.psi site)
   let rhoChi := density (state.chi site)
   substrateRadialWell chi0Value rhoChi +
-    rhoChi * rhoPsi / 2 + rhoPsi^2 / 4
+    rhoChi * rhoPsi / 2 + rhoPsi ^ 2 / 4
 
 def substrateChiSpringBond (state : State Site) (edge : Bond Site) : Real :=
   edge.weight / 2 * density
@@ -147,7 +149,7 @@ theorem substrate_c19_hamiltonian_nonnegative [Fintype Site]
     (substrate_potential_nonnegative chi0Value state (c19Bond geometry) hchi
       (fun edge => le_of_lt (c19_bond_weight_positive geometry edge)))
 
-structure SubstrateActionCertificate : Prop where
+structure SubstrateActionCertificate (Site : Type) : Prop where
   chi0Value : chi0 = 19
   kappaValue : kappa = 19
   kineticWeight : chiKineticNormalization = 1
@@ -160,16 +162,16 @@ structure SubstrateActionCertificate : Prop where
     (geometry : C19Lattice Site),
     0 <= normalizedSubstrateC19Hamiltonian state velocity geometry
 
-theorem substrate_action : SubstrateActionCertificate where
+theorem substrate_action : SubstrateActionCertificate Site where
   chi0Value := by norm_num [chi0]
   kappaValue := kappa_eq_nineteen
   kineticWeight := chi_kinetic_normalization_eq_one
   actionValue := by
-    intro Site inst state velocity geometry
+    intro inst state velocity geometry
     simp [normalizedSubstrateC19Lagrangian, chi0,
       chi_kinetic_normalization_eq_one]
   nonnegativeHamiltonian := by
-    intro Site inst state velocity geometry
+    intro inst state velocity geometry
     rw [normalized_substrate_hamiltonian_uses_equal_grade_kinetic_weight]
     exact substrate_c19_hamiltonian_nonnegative chi0 1 state velocity geometry
       (by norm_num [chi0]) (by norm_num)

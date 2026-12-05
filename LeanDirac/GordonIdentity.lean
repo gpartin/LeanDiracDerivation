@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.Helicity
 
-@[expose] public section
-
-
 /-!
 # forward on-shell Gordon relation
 
@@ -19,6 +16,9 @@ state.  It is not a non-forward electromagnetic vertex and does not prove
 `g = 2`.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
 
 noncomputable section
@@ -26,7 +26,7 @@ noncomputable section
 theorem free_spinor_forward_gordon_time
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) :
     mass * cubicalCell4Density
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -41,7 +41,7 @@ theorem free_spinor_forward_gordon_time
 theorem free_spinor_forward_gordon_space
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) (axis : Fin 3) :
     mass * cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -59,14 +59,14 @@ theorem free_spinor_forward_gordon_space
 structure FreeSpinorForwardGordonCertificate : Prop where
   time : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ q,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ q,
       mass * cubicalCell4Density
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
         energy * freeSpinorScalarBilinear
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q)
   space : ∀ mass energy px py pz,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ q axis,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ q axis,
       mass * cubicalDiracCurrent axis
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
         c19ContinuumSpeed *

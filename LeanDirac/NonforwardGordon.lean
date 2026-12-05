@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CovariantSpinors
 
-@[expose] public section
-
-
 /-!
 # non-forward Gordon identity
 
@@ -19,6 +16,9 @@ already derived from the cube.  The non-forward identity is then a Clifford
 algebra consequence for independently chosen incoming and outgoing momenta.
 No electromagnetic field, form factor, or value of `g` is assumed.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -71,7 +71,7 @@ theorem covariant_spinor_nonforward_clifford_identity
 theorem covariant_spinor_positive_spinor_right_on_shell
     (mass energy px py pz : ℝ)
     (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (spin : Fin 2) :
     covariantSpinorRightOnShell mass energy px py pz
       (covariantSpinorPositiveSpinor mass energy px py pz spin) := by
@@ -101,7 +101,7 @@ theorem covariant_spinor_bilinear_dirac_residual_is_hamiltonian_residual
 theorem covariant_spinor_positive_spinor_left_on_shell
     (mass energy px py pz : ℝ)
     (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (spin : Fin 2) :
     covariantSpinorLeftOnShell mass energy px py pz
       (covariantSpinorPositiveSpinor mass energy px py pz spin) := by
@@ -209,9 +209,9 @@ theorem covariant_spinor_nonforward_gordon_for_native_spinors
     (mass outEnergy outPx outPy outPz inEnergy inPx inPy inPz : ℝ)
     (outSpin inSpin : Fin 2) (mu : Fin 4)
     (houtDenom : outEnergy + mass ≠ 0)
-    (houtShell : outEnergy^2 = mass^2 + outPx^2 + outPy^2 + outPz^2)
+    (houtShell : outEnergy ^ 2 = mass ^ 2 + outPx ^ 2 + outPy ^ 2 + outPz ^ 2)
     (hinDenom : inEnergy + mass ≠ 0)
-    (hinShell : inEnergy^2 = mass^2 + inPx^2 + inPy^2 + inPz^2) :
+    (hinShell : inEnergy ^ 2 = mass ^ 2 + inPx ^ 2 + inPy ^ 2 + inPz ^ 2) :
     (2 * mass : ℂ) *
         covariantSpinorDiracBilinear
           (covariantSpinorPositiveSpinor mass outEnergy outPx outPy outPz outSpin)
@@ -268,16 +268,16 @@ structure NonforwardGordonCertificate : Prop where
             covariantSpinorDiracBilinear left (covariantSpinorSigma mu nu) right
   nativeLeftOnShell : ∀ mass energy px py pz,
     energy + mass ≠ 0 →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ spin,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ spin,
       covariantSpinorLeftOnShell mass energy px py pz
         (covariantSpinorPositiveSpinor mass energy px py pz spin)
   nativeGordon : ∀ (mass outEnergy outPx outPy outPz
       inEnergy inPx inPy inPz : ℝ),
     ∀ (outSpin inSpin : Fin 2) (mu : Fin 4),
     outEnergy + mass ≠ 0 →
-    outEnergy^2 = mass^2 + outPx^2 + outPy^2 + outPz^2 →
+    outEnergy ^ 2 = mass ^ 2 + outPx ^ 2 + outPy ^ 2 + outPz ^ 2 →
     inEnergy + mass ≠ 0 →
-    inEnergy^2 = mass^2 + inPx^2 + inPy^2 + inPz^2 →
+    inEnergy ^ 2 = mass ^ 2 + inPx ^ 2 + inPy ^ 2 + inPz ^ 2 →
     (2 * mass : ℂ) *
         covariantSpinorDiracBilinear
           (covariantSpinorPositiveSpinor mass outEnergy outPx outPy outPz outSpin)

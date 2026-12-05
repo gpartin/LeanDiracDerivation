@@ -9,10 +9,6 @@ module
 public import LeanDirac.PositiveFrequencyPacketScope
 public import LeanDirac.FinitePeriodicFourierBasis
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Integrated positive-frequency packet bridge
 
@@ -22,6 +18,13 @@ cross terms vanish by character orthogonality.  This module proves that
 global statement with the same native amplitudes and canonical spectral
 readout used by the mode theorem.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex BigOperators
 open scoped InnerProductSpace
@@ -166,10 +169,10 @@ theorem periodic_positive_spectral_packet_density
     (henergy : ∀ mode, energy mode ≠ 0)
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
-      (energy mode)^2 = mass^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)^2) :
+      (energy mode) ^ 2 = mass ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) :
     periodicAveragedDiracDensity
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       ∑ mode, energy mode * uniformCell2Density (amplitude mode) := by
@@ -206,10 +209,10 @@ theorem periodic_integrated_positive_packet_charge_bridge
     (henergy : ∀ mode, energy mode ≠ 0)
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
-      (energy mode)^2 = mass^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)^2) :
+      (energy mode) ^ 2 = mass ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2) :
     periodicAveragedDiracDensity
         (periodicPositiveSpectralPacket L mass energy amplitude) =
       periodicAveragedNativePositiveCharge L energy amplitude := by
@@ -439,10 +442,10 @@ theorem periodic_integrated_positive_packet_current_bridge
     (henergy : ∀ mode, energy mode ≠ 0)
     (hpositive : ∀ mode, 0 < energy mode + mass)
     (hshell : ∀ mode,
-      (energy mode)^2 = mass^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1)^2 +
-        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2)^2)
+      (energy mode) ^ 2 = mass ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 0) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 1) ^ 2 +
+        (c19ContinuumSpeed * periodicQuantizedMomentum L mode 2) ^ 2)
     (axis : Fin 3) :
     periodicAveragedNativePositiveAxisFlux L axis amplitude =
       periodicAveragedDiracCurrent axis

@@ -8,10 +8,10 @@ module
 
 public import LeanDirac.FiniteLorentz
 
+/-! # discrete symmetries of the derived representation -/
+
 @[expose] public section
 
-
-/-! # discrete symmetries of the derived representation -/
 
 namespace LeanDirac
 
@@ -113,7 +113,7 @@ theorem free_fermion_cpt_preserves_density (z : CubicalCell4) :
   simp [cubicalCell4Density, freeFermionCPT, freeFermionChargeConjugate,
     freeFermionParity, freeFermionTimeReverse, cubicalStandardBeta,
     Complex.normSq, Fin.sum_univ_four]
-  all_goals ring
+  ring
 
 theorem free_fermion_cpt_commutes_spin
     (axis : Fin 3) (z : CubicalCell4) :

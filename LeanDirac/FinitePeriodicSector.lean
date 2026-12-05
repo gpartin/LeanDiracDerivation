@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.UniformVacuumDiscreteTime
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # The invariant native periodic tangent sector
 
@@ -22,6 +18,13 @@ periodic C19 lattice.  Its generator is the action-Hessian force proved in
 phase coordinates into that full lattice field, and the native generator
 preserves the image.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex
 noncomputable section
@@ -179,7 +182,6 @@ theorem periodic_full_native_tangent_embed_injective
       simp only [periodicFullNativeTangentEmbed,
         periodicNativeTangentState, periodicModeField] at hcomponent
       exact mul_left_cancel₀ hcharacter hcomponent
-
     · have hcomponent := congrArg
         (fun state => state.psi origin (1 : Fin 3)) hstate
       simp only [periodicFullNativeTangentEmbed,

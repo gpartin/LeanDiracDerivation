@@ -10,10 +10,6 @@ public import LeanDirac.UniformVacuumVerletStability
 public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Exact stable Verlet dispersion and its continuum-frequency limit
 
@@ -23,6 +19,10 @@ the corresponding characteristic root solves that recurrence for every
 iteration, and proves that frequency converges to the action-derived modal
 frequency as the timestep tends to zero.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex Filter Topology
 noncomputable section

@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.UniformVacuumVerletTime
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Stability of the native centered update on each Fourier mode
 
@@ -19,7 +15,7 @@ The preceding module proves an exact cubic one-step consistency defect.  This
 module adds the separate stability statement needed before that fact may be
 used in a convergence argument.  For every fixed native C19 mode, the
 velocity-Verlet form of the unchanged two-layer recurrence preserves an exact
-modified quadratic energy.  Inside `0 <= dt^2 Omega^2 <= 4` that energy is
+modified quadratic energy.  Inside `0 <= dt ^ 2 Omega ^ 2 <= 4` that energy is
 nonnegative and controls the iterates.
 
 No global-in-time error theorem is claimed here: preservation and local
@@ -27,12 +23,18 @@ consistency are the two proved ingredients, not a replacement for an
 accumulated-error estimate.
 -/
 
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Mode : Type}
+
 open Complex
 noncomputable section
 
 def uniformVerletStabilityParameter
     (r dt : ℝ) (momentum : LatticeMomentum) : ℝ :=
-  dt^2 * uniformVacuumModalSquare r momentum
+  dt ^ 2 * uniformVacuumModalSquare r momentum
 
 def uniformVerletStable
     (r dt : ℝ) (momentum : LatticeMomentum) : Prop :=

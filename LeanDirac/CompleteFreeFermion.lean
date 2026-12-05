@@ -9,15 +9,15 @@ module
 public import LeanDirac.DiscreteSymmetries
 public import LeanDirac.PacketBenchmarks
 
-@[expose] public section
-
-
 /-!
 # Complete free-fermion certificate
 
 This certificate assembles the free-fermion modules. Compilation does not
 widen the explicit claim boundary.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

@@ -9,10 +9,10 @@ module
 public import LeanDirac.ContinuumOperatorConvergence
 public import LeanDirac.BrillouinZoneAudit
 
+/-! # explicit finite-C19 artifact -/
+
 @[expose] public section
 
-
-/-! # explicit finite-C19 artifact -/
 
 namespace LeanDirac
 
@@ -30,7 +30,7 @@ theorem free_fermion_spatial_artifact_bound
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
     (hsmall : 2 * radius ≤ 1) :
-    |freeFermionSpatialArtifact momentum| ≤ 40 * radius^4 := by
+    |freeFermionSpatialArtifact momentum| ≤ 40 * radius ^ 4 := by
   rw [free_fermion_spatial_artifact_is_c19_remainder]
   exact c19_spatial_remainder_bound momentum radius hradius hmomentum hsmall
 
@@ -82,13 +82,13 @@ def freeFermionFaceDiagonalMomentum (r : ℝ) : LatticeMomentum
   | _ => 0
 
 theorem free_fermion_c19_sixth_axis_moment (r : ℝ) :
-    freeFermionC19SixthPhaseMoment (freeFermionAxisMomentum r) = 12 * r^6 := by
+    freeFermionC19SixthPhaseMoment (freeFermionAxisMomentum r) = 12 * r ^ 6 := by
   simp [freeFermionC19SixthPhaseMoment, freeFermionAxisMomentum, c19Weight,
     c19PhaseAngle, c19Coord, Fin.sum_univ_succ]
   ring
 
 theorem free_fermion_c19_sixth_face_diagonal_moment (r : ℝ) :
-    freeFermionC19SixthPhaseMoment (freeFermionFaceDiagonalMomentum r) = 144 * r^6 := by
+    freeFermionC19SixthPhaseMoment (freeFermionFaceDiagonalMomentum r) = 144 * r ^ 6 := by
   simp [freeFermionC19SixthPhaseMoment, freeFermionFaceDiagonalMomentum, c19Weight,
     c19PhaseAngle, c19Coord, Fin.sum_univ_succ]
   ring
@@ -99,11 +99,11 @@ or fitted anisotropy claim. -/
 theorem free_fermion_c19_sixth_order_anisotropy_witness :
     freeFermionC19SixthPhaseMoment (freeFermionAxisMomentum (Real.sqrt 2)) = 96 ∧
     freeFermionC19SixthPhaseMoment (freeFermionFaceDiagonalMomentum 1) = 144 ∧
-    (Real.sqrt 2)^2 = 2 * (1 : ℝ)^2 := by
-  have hsqrt : (Real.sqrt 2)^2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
+    (Real.sqrt 2) ^ 2 = 2 * (1 : ℝ) ^ 2 := by
+  have hsqrt : (Real.sqrt 2) ^ 2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
   constructor
   · rw [free_fermion_c19_sixth_axis_moment]
-    rw [show (Real.sqrt 2)^6 = ((Real.sqrt 2)^2)^3 by ring, hsqrt]
+    rw [show (Real.sqrt 2) ^ 6 = ((Real.sqrt 2) ^ 2) ^ 3 by ring, hsqrt]
     norm_num
   constructor
   · rw [free_fermion_c19_sixth_face_diagonal_moment]
@@ -116,15 +116,15 @@ structure FreeFermionLatticeArtifactCertificate : Prop where
     freeFermionSpatialArtifact momentum = c19SpatialRemainder momentum
   fourthOrderEnvelope : ∀ momentum radius,
     0 ≤ radius → (∀ axis, |momentum axis| ≤ radius) →
-      2 * radius ≤ 1 → |freeFermionSpatialArtifact momentum| ≤ 40 * radius^4
+      2 * radius ≤ 1 → |freeFermionSpatialArtifact momentum| ≤ 40 * radius ^ 4
   artifactZeroAtRest : freeFermionSpatialArtifact (fun _ => 0) = 0
   leadingFourthMomentIsotropic : ∀ momentum,
     freeFermionC19FourthPhaseMoment momentum =
       12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2) ^ 2
   sixthAxisMoment : ∀ r,
-    freeFermionC19SixthPhaseMoment (freeFermionAxisMomentum r) = 12 * r^6
+    freeFermionC19SixthPhaseMoment (freeFermionAxisMomentum r) = 12 * r ^ 6
   sixthFaceDiagonalMoment : ∀ r,
-    freeFermionC19SixthPhaseMoment (freeFermionFaceDiagonalMomentum r) = 144 * r^6
+    freeFermionC19SixthPhaseMoment (freeFermionFaceDiagonalMomentum r) = 144 * r ^ 6
 
 theorem free_fermion_lattice_artifacts : FreeFermionLatticeArtifactCertificate where
   exactArtifact := free_fermion_spatial_artifact_is_c19_remainder

@@ -10,10 +10,10 @@ public import LeanDirac.NonrelativisticLimit
 public import LeanDirac.UniformVacuumDiscreteTime
 public import LeanDirac.UniformVacuumVerletTime
 
+/-! # separated spatial and centered-time defects -/
+
 @[expose] public section
 
-
-/-! # separated spatial and centered-time defects -/
 
 namespace LeanDirac
 
@@ -27,7 +27,7 @@ structure ContinuumOperatorConvergenceCertificate : Prop where
   spatialFourthOrderBound : ∀ momentum radius,
     0 ≤ radius → (∀ axis, |momentum axis| ≤ radius) →
       2 * radius ≤ 1 →
-      |c19SpatialRemainder momentum| ≤ 40 * radius^4
+      |c19SpatialRemainder momentum| ≤ 40 * radius ^ 4
   centeredTimeDefectVanishes : ∀ r momentum phase component,
     Tendsto
       (fun dt : ℝ =>
@@ -40,7 +40,7 @@ structure ContinuumOperatorConvergenceCertificate : Prop where
         if dt = 0 then 0 else
           uniformActionToStandardDirac r momentum
               (uniformVerletLocalDefect r dt momentum phase) component /
-            ((dt^2 : ℝ) : ℂ))
+            ((dt ^ 2 : ℝ) : ℂ))
       (nhds 0) (nhds 0)
   finiteC19CurrentRemainderVanishes : ∀
       (momentum : LatticeMomentum) (axis : Fin 3) (q : UniformCell2),

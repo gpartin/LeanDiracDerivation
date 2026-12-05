@@ -11,12 +11,14 @@ public import LeanDirac.LatticeArtifacts
 public import LeanDirac.CopyClassification
 public import LeanDirac.ReadoutCharacterization
 
+/-! # declared robustness and uniqueness scope -/
+
 @[expose] public section
 
 
-/-! # declared robustness and uniqueness scope -/
-
 namespace LeanDirac
+
+variable {Mode : Type}
 
 noncomputable section
 open Filter Topology
