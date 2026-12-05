@@ -22,10 +22,12 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Positive-energy spinor obtained by applying the positive spectral projector to a rest-spin seed. -/
 def freeSpinorPositiveSpinor
     (mass px py pz energy : ℝ) (seed : Fin 4) : CubicalCell4 :=
   freeFermionPositiveProjector mass px py pz energy (standardCell4Basis seed)
 
+/-- A negative-energy spinor obtained by applying the spectral projector to a basis seed. -/
 def freeSpinorNegativeSpinor
     (mass px py pz energy : ℝ) (seed : Fin 4) : CubicalCell4 :=
   freeFermionNegativeProjector mass px py pz energy (standardCell4Basis seed)
@@ -61,6 +63,7 @@ theorem free_spinor_seed_splits_into_energy_branches
   exact free_fermion_projectors_complete mass px py pz energy
     (standardCell4Basis seed)
 
+/-- Certificate for the projected free-spinor energy eigenstates. -/
 structure FreeSpinorProjectedSpinorCertificate : Prop where
   positiveEigenstate : ∀ mass px py pz energy,
     energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,

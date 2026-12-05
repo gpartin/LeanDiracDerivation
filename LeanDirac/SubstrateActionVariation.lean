@@ -26,6 +26,7 @@ variable {Site : Type} {Edge : Type*}
 noncomputable section
 open BigOperators
 
+/-- Directional first variation of the sixth-power chi radial well. -/
 def substrateRadialWellFirstVariation (chi0Value rhoChi chiPair : Real) : Real :=
   3 * (rhoChi - chi0Value ^ 2) ^ 5 / chi0Value ^ 8 * chiPair
 
@@ -54,6 +55,7 @@ theorem substrate_radial_well_hasDerivAt
     simp [stateLine, c3Line]
     ring
 
+/-- Directional first variation of the complete on-site substrate potential. -/
 def substrateSitePotentialFirstVariation (chi0Value : Real)
     (state direction : State Site) (site : Site) : Real :=
   let rhoPsi := density (state.psi site)
@@ -98,9 +100,11 @@ theorem substrate_site_potential_hasDerivAt (chi0Value : Real)
     simp [stateLine, c3Line]
     ring
 
+/-- Difference of chi values across a directed bond. -/
 def chiBondDifference (state : State Site) (edge : Bond Site) : C3 :=
   difference (state.chi edge.source) (state.chi edge.target)
 
+/-- Difference of the chi variation across a directed bond. -/
 def chiBondFirstVariation (direction : State Site) (edge : Bond Site) : C3 :=
   difference (direction.chi edge.source) (direction.chi edge.target)
 
@@ -114,6 +118,7 @@ theorem chi_bond_state_line_exact (state direction : State Site)
     c3Add, c3ScaleReal, difference]
   ring
 
+/-- Directional first variation of one chi spring-bond energy. -/
 def substrateChiSpringBondFirstVariation
     (state direction : State Site) (edge : Bond Site) : Real :=
   edge.weight * c3RealPair (chiBondDifference state edge)
@@ -144,6 +149,7 @@ theorem substrate_chi_spring_bond_hasDerivAt
   · unfold substrateChiSpringBondFirstVariation
     ring
 
+/-- Directional first variation of the complete finite substrate potential. -/
 def substratePotentialFirstVariation [Fintype Site] [Fintype Edge]
     (chi0Value : Real) (state direction : State Site)
     (bond : Edge -> Bond Site) : Real :=
@@ -179,6 +185,7 @@ theorem substrate_potential_hasDerivAt [Fintype Site] [Fintype Edge]
     simp [substratePotential]
   · rfl
 
+/-- Certificate that the stated on-site, spring, and total expressions are the action's analytic first variations. -/
 structure SubstrateActionVariationCertificate (Site : Type) : Prop where
   siteVariation : forall (chi0Value : Real)
     (state direction : State Site) (site : Site),

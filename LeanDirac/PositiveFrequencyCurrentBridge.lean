@@ -78,6 +78,7 @@ theorem positive_frequency_scale_square
     positiveFrequencyScale mass energy ^ 2 = (energy + mass) / 2 := by
   exact Real.sq_sqrt (div_nonneg h (by norm_num))
 
+/-- The coefficient of the momentum-dependent block in the positive-frequency embedding. -/
 def positiveFrequencyRatio (mass energy : ℝ) : ℝ :=
   positiveFrequencyScale mass energy / (energy + mass)
 
@@ -487,6 +488,7 @@ theorem uniform_native_positive_axis_flux_eq_finite_c19
   intro direction _
   ring
 
+/-- The exact sine-minus-phase defect in the finite C19 current along one axis. -/
 def finiteC19CurrentRemainder
     (momentum : LatticeMomentum) (axis : Fin 3)
     (q : UniformCell2) : ℝ :=

@@ -116,8 +116,9 @@ def EqualMetricReferenceModeToFreeDirac : Prop :=
       AnalyticHasDerivAt
         (fun eps : ℝ =>
           potentialFirstVariation chi0
-            (periodicTransverseComponentState chi0 eps component
-              (periodicModeField mode (phase.1 component)))
+            (uniformTransverseState chi0 eps
+              (periodicModeField mode (phase.1 0))
+              (periodicModeField mode (phase.1 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))

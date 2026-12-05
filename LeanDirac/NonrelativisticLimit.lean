@@ -17,6 +17,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Euclidean squared magnitude of the three-component momentum. -/
 def freeFermionMomentumSq (px py pz : ℝ) : ℝ := px ^ 2 + py ^ 2 + pz ^ 2
 
 theorem free_fermion_rest_energy_subtraction_exact
@@ -78,6 +79,7 @@ theorem free_fermion_free_schrodinger_multiplier_with_exact_remainder
     mass energy px py pz hmass hshell hden
   linear_combination h
 
+/-- Certificate for the controlled low-momentum expansion of the positive-energy branch. -/
 structure NonrelativisticLimitCertificate : Prop where
   exactRestSubtraction : ∀ mass energy px py pz,
     energy ^ 2 = mass ^ 2 + freeFermionMomentumSq px py pz →

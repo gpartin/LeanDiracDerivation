@@ -20,6 +20,7 @@ namespace LeanDirac
 noncomputable section
 open Filter Topology
 
+/-- Certificate collecting the centered-step branch transport and group-velocity identities. -/
 structure CenteredStepTransportCertificate : Prop where
   exactDispersion : ∀ r dt momentum,
     uniformVerletStable r dt momentum →

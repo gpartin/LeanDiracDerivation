@@ -57,6 +57,8 @@ theorem covariant_observable_antiparticle_spin_sum_is_negative_pole
   exact covariant_observable_antiparticle_spin_sum_is_negative_projector_beta
     mass energy px py pz henergy
 
+/-- Certificate relating negative-branch spin sums to the spectral projector
+and pole numerator. -/
 structure AntiparticleResidueClosureCertificate : Prop where
   numeratorProjector : ∀ mass energy px py pz,
     energy ≠ 0 →

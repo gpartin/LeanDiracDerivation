@@ -65,6 +65,12 @@ U=U_{\rm local}+U_{\rm area}+U_{\chi\text{-spring}}.
 The C19 incidences are directed. `SubstrateAction.lean` defines these terms
 before importing any Dirac or spinor completion theorem.
 
+This action differs globally from the compact quartic reference action in
+`NativeAction.lean`: the current radial well has sixth power and the current
+action includes the direct chi spring. The reference expression remains in
+the repository because its transverse tangent was independently audited; it
+is not a second production action or a claim of globally identical dynamics.
+
 ## From the action to the free sector
 
 `SubstrateActionVariation.lean` differentiates every potential contribution.
@@ -74,6 +80,7 @@ audited equal-metric tangent construction. The associated symmetric tangent
 quotients are equal before any continuum limit is taken.
 
 That equality is a bridge for the selected free transverse family. It is not
-a claim that all nonlinear trajectories are equivalent to a quadratic model.
+a claim that the two full nonlinear actions, their radial sectors, or all
+trajectories are identical.
 The cubical first-order Dirac operator is a derived readout of the action's
 tangent dynamics, not an added governing equation.

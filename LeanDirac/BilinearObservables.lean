@@ -20,6 +20,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The scalar Dirac-adjoint bilinear of two free four-component spinors. -/
 def freeSpinorScalarBilinear (z : CubicalCell4) : ℝ :=
   Complex.normSq (z 0) + Complex.normSq (z 1) -
     Complex.normSq (z 2) - Complex.normSq (z 3)
@@ -64,6 +65,7 @@ theorem free_spinor_normalized_scalar_bilinear
           (px ^ 2 + py ^ 2 + pz ^ 2)) * uniformCell2Density q := by ring
     _ = mass * uniformCell2Density q := by rw [hcoefficient]
 
+/-- Certificate for the normalized free-spinor bilinear observables. -/
 structure FreeSpinorBilinearObservableCertificate : Prop where
   density : ∀ mass energy px py pz : ℝ,
     0 < energy + mass →

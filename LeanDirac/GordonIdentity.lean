@@ -56,6 +56,7 @@ theorem free_spinor_forward_gordon_space
     hpositive hshell q]
   ring
 
+/-- Certificate for the forward free-spinor Gordon identity. -/
 structure FreeSpinorForwardGordonCertificate : Prop where
   time : ∀ mass energy px py pz,
     0 < energy + mass →

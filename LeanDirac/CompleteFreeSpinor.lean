@@ -17,6 +17,7 @@ public import LeanDirac.ScopeAudit
 
 namespace LeanDirac
 
+/-- Certificate combining the projected free spinors, spin sums, helicity, and forward Gordon identity. -/
 structure CompleteFreeSpinorCertificate : Prop where
   framework : FreeSpinorFrameworkCertificate
   basis : SpinorBasisCertificate

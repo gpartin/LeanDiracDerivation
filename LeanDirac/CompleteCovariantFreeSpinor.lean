@@ -25,6 +25,7 @@ linearized sector of the declared action.
 
 namespace LeanDirac
 
+/-- Certificate combining the covariant free-spinor equation, spin sums, residues, and antiparticle branch. -/
 structure CompleteCovariantFreeSpinorCertificate : Prop where
   priorFreeSpinor : CompleteFreeSpinorCertificate
   covariantSpinors : CovariantSpinorCertificate

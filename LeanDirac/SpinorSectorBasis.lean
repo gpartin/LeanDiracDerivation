@@ -154,6 +154,7 @@ theorem covariant_spinor_every_spinor_has_unique_two_plus_two_coordinates
           hnegativeCoordinate
         _ = negative := rfl
 
+/-- Certificate for the exact two-plus-two energy-sector basis decomposition. -/
 structure SpinorSectorBasisCertificate : Prop where
   positiveSpan : ∀ mass energy px py pz q,
     (fun component =>

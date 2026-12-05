@@ -15,6 +15,9 @@ public import LeanDirac.CompleteDiracDerivation
 Production facade for the proof chain from the declared two-field C19 action
 to the free linearized Dirac equation, its cubical Lorentz and spin-one-half
 representation, and the scoped free-fermion, spinor, and covariant-observable
-consequences derived downstream.
+consequences derived downstream.  The current sixth-power-plus-chi-spring
+substrate action and the retained quartic reference action are not globally
+identical; the production theorem proves their exact agreement only on the
+selected uniform-vacuum transverse family used by the free derivation.
 -/
 

@@ -24,6 +24,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Package Cartesian momentum components as inherited complex momentum data. -/
 def covariantObservableMomentum3 (px py pz : ℝ) : Fin 3 → ℂ
   | 0 => px
   | 1 => py
@@ -86,6 +87,8 @@ theorem covariant_observable_helicity_is_normalized_pauli_lubanski_time
   all_goals norm_num [Complex.I_sq]
   all_goals ring
 
+/-- Certificate for the arbitrary-momentum Pauli--Lubanski square, its on-shell
+value, and the helicity bridge. -/
 structure MovingSpinInvariantCertificate : Prop where
   arbitraryMomentum : ∀ (energy px py pz : ℝ) (z : CubicalCell4),
     cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =

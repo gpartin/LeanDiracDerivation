@@ -20,6 +20,7 @@ unit, or particle interpretation.
 
 namespace LeanDirac
 
+/-- Certificate collecting the action-derived free-fermion framework used by the later spectral stages. -/
 structure FreeFermionFrameworkCertificate : Prop where
   freeDirac : CompleteFreeDiracCertificate
   lorentzSpin : LorentzSpinHalfCertificate

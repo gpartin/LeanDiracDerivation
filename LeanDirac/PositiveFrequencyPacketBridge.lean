@@ -30,6 +30,7 @@ open Complex BigOperators
 open scoped InnerProductSpace
 noncomputable section
 
+/-- The finite inverse Fourier sum taking scalar mode amplitudes to lattice values. -/
 def periodicScalarSynthesis (L : ℕ) [NeZero L]
     (amplitude : PeriodicCubicMomentum L → ℂ) :
     PeriodicCubicSite L → ℂ :=
@@ -102,12 +103,14 @@ theorem periodic_scalar_synthesis_parseval
   rw [wInner_cWeight_fintype_sum_right]
   simp [periodic_quantized_scaled_character_orthogonal]
 
+/-- The native position obtained by synthesizing the positive-frequency amplitudes. -/
 def periodicPositiveNativePosition (L : ℕ) [NeZero L]
     (amplitude : PeriodicCubicMomentum L → UniformCell2) :
     PeriodicCubicSite L → UniformCell2 :=
   fun site component => periodicScalarSynthesis L
     (fun mode => amplitude mode component) site
 
+/-- The native velocity obtained by multiplying each positive mode by its time generator. -/
 def periodicPositiveNativeVelocity (L : ℕ) [NeZero L]
     (energy : PeriodicCubicMomentum L → ℝ)
     (amplitude : PeriodicCubicMomentum L → UniformCell2) :
@@ -115,6 +118,7 @@ def periodicPositiveNativeVelocity (L : ℕ) [NeZero L]
   fun site component => periodicScalarSynthesis L
     (fun mode => -I * (energy mode : ℂ) * amplitude mode component) site
 
+/-- The native phase charge averaged over the periodic lattice. -/
 def periodicAveragedNativePositiveCharge (L : ℕ) [NeZero L]
     (energy : PeriodicCubicMomentum L → ℝ)
     (amplitude : PeriodicCubicMomentum L → UniformCell2) : ℝ :=
@@ -141,6 +145,7 @@ theorem periodic_positive_native_packet_charge
     Complex.mul_im, Fin.sum_univ_succ]
   ring
 
+/-- The spinor Fourier packet obtained by applying canonical spectral coordinates to each mode. -/
 def periodicPositiveSpectralPacket
     (L : ℕ) [NeZero L] (mass : ℝ)
     (energy : PeriodicCubicMomentum L → ℝ)
@@ -155,6 +160,7 @@ def periodicPositiveSpectralPacket
         (nativePhaseOfFrequencyAmplitudes (energy mode)
           (amplitude mode) (fun _ => 0)) component) site
 
+/-- The four-component density averaged over all sites of a periodic packet. -/
 def periodicAveragedDiracDensity
     {L : ℕ} [NeZero L]
     (field : PeriodicCubicSite L → CubicalCell4) : ℝ :=
@@ -339,6 +345,7 @@ theorem periodic_positive_native_packet_axis_flux
 
 /-! ## Integrated four-component current -/
 
+/-- Synthesize a four-component lattice field by applying the scalar Fourier sum componentwise. -/
 def periodicCell4Synthesis (L : ℕ) [NeZero L]
     (amplitude : PeriodicCubicMomentum L → CubicalCell4) :
     PeriodicCubicSite L → CubicalCell4 :=

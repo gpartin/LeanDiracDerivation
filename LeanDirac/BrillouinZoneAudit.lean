@@ -62,6 +62,7 @@ theorem c19_zero_forces_axis_cosines
   · nlinarith
   · constructor <;> nlinarith
 
+/-- Predicate that every momentum component lies in the chosen fundamental Brillouin interval. -/
 def InFundamentalBrillouinBox (momentum : LatticeMomentum) : Prop :=
   ∀ axis, -(Real.pi) ≤ momentum axis ∧ momentum axis < Real.pi
 
@@ -83,6 +84,7 @@ theorem c19_no_momentum_doublers
       (by have h := (hbox 2).1; simp at h ⊢; nlinarith [Real.pi_pos])
       (by have h := (hbox 2).2; simp at h ⊢; nlinarith [Real.pi_pos])).mp hcos.2.2
 
+/-- Certificate for the zero set and no-doubler conclusions inside the fundamental Brillouin box. -/
 structure FreeFermionBrillouinZoneCertificate : Prop where
   symbolNonnegative : ∀ momentum, 0 ≤ c19TransportSymbol momentum
   originIsZero : c19TransportSymbol (fun _ => 0) = 0

@@ -27,6 +27,7 @@ boost; it is not a claim about finite packets or nonlinear evolution.
 
 namespace LeanDirac
 
+/-- Certificate combining finite Lorentz transport, covariant bilinears, and moving-spin invariants. -/
 structure CompleteCovariantObservablesCertificate : Prop where
   framework : CovariantObservableFrameworkCertificate
   prior : CompleteCovariantFreeSpinorCertificate

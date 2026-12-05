@@ -26,6 +26,7 @@ namespace LeanDirac
 open Complex Filter Topology
 noncomputable section
 
+/-- The position one step earlier reconstructed from a Verlet phase. -/
 def uniformVerletPrevious
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 := fun component =>
@@ -33,6 +34,7 @@ def uniformVerletPrevious
     ((dt ^ 2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
       phase.1 component
 
+/-- The next position of the exact native centered recurrence. -/
 def uniformVerletNext
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 := fun component =>
@@ -40,6 +42,7 @@ def uniformVerletNext
     ((dt ^ 2 / 2) * uniformVacuumModalSquare r momentum : ℝ) *
       phase.1 component
 
+/-- The updated phase velocity after the centered position update. -/
 def uniformVerletNextVelocity
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformCell2 := fun component =>
@@ -47,6 +50,7 @@ def uniformVerletNextVelocity
     ((dt / 2) * uniformVacuumModalSquare r momentum : ℝ) *
       (phase.1 component + uniformVerletNext r dt momentum phase component)
 
+/-- The native centered recurrence expressed as a single Verlet phase step. -/
 def uniformVerletPhaseStep
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -80,6 +84,7 @@ theorem uniform_verlet_position_is_centered_recurrence
   simp [uniformVerletNext, uniformVerletPrevious]
   ring
 
+/-- The second-order Taylor phase obtained from the exact native generator. -/
 def uniformNativeTaylor2
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
@@ -92,6 +97,7 @@ def uniformNativeTaylor2
       phase.2 component + (dt : ℂ) * first.2 component +
         ((dt ^ 2 / 2 : ℝ) : ℂ) * second.2 component)
 
+/-- The difference between the Verlet step and the native second-order Taylor phase. -/
 def uniformVerletLocalDefect
     (r dt : ℝ) (momentum : LatticeMomentum)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
