@@ -28,7 +28,7 @@ neighbors with relative weight 1. The constants are
 \]
 
 Here `chi0 = 19` is the C19 mode count: one center, six faces, and twelve
-edges. V3.6 selects one common Euclidean kinetic metric for the two cubical
+edges. V3.6 selected one common Euclidean kinetic metric for the two cubical
 grade representations and computes the *relative* coefficient from their
 unit-blade norm ratio. In plane order
 `(01,02,12)`, the Euclidean Hodge map sends vector coordinates `(x,y,z)` to
@@ -45,11 +45,11 @@ selects one shared kinetic metric for those representations. The historical pair
 controls, not as live action values. No measured constant or mobility result
 is used to choose `B = 1`.
 
-The free-periodic transverse theorem is proved for arbitrary `B`, and at the
-selected exact vacuum its linear `Psi` sector has a vanishing `Psi`--`chi`
-cross Hessian. Consequently the complete free-Dirac chain survives the V3.6
-action change. This does not make `B` irrelevant: it changes live-`chi`
-inertia, nonlinear response, localization, and future moving-electron tests.
+V3.7 retains these constants and this kinetic term. It adopts the finalized
+action root used by the LeanEinstein V3.7 research line: the normalized
+sixth-power radial well and a direct directed-C19 `chi` spring are added to the
+unchanged wedge-area coupling. The Dirac repository defines this action before
+importing any Dirac, Clifford, spinor, or cumulative completion theorem.
 
 ## Action
 
@@ -64,7 +64,7 @@ T=\frac12\sum_i\|\dot\Psi_i\|^2+
 
 \[
 U_{\rm local}=\sum_i\left[
-\frac14(\rho_{\chi,i}-\chi_0^2)^2+
+\frac{(\rho_{\chi,i}-\chi_0^2)^6}{4\chi_0^8}+
 \frac12\rho_{\chi,i}\rho_{\Psi,i}+
 \frac14\rho_{\Psi,i}^2\right],
 \]
@@ -72,10 +72,21 @@ U_{\rm local}=\sum_i\left[
 \[
 U_{\rm area}=\sum_{(i,n)\in C19}
 \frac{w_n}{2\chi_0^2}\|W_{i+n}-W_i\|^2,
-\qquad U=U_{\rm local}+U_{\rm area}.
 \]
 
-The native equations are derived by variation:
+\[
+U_{\chi\text{-spring}}=\sum_{(i,n)\in C19}
+\frac{w_n}{2}\|\chi_{i+n}-\chi_i\|^2,
+\qquad
+U=U_{\rm local}+U_{\rm area}+U_{\chi\text{-spring}}.
+\]
+
+The C19 sums are directed: both orientations of each physical bond occur, as
+in `LeanEinstein.V37Substrate.action`. The LeanDirac definition uses its
+existing generic bond vocabulary and specializes it to the same directed C19
+incidences and weights.
+
+The corresponding native equations are the Euler--Lagrange equations:
 
 \[
 \ddot\Psi_i=-\frac{\delta U}{\delta\Psi_i^\dagger},\qquad
@@ -88,6 +99,17 @@ The native synchronous centered update is
 q_i^{n+1}=2q_i^n-q_i^{n-1}+\Delta t^2 a_i(q^n).
 \]
 
-The Dirac operator appears only after the action variation, vacuum proof,
-finite-lattice Hessian, phase-space construction, and cubical incidence root.
-It is not a third native equation.
+Lean differentiates every V3.7 potential term and proves the resulting full
+directional first variation. On the same finite-periodic uniform-vacuum
+transverse family used by the cumulative Dirac derivation, the full V3.7
+Lagrangian equals the V3.6 Lagrangian for every amplitude. More strongly, the
+V3.7 and V3.6 first variations agree there for arbitrary test directions,
+including directions that leave the family. Their symmetric transverse
+tangent quotients are also exactly equal before taking the limit. The
+already-derived cubical first-order root therefore applies to that same
+quadratic tangent.
+
+Outside this restricted family the actions are formally proved different.
+The result is preservation of the free transverse linearized Dirac sector,
+not global nonlinear equivalence. The Dirac operator remains a derived
+first-order readout of the action tangent; it is not a third native equation.

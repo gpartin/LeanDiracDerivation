@@ -1,4 +1,4 @@
-# Lean LFM-to-Dirac Derivation V3.6 Research
+# Lean LFM-to-Dirac Derivation V3.7 Research
 
 [![Lean proof](https://github.com/gpartin/LeanDiracDerivation/actions/workflows/lean.yml/badge.svg)](https://github.com/gpartin/LeanDiracDerivation/actions/workflows/lean.yml)
 
@@ -22,6 +22,16 @@ kinetic metric for the two native grades, derives `B = 1` within that metric
 class and hence `kappa = chi0/B = 19`, and proves
 that the entire cumulative free Dirac chain survives this change. The former
 `B = 1197` value and the C19-weight `B = 19` value remain explicit controls.
+V3.7 adopts the finalized action root shared with the LeanEinstein derivation:
+it replaces the nonlinear `chi` radial well by the sixth-power normalized
+well and adds the directed C19 `chi` spring. Lean proves that this is a genuine
+nonlinear action change, but also proves exact equality with V3.6 on the
+finite-periodic uniform-vacuum transverse family for every amplitude. The
+V3.7 first variation is derived directly and proved equal to V3.6 on that
+entire family for arbitrary test directions. The V3.7 action-named tangent
+quotient therefore has the same complete free linearized Dirac result. No
+nonlinear electron or Einstein closure is inferred from that restricted
+compatibility result.
 
 The default import is unambiguous:
 
@@ -35,8 +45,12 @@ import LeanDirac
 #check LeanDirac.v33_complete_free_spinor
 #check LeanDirac.v34_complete_covariant_free_spinor
 #check LeanDirac.v35_complete_covariant_observables
-#check LeanDirac.v36_live_research_action_mode_to_free_dirac
-#check LeanDirac.v36_complete_geometrically_normalized_action
+#check LeanDirac.v37_native_action
+#check LeanDirac.v37_native_variation
+#check LeanDirac.v37_action_difference
+#check LeanDirac.v37_transverse_action_compatibility
+#check LeanDirac.v37_live_research_action_mode_to_free_dirac
+#check LeanDirac.v37_complete_shared_einstein_action
 ```
 
 The checked-out tree does not contain the historical numbered V1 proof or its
@@ -48,7 +62,7 @@ history at tag `v1-legacy-final`.
 At each lattice site the native fields are `Psi_i, chi_i : C^3`. The declared
 geometry is C19: six face bonds of weight 2 and twelve edge bonds of weight 1.
 The vacuum normalization is `chi0 = 19`, identified with the nineteen C19
-cube modes (center, six faces, and twelve edges). V3.6 keeps both native fields
+cube modes (center, six faces, and twelve edges). V3.7 keeps both native fields
 as `C^3` arrays, represents `Psi` in the vector grade, and maps `chi`'s three
 coordinates to the corresponding oriented-bivector grade for the kinetic
 metric comparison. Unit blades in those grades have
@@ -63,9 +77,13 @@ and transport generator contain no numerical use of any candidate value. The
 value of `B` remains relevant to live-`chi` inertia, nonlinear response, and
 any future localized moving-electron construction.
 
-The proof starts from one real reciprocal action `L = T - U`, derives both
-Euler--Lagrange equations, and derives the centered two-layer update. The full
-action is stated in [docs/FRAMEWORK.md](docs/FRAMEWORK.md).
+The current proof root is one real reciprocal action `L = T - U`. The V3.7
+formalization states that action upstream of every Dirac construction and
+proves that its restriction to the transverse family used by the cumulative
+derivation is exactly the V3.6 restricted action. The V3.7 tangent quotient is
+then defined directly from the V3.7 action. The full action and the exact scope
+of the inheritance argument are stated in
+[docs/FRAMEWORK.md](docs/FRAMEWORK.md).
 
 ## Result
 
@@ -96,8 +114,9 @@ revealing which one was accessed is a physical hypothesis; it is not itself
 a theorem in this repository.
 
 The theorem is a free linear tangent result. It does not claim a nonlinear
-localized electron or any later physical consequence. V3.6 proves that this
-result remains valid for the geometrically normalized live action `B = 1`.
+localized electron or any later physical consequence. V3.7 proves that this
+result remains valid on the action-derived free transverse tangent after both
+finalized nonlinear action changes.
 
 ## V3 Lorentz and spin extension
 
@@ -279,6 +298,45 @@ space. The bilinear branch proves the five standard definitions, their
 Clifford relations, and Fierz completeness; it does not separately prove the
 finite transformation law of every individual bilinear.
 
+## V3.7 shared Einstein-action compatibility
+
+V3.7 changes the nonlinear action while preserving the V3.6 field ontology,
+C19 geometry, kinetic metric, and wedge-area coupling. Its current action is
+defined in `LeanDirac/V37NativeAction.lean`, which imports only the upstream
+native-action vocabulary and no Dirac, Clifford, spinor, or completion module.
+The changes are:
+
+- the radial energy is
+  `(rhoChi - chi0^2)^6 / (4 * chi0^8)`;
+- a directed C19 spring
+  `weight * ||chi_target - chi_source||^2 / 2` is added for `chi`.
+
+Lean proves both sides of the compatibility boundary. A concrete state proves
+that the V3.7 radial term differs from V3.6, and a two-site state has positive
+new spring energy while the old wedge-area term is zero. Thus the actions are
+not globally identified. Separately, on the exact finite-periodic transverse
+family used by the Dirac proof, `chi` remains the same uniform vacuum. The new
+radial term and spring vanish there, and the complete V3.7 restricted
+Lagrangian equals V3.6 for every amplitude. Consequently the symmetric tangent
+quotient defined from `v37ResearchC19Lagrangian` is exactly the V3.6 quotient
+and reaches the same machine-checked free Dirac result. In addition,
+`V37NativeVariation.lean` differentiates every V3.7 potential term directly.
+Lean proves that this V3.7 first variation equals the V3.6 first variation on
+the transverse base family for arbitrary variation directions, including
+directions outside the family. The direct theorem therefore names V3.7's own
+first variation in its longitudinal, cross-field, and localized-Hessian
+clauses rather than silently retaining the V3.6 expression.
+
+The cumulative theorem is
+`LeanDirac.v37_complete_shared_einstein_action`; the direct compatibility
+theorem is `LeanDirac.v37_live_research_action_mode_to_free_dirac`. These
+theorems establish preservation of the free transverse linearized sector.
+They do not prove equality of the nonlinear theories, a localized electron,
+nonlinear transport, or Einstein's field equation. See the
+[V3.7 plan](docs/V37_SHARED_EINSTEIN_ACTION_UPGRADE_PLAN.md),
+[stage status](docs/V37_STAGE_STATUS.md), and
+[release notes](docs/V37_RELEASE_NOTES.md).
+
 ## Prior work and attribution
 
 The oriented-cube construction belongs to the established
@@ -305,8 +363,8 @@ Install Lean through `elan`, then run:
 python scripts/verify_release.py
 ```
 
-This is the one authoritative V3.6 release command. It builds the cumulative
-facade and compiled environment audit, checks the V3.6 proof and release
+This is the one authoritative V3.7 release command. It builds the cumulative
+facade and compiled environment audit, checks the V3.7 proof and release
 surfaces, rejects unfinished proofs and custom axioms in the audited production
 closure, and admits only `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -317,7 +375,7 @@ closure, and admits only `propext`, `Classical.choice`, and `Quot.sound`.
 - `docs/`: current proof map plus versioned plans, audits, and release records;
 - `Challenge.lean`, `Solution.lean`, `comparator.json`, and
   `formalization.yaml`: preserved V2 external-submission interface, not the
-  current V3.6 production entry point;
+  current V3.7 production entry point;
 - `project/dirac_v2_stage_status.json` and `experiments/`: preserved historical
   release evidence.
 

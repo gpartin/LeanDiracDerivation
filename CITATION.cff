@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this formal research artifact, please cite it using this metadata. See docs/V32_RELATED_WORK.md for the current prior-work attribution."
-title: "Lean LFM-to-Dirac Derivation V3.6"
+title: "Lean LFM-to-Dirac Derivation V3.7"
 type: software
 authors:
   - family-names: "Partin"
     given-names: "Greg"
     orcid: "https://orcid.org/0009-0004-0327-6528"
-version: "3.6.0-research"
-date-released: "2026-11-28"
+version: "3.7.0-research"
+date-released: "2026-12-05"
 repository-code: "https://github.com/gpartin/LeanDiracDerivation"
 license: MIT
 keywords:
@@ -21,10 +21,15 @@ abstract: >-
   A cumulative Lean 4 derivation of the free linearized Dirac equation and its
   scoped Lorentz, spin-one-half, spectral, spinor, and covariant-observable
   consequences from a reciprocal complex-Psi/complex-chi C19 lattice action.
-  V3.6 selects a common Euclidean cubical Clifford kinetic metric, derives the
-  relative chi kinetic normalization B = 1 within that declared metric class,
-  and directly proves that the live revised action retains the complete
-  finite-periodic action-to-free-Dirac result. It does not claim a nonlinear
+  V3.6 selects a common Euclidean cubical Clifford kinetic metric and derives
+  the relative chi kinetic normalization B = 1 within that declared metric
+  class. V3.7 adopts the finalized nonlinear action root shared with the
+  LeanEinstein research line, proves that it differs globally from V3.6, and
+  proves exact equality on the finite-periodic transverse family used by the
+  Dirac derivation. Its first variation is derived directly and agrees on that
+  family for arbitrary test directions. Its action-defined tangent quotient
+  therefore retains the complete free linearized Dirac result. It does not
+  claim a nonlinear
   localized electron, electromagnetic coupling, an SI/MeV mass prediction,
   nonlinear mobility, or Einstein closure.
 references:

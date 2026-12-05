@@ -18,31 +18,36 @@ python scripts/verify_release.py
 ```
 
 `scripts/verify_release.py` is the only authoritative current release command.
-It delegates to the V3.6 verifier, which:
+It delegates to the V3.7 verifier, which:
 
-1. checks all seven V3.6 handoff modules and the revised foundation/action;
-2. checks the direct live-action theorem and current release metadata;
-3. builds the complete `LeanDirac` facade;
-4. builds `LeanDiracAudit`, whose compiler-environment audit examines every
+1. checks all seven V3.7 proof modules and their required declarations;
+2. verifies that the V3.7 action root imports only the upstream native-action
+   vocabulary and contains the locked radial, wedge-area, spring, and kinetic
+   fragments;
+3. verifies the first variation derived directly from every V3.7 potential
+   term, then checks both the nonlinear-difference controls and the exact
+   restricted action/first-variation compatibility bridge;
+4. checks the direct V3.7 action-named theorem and current release metadata;
+5. builds the complete `LeanDirac` facade;
+6. builds `LeanDiracAudit`, whose compiler-environment audit examines every
    declaration in every imported production module;
-5. rejects `sorryAx`, custom axioms, and nonstandard axiom dependencies; and
-6. confirms that the cumulative V3.6 theorem and direct live-action theorem
+7. rejects `sorryAx`, custom axioms, and nonstandard axiom dependencies; and
+8. confirms that the cumulative V3.7 theorem and direct live-action theorem
    use only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Expected final markers:
 
 ```text
-[PASS] V3.6 geometrically normalized action verification
-V36_RELEASE_VERIFICATION_PASS
+[PASS] V3.7 shared Einstein-action compatibility verification
+V37_RELEASE_VERIFICATION_PASS
 ```
 
 ## Historical verifiers
 
 The `verify_v32_research.py` through `verify_v35_research.py` scripts preserve
-the release seals used by those versions. They intentionally reject changes to
-the then-sealed foundation and native action. V3.6 deliberately revises those
-files, so historical verifiers are evidence for their tagged releases, not
-valid gates for the current V3.6 tree.
+the release seals used by those versions. `verify_v36_research.py` preserves
+the V3.6 seal. Historical verifiers are evidence for their tagged releases,
+not valid gates for the current V3.7 tree.
 
 ## Production and challenge surfaces
 

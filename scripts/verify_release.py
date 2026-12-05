@@ -1,4 +1,4 @@
-"""Authoritative entry point for the cumulative V3.6 release audit."""
+"""Authoritative entry point for the cumulative V3.7 release audit."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ def run(*command: str) -> None:
 
 
 def main() -> int:
-    run(sys.executable, "scripts/verify_v36_research.py")
-    print("V36_RELEASE_VERIFICATION_PASS")
+    run(sys.executable, "scripts/verify_v37_research.py")
+    print("V37_RELEASE_VERIFICATION_PASS")
     return 0
 
 
