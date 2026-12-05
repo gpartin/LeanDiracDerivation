@@ -9,10 +9,10 @@ module
 public import LeanDirac.NonrelativisticLimit
 public import LeanDirac.UniformVacuumCurrentBridge
 
+/-! # native rest mass and physical-scale identifiability -/
+
 @[expose] public section
 
-
-/-! # native rest mass and physical-scale identifiability -/
 
 namespace LeanDirac
 
@@ -86,8 +86,8 @@ theorem free_fermion_native_compton_clock_ratio :
 
 structure NativeRestMassCertificate : Prop where
   canonicalMass :
-    (0 : ℝ) ≤ chi0 ∧ chi0^2 = chi0^2 ∧
-      ∀ mass : ℝ, 0 ≤ mass → mass^2 = chi0^2 → mass = chi0
+    (0 : ℝ) ≤ chi0 ∧ chi0 ^ 2 = chi0 ^ 2 ∧
+      ∀ mass : ℝ, 0 ≤ mass → mass ^ 2 = chi0 ^ 2 → mass = chi0
   nativeValue : chi0 = 19
   restHamiltonian : ∀ z,
     freeFermionContinuumHamiltonian chi0 0 0 0 z =

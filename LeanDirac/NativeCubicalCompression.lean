@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.FirstPrinciplesFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Native phase space compressed into the cubical Clifford fibers
 
@@ -26,6 +22,10 @@ generator with the corresponding cubical Dirac Hamiltonian.  For the exact
 C19 tangent, the same statement holds with the already-derived finite-spacing
 remainder transported through the very same embedding.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex
 noncomputable section

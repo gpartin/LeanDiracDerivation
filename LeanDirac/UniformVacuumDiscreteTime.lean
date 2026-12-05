@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.FirstPrinciplesFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # The actual centered two-layer update through the same Dirac readout
 
@@ -19,6 +15,10 @@ The second phase coordinate here is the backward-difference velocity
 `(q_n-q_(n-1))/dt`.  The update below is exactly the native centered
 recurrence, not a separately supplied exponential branch.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex Filter Topology
 noncomputable section
@@ -32,7 +32,7 @@ def uniformCenteredNext
     (phase : UniformTwoChannelPhase) : UniformCell2 :=
   fun component =>
     2 * phase.1 component - uniformCenteredPrevious dt phase component -
-      (dt^2 * uniformVacuumModalSquare r momentum : ℝ) * phase.1 component
+      (dt ^ 2 * uniformVacuumModalSquare r momentum : ℝ) * phase.1 component
 
 def uniformCenteredPhaseStep
     (r dt : ℝ) (momentum : LatticeMomentum)
@@ -47,7 +47,7 @@ theorem uniform_centered_next_is_native_recurrence
     (phase : UniformTwoChannelPhase) :
     uniformCenteredNext r dt momentum phase = fun component =>
       2 * phase.1 component - uniformCenteredPrevious dt phase component -
-        (dt^2 * uniformVacuumModalSquare r momentum : ℝ) *
+        (dt ^ 2 * uniformVacuumModalSquare r momentum : ℝ) *
           phase.1 component := rfl
 
 def uniformCenteredDifferenceQuotient
@@ -117,7 +117,7 @@ theorem uniform_centered_difference_quotient_splits
       uniformCenteredDiracDefect, uniformVacuumContinuumGenerator]
     field_simp [hdt]
     ring
-  · simp [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
+  · simp only [uniformCenteredDifferenceQuotient, uniformCenteredPhaseStep,
       uniformCenteredDiracDefect, uniformVacuumContinuumGenerator,
       uniformVacuumContinuumAcceleration, uniformVacuumModalSquare]
     rw [c19_symbol_exact_quadratic_plus_remainder]

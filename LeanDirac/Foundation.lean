@@ -13,11 +13,13 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Tactic
 
+/-! The two native complex-C3 fields and their ordinary positive kinetic law. -/
+
 @[expose] public section
 
 namespace LeanDirac
 
-/-! The two native complex-C3 fields and their ordinary positive kinetic law. -/
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators Complex
@@ -164,4 +166,3 @@ theorem state_has_exactly_two_field_families (state : State Site) :
 
 end
 end LeanDirac
-

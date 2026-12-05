@@ -9,10 +9,6 @@ module
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Tactic
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Cubical Clifford algebra without a prepared field background
 
@@ -23,6 +19,10 @@ previous Dirac stage.  Conventional four-component matrices occur only
 downstream, as coordinates on the two rank-four flavor sectors of the
 eight-corner incidence representation.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 noncomputable section
 open Complex
@@ -126,7 +126,7 @@ theorem cubical_incidence_linear_square
     (k0 k1 k2 : ℂ) (amplitude : CubicalCell8) :
     cubicalIncidenceLinear k0 k1 k2
         (cubicalIncidenceLinear k0 k1 k2 amplitude) =
-      fun corner => (k0^2 + k1^2 + k2^2) * amplitude corner := by
+      fun corner => (k0 ^ 2 + k1 ^ 2 + k2 ^ 2) * amplitude corner := by
   funext corner
   fin_cases corner <;>
     simp [cubicalIncidenceLinear, cubicalGamma, cubicalIncidenceSign,
@@ -368,7 +368,7 @@ theorem cubical_standard_hamiltonian_square
     (mass px py pz : ℂ) (z : CubicalCell4) :
     cubicalStandardHamiltonian mass px py pz
         (cubicalStandardHamiltonian mass px py pz z) =
-      fun component => (mass^2 + px^2 + py^2 + pz^2) * z component := by
+      fun component => (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * z component := by
   funext component
   fin_cases component <;>
     simp [cubicalStandardHamiltonian, cubicalStandardBeta,

@@ -10,10 +10,10 @@ public import LeanDirac.TransportObservables
 public import LeanDirac.UniformVacuumVerletDispersion
 public import LeanDirac.UniformVacuumVerletStability
 
+/-! # exact centered-step spectrum -/
+
 @[expose] public section
 
-
-/-! # exact centered-step spectrum -/
 
 namespace LeanDirac
 

@@ -8,17 +8,17 @@ module
 
 public import LeanDirac.IrreducibleParticle
 
-@[expose] public section
-
-
 /-!
 # finite continuum Lorentz transformations
 
-Finite rotations were derived in the cubical Lorentz/spin result.  Here the finite axial boost is the
-closed exponential of the already-derived boost generator: because the
+Finite rotations were derived in the cubical Lorentz/spin result.  Here the
+finite axial boost is the closed exponential of the already-derived boost generator: because the
 transport generator squares to one, its exponential has the forced
 cosh/sinh form.  No independent spin transformation is postulated.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -62,9 +62,8 @@ theorem standard_cubical_finite_boost_add
     simp [standardCubicalFiniteBoost, standardCubicalGamma,
       cubicalStandardAlphaX, cubicalStandardAlphaY,
       cubicalStandardAlphaZ]
-  all_goals
-    ring_nf
-    try norm_num [Complex.I_sq]
+  all_goals ring_nf
+  all_goals norm_num [Complex.I_sq]
 
 theorem standard_cubical_finite_boost_inverse
     (axis : Fin 3) (rapidity : ℝ) (z : CubicalCell4) :

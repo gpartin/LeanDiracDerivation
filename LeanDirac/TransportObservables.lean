@@ -8,10 +8,10 @@ module
 
 public import LeanDirac.Robustness
 
+/-! # theorem-backed transport observables for future transport work -/
+
 @[expose] public section
 
-
-/-! # theorem-backed transport observables for future transport work -/
 
 namespace LeanDirac
 
@@ -34,7 +34,7 @@ def freeFermionGroupSpeedSq (energy px py pz : ℝ) : ℝ :=
 theorem free_fermion_group_velocity_is_current_over_density
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass) (henergy : energy ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) (axis : Fin 3) :
     cubicalDiracCurrent axis
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -57,7 +57,7 @@ theorem free_fermion_energy_branch_reverses_group_velocity
 theorem free_fermion_group_speed_sq_formula
     (energy px py pz : ℝ) (henergy : energy ≠ 0) :
     freeFermionGroupSpeedSq energy px py pz =
-      c19ContinuumSpeed^2 * (px^2 + py^2 + pz^2) / energy^2 := by
+      c19ContinuumSpeed ^ 2 * (px ^ 2 + py ^ 2 + pz ^ 2) / energy ^ 2 := by
   simp [freeFermionGroupSpeedSq, freeFermionPositiveGroupVelocity,
     freeFermionMomentumComponent, Fin.sum_univ_succ]
   field_simp [henergy]
@@ -65,12 +65,12 @@ theorem free_fermion_group_speed_sq_formula
 
 theorem free_fermion_group_speed_bounded_by_lattice_speed_sq
     (mass energy px py pz : ℝ) (henergy : energy ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2) :
-    freeFermionGroupSpeedSq energy px py pz ≤ c19ContinuumSpeed^2 := by
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) :
+    freeFermionGroupSpeedSq energy px py pz ≤ c19ContinuumSpeed ^ 2 := by
   rw [free_fermion_group_speed_sq_formula energy px py pz henergy]
-  have he2 : 0 < energy^2 := sq_pos_of_ne_zero henergy
-  have hc2 : 0 ≤ c19ContinuumSpeed^2 := sq_nonneg _
-  have hp : px^2 + py^2 + pz^2 ≤ energy^2 := by
+  have he2 : 0 < energy ^ 2 := sq_pos_of_ne_zero henergy
+  have hc2 : 0 ≤ c19ContinuumSpeed ^ 2 := sq_nonneg _
+  have hp : px ^ 2 + py ^ 2 + pz ^ 2 ≤ energy ^ 2 := by
     nlinarith [sq_nonneg mass]
   apply (div_le_iff₀ he2).2
   nlinarith
@@ -84,10 +84,10 @@ structure FreeFermionTransportObservableCertificate : Prop where
   finiteC19CurrentError : ∀ momentum axis q radius,
     0 ≤ radius → (∀ coordinate, |momentum coordinate| ≤ radius) →
       |finiteC19CurrentRemainder momentum axis q| ≤
-        16 * radius^3 * uniformCell2Density q
+        16 * radius ^ 3 * uniformCell2Density q
   currentOverDensityVelocity : ∀ mass energy px py pz,
     0 < energy + mass → energy ≠ 0 →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 →
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
     ∀ q axis,
       cubicalDiracCurrent axis
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -98,8 +98,8 @@ structure FreeFermionTransportObservableCertificate : Prop where
     freeFermionNegativeGroupVelocity energy px py pz axis =
       -freeFermionPositiveGroupVelocity energy px py pz axis
   speedBoundSq : ∀ mass energy px py pz,
-    energy ≠ 0 → energy^2 = mass^2 + px^2 + py^2 + pz^2 →
-      freeFermionGroupSpeedSq energy px py pz ≤ c19ContinuumSpeed^2
+    energy ≠ 0 → energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
+      freeFermionGroupSpeedSq energy px py pz ≤ c19ContinuumSpeed ^ 2
 
 theorem free_fermion_transport_observables : FreeFermionTransportObservableCertificate where
   currentIsMomentumResponse := uniform_vacuum_current_bridge

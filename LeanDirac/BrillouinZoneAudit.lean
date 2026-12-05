@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.GlobalSpectrum
 
-@[expose] public section
-
-
 /-!
 # exact C19 zero audit
 
@@ -19,6 +16,9 @@ additional zeros of the C19 transport symbol.  This file proves directly from
 the positive C19 bond sum that the only zero in the fundamental Brillouin box
 is the origin.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

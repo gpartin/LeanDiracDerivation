@@ -9,18 +9,20 @@ module
 public import LeanDirac.FinitePeriodicTangent
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Completeness of the quantized periodic C19 modes
 
 `FinitePeriodicTangent` constructs a compatible C19 mode for every label in
-`(ZMod L)^3`.  This module proves those labels give every complex character
+`(ZMod L) ^ 3`.  This module proves those labels give every complex character
 of the finite cubic torus, and hence index a basis of all complex scalar
 fields on that torus.  No continuum momentum or spinor premise is used.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Mode : Type}
 
 open Complex BigOperators
 noncomputable section

@@ -8,15 +8,15 @@ module
 
 public import LeanDirac.CompleteFreeFermion
 
-@[expose] public section
-
-
 /-!
 # Free-spinor framework lock
 
 The free-spinor chain is a theorem-only continuation of the free-fermion
 result. No native dynamics are changed.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.NativeAction
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Generic first variation of the native two-field action
 
@@ -19,6 +15,12 @@ This module derives the directional derivative of the full native potential.
 It imports only the native action and therefore carries no prepared rays,
 background, spinor, or downstream Dirac dependency.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open BigOperators
@@ -38,13 +40,13 @@ def c3ScaleReal (a : ℝ) (u : C3) : C3 :=
   fun component => (a : ℂ) * u component
 
 def c3QuadraticLine (u v q : C3) (eps : ℝ) : C3 :=
-  c3Add (c3Add u (c3ScaleReal eps v)) (c3ScaleReal (eps^2) q)
+  c3Add (c3Add u (c3ScaleReal eps v)) (c3ScaleReal (eps ^ 2) q)
 
 theorem density_quadratic_line_exact (u v q : C3) (eps : ℝ) :
     density (c3QuadraticLine u v q eps) =
       density u + 2 * eps * c3RealPair u v +
-      eps^2 * (density v + 2 * c3RealPair u q) +
-      2 * eps^3 * c3RealPair v q + eps^4 * density q := by
+      eps ^ 2 * (density v + 2 * c3RealPair u q) +
+      2 * eps ^ 3 * c3RealPair v q + eps ^ 4 * density q := by
   simp [density, c3QuadraticLine, c3Add, c3ScaleReal, c3RealPair,
     Fin.sum_univ_succ, Complex.normSq]
   simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.ofReal_im]
@@ -57,8 +59,8 @@ theorem density_quadratic_line_hasDerivAt (u v q : C3) :
       (fun eps : ℝ => density (c3QuadraticLine u v q eps)) =
       (fun eps : ℝ =>
         density u + 2 * eps * c3RealPair u v +
-        eps^2 * (density v + 2 * c3RealPair u q) +
-        2 * eps^3 * c3RealPair v q + eps^4 * density q) := by
+        eps ^ 2 * (density v + 2 * c3RealPair u q) +
+        2 * eps ^ 3 * c3RealPair v q + eps ^ 4 * density q) := by
     funext eps
     exact density_quadratic_line_exact u v q eps
   rw [hfun]
@@ -151,7 +153,7 @@ theorem bond_area_state_line_exact (state direction : State Site)
 
 def exteriorAreaBondFirstVariation (chi0 : ℝ)
     (state direction : State Site) (edge : Bond Site) : ℝ :=
-  edge.weight / chi0^2 *
+  edge.weight / chi0 ^ 2 *
     c3RealPair (bondAreaDifference state edge)
       (bondAreaFirstVariation state direction edge)
 
@@ -160,7 +162,7 @@ theorem exterior_area_bond_hasDerivAt (chi0 : ℝ)
     AnalyticHasDerivAt
       (fun eps : ℝ => exteriorAreaBond chi0 (stateLine state direction eps) edge)
       (exteriorAreaBondFirstVariation chi0 state direction edge) 0 := by
-  have h := HasDerivAt.const_mul (edge.weight / (2 * chi0^2))
+  have h := HasDerivAt.const_mul (edge.weight / (2 * chi0 ^ 2))
     (density_quadratic_line_hasDerivAt
       (bondAreaDifference state edge)
       (bondAreaFirstVariation state direction edge)
@@ -168,7 +170,7 @@ theorem exterior_area_bond_hasDerivAt (chi0 : ℝ)
   convert h using 1
   · funext eps
     unfold exteriorAreaBond
-    change edge.weight / (2 * chi0^2) *
+    change edge.weight / (2 * chi0 ^ 2) *
       density (bondAreaDifference (stateLine state direction eps) edge) = _
     rw [bond_area_state_line_exact]
   · unfold exteriorAreaBondFirstVariation
@@ -178,7 +180,7 @@ def sitePotentialFirstVariation (chi0 : ℝ)
     (state direction : State Site) (site : Site) : ℝ :=
   let rhoPsi := density (state.psi site)
   let rhoChi := density (state.chi site)
-  (rhoChi - chi0^2 + rhoPsi) *
+  (rhoChi - chi0 ^ 2 + rhoPsi) *
       c3RealPair (state.chi site) (direction.chi site) +
     (rhoChi + rhoPsi) *
       c3RealPair (state.psi site) (direction.psi site)
@@ -205,7 +207,7 @@ theorem site_potential_hasDerivAt (chi0 : ℝ)
     funext eps
     simp [stateLine, c3Line, c3QuadraticLine]
   have h :=
-    ((((hChi'.sub_const (chi0^2)).pow 2).div_const 4).add
+    ((((hChi'.sub_const (chi0 ^ 2)).pow 2).div_const 4).add
       ((hChi'.mul hPsi').div_const 2)).add
       ((hPsi'.pow 2).div_const 4)
   convert h using 1

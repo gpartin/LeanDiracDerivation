@@ -12,10 +12,6 @@ public import LeanDirac.UniformVacuumDiscreteTime
 public import LeanDirac.UniformVacuumVerletTime
 public import LeanDirac.PositionSpaceFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # One spectral readout through the exact native chain
 
@@ -23,6 +19,13 @@ This file composes the canonical positive/negative-frequency readout with the
 finite-C19 action generator, the actual centered two-layer update, and finite
 Fourier fields.  No new native operator is introduced.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex BigOperators Filter Topology
 noncomputable section
@@ -81,10 +84,10 @@ theorem canonical_spectral_momentum_readout_additive
 theorem canonical_spectral_continuum_generator_exact
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 +
-      (c19ContinuumSpeed * momentum 0)^2 +
-      (c19ContinuumSpeed * momentum 1)^2 +
-      (c19ContinuumSpeed * momentum 2)^2)
+    (hshell : energy ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralMomentumReadout mass energy momentum
         (uniformVacuumContinuumGenerator mass momentum phase) =
@@ -107,10 +110,10 @@ through the same canonical spectral map. -/
 theorem canonical_spectral_native_generator_exact
     (mass energy : ℝ) (momentum : LatticeMomentum)
     (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 +
-      (c19ContinuumSpeed * momentum 0)^2 +
-      (c19ContinuumSpeed * momentum 1)^2 +
-      (c19ContinuumSpeed * momentum 2)^2)
+    (hshell : energy ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralMomentumReadout mass energy momentum
         (uniformVacuumNativeGenerator mass momentum phase) =
@@ -135,10 +138,10 @@ theorem periodic_full_native_action_to_canonical_spectral
     {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
     (mass energy : ℝ) (hmass : mass ≠ 0)
     (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 +
-      (c19ContinuumSpeed * momentum 0)^2 +
-      (c19ContinuumSpeed * momentum 1)^2 +
-      (c19ContinuumSpeed * momentum 2)^2)
+    (hshell : energy ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (mode : PeriodicC19FourierMode L momentum)
     (phase : UniformTwoChannelPhase) :
     periodicNativeTransverseTangentGenerator mass
@@ -168,10 +171,10 @@ theorem canonical_spectral_centered_update_exact
     (mass energy dt : ℝ) (momentum : LatticeMomentum)
     (henergy : energy ≠ 0) (hdenom : energy + mass ≠ 0)
     (hdt : dt ≠ 0)
-    (hshell : energy^2 = mass^2 +
-      (c19ContinuumSpeed * momentum 0)^2 +
-      (c19ContinuumSpeed * momentum 1)^2 +
-      (c19ContinuumSpeed * momentum 2)^2)
+    (hshell : energy ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum 0) ^ 2 +
+      (c19ContinuumSpeed * momentum 1) ^ 2 +
+      (c19ContinuumSpeed * momentum 2) ^ 2)
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralMomentumReadout mass energy momentum
         (uniformCenteredDifferenceQuotient mass dt momentum phase) =
@@ -211,7 +214,7 @@ theorem canonical_spectral_verlet_local_defect_scale
     (phase : UniformTwoChannelPhase) :
     canonicalSpectralMomentumReadout mass energy momentum
         (uniformVerletLocalDefect mass dt momentum phase) =
-      fun component => ((dt^3 : ℝ) : ℂ) *
+      fun component => ((dt ^ 3 : ℝ) : ℂ) *
         canonicalSpectralMomentumReadout mass energy momentum
           (uniformVerletLocalDefect mass 1 momentum phase) component := by
   funext component
@@ -231,14 +234,14 @@ theorem canonical_spectral_verlet_local_defect_is_little_o_dt_sq
         if dt = 0 then 0 else
           canonicalSpectralMomentumReadout mass energy momentum
               (uniformVerletLocalDefect mass dt momentum phase) component /
-            ((dt^2 : ℝ) : ℂ))
+            ((dt ^ 2 : ℝ) : ℂ))
       (nhds 0) (nhds 0) := by
   have hfun :
       (fun dt : ℝ =>
         if dt = 0 then 0 else
           canonicalSpectralMomentumReadout mass energy momentum
               (uniformVerletLocalDefect mass dt momentum phase) component /
-            ((dt^2 : ℝ) : ℂ)) =
+            ((dt ^ 2 : ℝ) : ℂ)) =
       (fun dt : ℝ => (dt : ℂ) *
         canonicalSpectralMomentumReadout mass energy momentum
           (uniformVerletLocalDefect mass 1 momentum phase) component) := by
@@ -336,10 +339,10 @@ theorem finite_spectral_tangent_obeys_position_space_dirac [Fintype Mode]
     (phase : Mode → UniformTwoChannelPhase)
     (henergy : ∀ mode, energy mode ≠ 0)
     (hdenom : ∀ mode, energy mode + mass ≠ 0)
-    (hshell : ∀ mode, (energy mode)^2 = mass^2 +
-      (c19ContinuumSpeed * momentum mode 0)^2 +
-      (c19ContinuumSpeed * momentum mode 1)^2 +
-      (c19ContinuumSpeed * momentum mode 2)^2)
+    (hshell : ∀ mode, (energy mode) ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum mode 0) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 1) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 2) ^ 2)
     (site : InfiniteCubicSite) :
     finiteSpectralDiracTimeDerivative mass energy momentum phase site =
       cubicalDiracTimeDerivative mass
@@ -449,10 +452,10 @@ theorem finite_spectral_native_c19_obeys_position_dirac_with_remainder
     (phase : Mode → UniformTwoChannelPhase)
     (henergy : ∀ mode, energy mode ≠ 0)
     (hdenom : ∀ mode, energy mode + mass ≠ 0)
-    (hshell : ∀ mode, (energy mode)^2 = mass^2 +
-      (c19ContinuumSpeed * momentum mode 0)^2 +
-      (c19ContinuumSpeed * momentum mode 1)^2 +
-      (c19ContinuumSpeed * momentum mode 2)^2)
+    (hshell : ∀ mode, (energy mode) ^ 2 = mass ^ 2 +
+      (c19ContinuumSpeed * momentum mode 0) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 1) ^ 2 +
+      (c19ContinuumSpeed * momentum mode 2) ^ 2)
     (site : InfiniteCubicSite) :
     finiteSpectralNativeTimeDerivative mass energy momentum phase site =
       fun component =>

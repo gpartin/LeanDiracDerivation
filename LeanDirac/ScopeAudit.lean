@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.FreePropagator
 
-@[expose] public section
-
-
 /-!
 # scope and provenance audit
 
@@ -18,6 +15,9 @@ This certificate keeps the observable package tied to the unchanged
 free-fermion chain. The exclusions documented in the claim boundary are
 restrictions, not propositions manufactured inside Lean.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

@@ -8,15 +8,15 @@ module
 
 public import LeanDirac.NativeAction
 
-@[expose] public section
-
-
 /-!
 # cubical vector--bivector kinetic geometry
 
 The oriented plane order is `(01, 02, 12)`.  The Euclidean Hodge map sends
 vector coordinates `(x, y, z)` to bivector coordinates `(z, -y, x)`.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -82,4 +82,3 @@ theorem cubical_vector_bivector_isometry :
 
 end
 end LeanDirac
-

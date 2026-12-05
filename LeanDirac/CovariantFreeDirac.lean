@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.UniformVacuumCurrentBridge
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Covariant coordinates for the cube-derived free Dirac equation
 
@@ -21,6 +17,10 @@ operators from them and proves both the Minkowski Clifford relations and the
 equivalence between Hamiltonian and covariant forms.  No independent gamma
 matrices are assumed.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex BigOperators
 noncomputable section
@@ -36,7 +36,7 @@ def cubicalAlpha (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   | 1 => cubicalStandardAlphaY z
   | _ => cubicalStandardAlphaZ z
 
-/-- `gamma^j = beta alpha^j`, derived from the same cubical operators. -/
+/-- `gamma ^ j = beta alpha ^ j`, derived from the same cubical operators. -/
 def cubicalGammaSpace (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
   cubicalGammaTime (cubicalAlpha axis z)
 
@@ -81,7 +81,7 @@ theorem cubical_gamma_space_anticommute
         cubicalStandardAlphaY, cubicalStandardAlphaZ]
 
 /-- The displayed covariant residual
-`(i gamma^0 d_t + i c gamma^j d_j - m) z`. -/
+`(i gamma ^ 0 d_t + i c gamma ^ j d_j - m) z`. -/
 def cubicalCovariantDiracResidual
     (mass : ℝ) (z timeDerivative : CubicalCell4)
     (spatialDerivative : Fin 3 → CubicalCell4) : CubicalCell4 :=
@@ -92,7 +92,7 @@ def cubicalCovariantDiracResidual
           cubicalGammaSpace axis (spatialDerivative axis) component -
       (mass : ℂ) * z component
 
-/-- Multiplying the covariant residual by `gamma^0` recovers exactly `i`
+/-- Multiplying the covariant residual by `gamma ^ 0` recovers exactly `i`
 times the difference between the proposed time derivative and the already
 derived Hamiltonian evolution. -/
 theorem cubical_gamma_time_covariant_residual

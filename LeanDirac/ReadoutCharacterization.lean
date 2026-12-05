@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.FirstPrinciplesFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Characterization of the cubical phase-space readout
 
@@ -26,6 +22,10 @@ native tangent generator with the cubical first-order generator.
 This is deliberately not a theorem that the scalar native action selects a
 preferred global cube orientation or one of the two flavor copies.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex
 noncomputable section

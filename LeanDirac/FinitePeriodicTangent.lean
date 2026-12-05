@@ -9,10 +9,6 @@ module
 public import LeanDirac.UniformVacuumEulerLagrange
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # The full finite periodic action and its Fourier tangent
 
@@ -22,6 +18,13 @@ the modal generator used by the free-Dirac factorization.  A
 lattice whose translation eigenvalues are the already-defined C19 phases.
 No spinor or Clifford object occurs here.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex BigOperators Filter Topology
 noncomputable section
@@ -52,7 +55,7 @@ def periodicC19ZeroMode (L : ℕ) [NeZero L] :
 /-! ## Every quantized finite-torus Fourier mode -/
 
 /-- The native momentum labels of the finite cubic torus.  This has exactly
-`L^3` elements, the same number as `PeriodicCubicSite L`. -/
+`L ^ 3` elements, the same number as `PeriodicCubicSite L`. -/
 abbrev PeriodicCubicMomentum (L : ℕ) := Fin 3 → ZMod L
 
 /-- Real momentum chart for a finite-torus label.  The use of `ZMod.val`
@@ -271,7 +274,7 @@ theorem periodic_mode_quartic_sum
     (position : UniformCell2) :
     ∑ site : PeriodicCubicSite L,
         (Complex.normSq (periodicModeField mode (position 0) site) +
-          Complex.normSq (periodicModeField mode (position 1) site))^2 =
+          Complex.normSq (periodicModeField mode (position 1) site)) ^ 2 =
       periodicSiteCount L * uniformCell2Density position ^ 2 := by
   simp_rw [periodic_mode_field_density]
   simp [periodicSiteCount, uniformCell2Density, Fin.sum_univ_succ]
@@ -344,9 +347,9 @@ theorem periodic_c19_lagrangian_mode_expansion
         (periodicModeState r eps mode position)
         (periodicModeVelocity eps mode velocity)
         (periodicC19Geometry L) =
-      eps^2 * periodicSiteCount L *
+      eps ^ 2 * periodicSiteCount L *
           uniformVacuumModalLagrangian r momentum position velocity -
-        eps^4 / 4 * periodicSiteCount L *
+        eps ^ 4 / 4 * periodicSiteCount L *
           uniformCell2Density position ^ 2 := by
   unfold c19Lagrangian lagrangian
   rw [show periodicModeState r eps mode position =
@@ -386,7 +389,7 @@ def periodicC19LagrangianTangentQuotient
       2 * c19Lagrangian r B
         (periodicModeState r 0 mode position)
         (periodicModeVelocity 0 mode velocity)
-        (periodicC19Geometry L)) / eps^2
+        (periodicC19Geometry L)) / eps ^ 2
 
 theorem periodic_c19_lagrangian_tangent_exact
     {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
@@ -396,7 +399,7 @@ theorem periodic_c19_lagrangian_tangent_exact
     periodicC19LagrangianTangentQuotient r B eps mode position velocity =
       2 * periodicSiteCount L *
           uniformVacuumModalLagrangian r momentum position velocity -
-        eps^2 / 2 * periodicSiteCount L *
+        eps ^ 2 / 2 * periodicSiteCount L *
           uniformCell2Density position ^ 2 := by
   by_cases heps : eps = 0
   · subst eps
@@ -428,7 +431,7 @@ theorem periodic_c19_lagrangian_tangent_tends_to_modal
       (fun eps : ℝ =>
         2 * periodicSiteCount L *
             uniformVacuumModalLagrangian r momentum position velocity -
-          eps^2 / 2 * periodicSiteCount L *
+          eps ^ 2 / 2 * periodicSiteCount L *
             uniformCell2Density position ^ 2) := by
     funext eps
     exact periodic_c19_lagrangian_tangent_exact
@@ -438,7 +441,7 @@ theorem periodic_c19_lagrangian_tangent_tends_to_modal
       (fun eps : ℝ =>
         2 * periodicSiteCount L *
             uniformVacuumModalLagrangian r momentum position velocity -
-          eps^2 / 2 * periodicSiteCount L *
+          eps ^ 2 / 2 * periodicSiteCount L *
             uniformCell2Density position ^ 2) 0 := by
     fun_prop
   simpa [ContinuousAt] using hcontinuous
@@ -447,7 +450,7 @@ def periodicC19LinearizedAcceleration
     {L : ℕ} [NeZero L]
     (r : ℝ) (field : PeriodicCubicSite L → ℂ)
     (site : PeriodicCubicSite L) : ℂ :=
-  -(r^2 : ℂ) * field site -
+  -(r ^ 2 : ℂ) * field site -
     2 * ∑ direction : C19Neighbor,
       (c19Weight direction : ℂ) *
         (field site - field (periodicC19Neighbor L site direction))
@@ -466,7 +469,7 @@ native scalar field profiles. -/
 def periodicC19TransverseQuadraticVariation
     {L : ℕ} [NeZero L]
     (r : ℝ) (field direction : PeriodicCubicSite L → ℂ) : ℝ :=
-  r^2 * ∑ site, uniformScalarRealPair (field site) (direction site) +
+  r ^ 2 * ∑ site, uniformScalarRealPair (field site) (direction site) +
     ∑ edge : C19Edge (PeriodicCubicSite L),
       (c19Bond (periodicC19Geometry L) edge).weight *
         uniformScalarRealPair
@@ -482,8 +485,8 @@ private theorem periodic_first_transverse_site_variation
     sitePotentialFirstVariation r
         (uniformTransverseState r eps field 0)
         (periodicFirstTransverseDirection direction) site =
-      eps * r^2 * uniformScalarRealPair (field site) (direction site) +
-        eps^3 * Complex.normSq (field site) *
+      eps * r ^ 2 * uniformScalarRealPair (field site) (direction site) +
+        eps ^ 3 * Complex.normSq (field site) *
           uniformScalarRealPair (field site) (direction site) := by
   unfold sitePotentialFirstVariation
   rw [uniform_transverse_psi_density, uniform_transverse_chi_density]
@@ -539,7 +542,7 @@ theorem periodic_c19_transverse_potential_first_variation
         (periodicFirstTransverseDirection direction)
         (c19Bond (periodicC19Geometry L)) =
       eps * periodicC19TransverseQuadraticVariation r field direction +
-        eps^3 * ∑ site,
+        eps ^ 3 * ∑ site,
           Complex.normSq (field site) *
             uniformScalarRealPair (field site) (direction site) := by
   unfold potentialFirstVariation
@@ -725,10 +728,14 @@ theorem periodic_c19_transverse_quadratic_variation_is_force_pair
   rw [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro site _
-  simp [Complex.mul_re, Complex.mul_im]
-  rw [show ((r : ℂ)^2).re = r^2 by
+  simp only [RCLike.star_def, mul_re, conj_re, conj_im, neg_mul,
+    sub_neg_eq_add, star_sum, star_mul', conj_ofReal, star_sub, re_sum,
+    ofReal_re, sub_re, ofReal_im, sub_im, zero_mul, sub_zero, im_sum,
+    mul_im, add_zero, star_neg, star_pow, star_ofNat, neg_re, mul_neg,
+    neg_add_rev, re_ofNat, im_ofNat, neg_im, neg_neg, neg_sub]
+  rw [show ((r : ℂ) ^ 2).re = r ^ 2 by
       simp [pow_two, Complex.mul_re],
-    show ((r : ℂ)^2).im = 0 by
+    show ((r : ℂ) ^ 2).im = 0 by
       simp [pow_two, Complex.mul_im]]
   ring
 
@@ -762,7 +769,7 @@ theorem periodic_c19_transverse_potential_hessian_is_force
           (uniformTransverseState r eps field 0)
           (periodicFirstTransverseDirection direction)
           (c19Bond (periodicC19Geometry L))) =
-      (fun eps : ℝ => eps * q + eps^3 * cubic) := by
+      (fun eps : ℝ => eps * q + eps ^ 3 * cubic) := by
     funext eps
     exact periodic_c19_transverse_potential_first_variation
       r eps hr field direction
@@ -817,8 +824,8 @@ private theorem periodic_second_transverse_site_variation
     sitePotentialFirstVariation r
         (uniformTransverseState r eps 0 field)
         (periodicSecondTransverseDirection direction) site =
-      eps * r^2 * uniformScalarRealPair (field site) (direction site) +
-        eps^3 * Complex.normSq (field site) *
+      eps * r ^ 2 * uniformScalarRealPair (field site) (direction site) +
+        eps ^ 3 * Complex.normSq (field site) *
           uniformScalarRealPair (field site) (direction site) := by
   unfold sitePotentialFirstVariation
   rw [uniform_transverse_psi_density, uniform_transverse_chi_density]
@@ -870,7 +877,7 @@ theorem periodic_c19_second_transverse_potential_first_variation
         (periodicSecondTransverseDirection direction)
         (c19Bond (periodicC19Geometry L)) =
       eps * periodicC19TransverseQuadraticVariation r field direction +
-        eps^3 * ∑ site,
+        eps ^ 3 * ∑ site,
           Complex.normSq (field site) *
             uniformScalarRealPair (field site) (direction site) := by
   unfold potentialFirstVariation
@@ -910,7 +917,7 @@ theorem periodic_c19_second_transverse_potential_hessian_is_force
           (uniformTransverseState r eps 0 field)
           (periodicSecondTransverseDirection direction)
           (c19Bond (periodicC19Geometry L))) =
-      (fun eps : ℝ => eps * q + eps^3 * cubic) := by
+      (fun eps : ℝ => eps * q + eps ^ 3 * cubic) := by
     funext eps
     exact periodic_c19_second_transverse_potential_first_variation
       r eps hr field direction
@@ -1052,24 +1059,24 @@ theorem periodic_c19_transverse_chi_cross_hessian_zero
           (uniformTransverseState r eps first second)
           (pureChiDirection chiDirection)
           (c19Bond (periodicC19Geometry L))) =
-      (fun eps : ℝ => eps^2 * coefficient) := by
+      (fun eps : ℝ => eps ^ 2 * coefficient) := by
     funext eps
     exact uniform_transverse_chi_source_is_quadratic
       r eps first second chiDirection
         (c19Bond (periodicC19Geometry L))
   rw [hfun]
   convert hquad using 1
-  all_goals norm_num
+  norm_num
 
 /-- The actual sitewise linearized C19 force diagonalizes on every finite
-periodic Fourier character with eigenvalue `r^2 + c19TransportSymbol`. -/
+periodic Fourier character with eigenvalue `r ^ 2 + c19TransportSymbol`. -/
 theorem periodic_c19_linearized_force_diagonalizes
     {L : ℕ} [NeZero L] {momentum : LatticeMomentum}
     (r : ℝ) (mode : PeriodicC19FourierMode L momentum)
     (amplitude : ℂ) (site : PeriodicCubicSite L) :
     periodicC19LinearizedAcceleration r
         (periodicModeField mode amplitude) site =
-      -((r^2 + c19TransportSymbol momentum : ℝ) : ℂ) *
+      -((r ^ 2 + c19TransportSymbol momentum : ℝ) : ℂ) *
         periodicModeField mode amplitude site := by
   unfold periodicC19LinearizedAcceleration periodicModeField
   simp_rw [mode.neighbor_character]

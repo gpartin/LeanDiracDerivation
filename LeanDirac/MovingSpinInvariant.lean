@@ -9,9 +9,6 @@ module
 public import LeanDirac.BilinearCliffordClosure
 public import LeanDirac.MomentumHelicity
 
-@[expose] public section
-
-
 /-!
 # moving spin invariant and helicity agreement
 
@@ -19,6 +16,9 @@ The free-fermion result proved the Pauli--Lubanski value at rest. This module
 evaluates the same cube-derived operator at arbitrary energy and momentum and
 identifies the covariant-spinor helicity operator with its normalized time component.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -34,7 +34,7 @@ theorem covariant_observable_pauli_lubanski_square_at_momentum
     cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =
       fun component =>
         -(3 / 4 : ℂ) *
-          ((energy : ℂ)^2 - (px : ℂ)^2 - (py : ℂ)^2 - (pz : ℂ)^2) *
+          ((energy : ℂ) ^ 2 - (px : ℂ) ^ 2 - (py : ℂ) ^ 2 - (pz : ℂ) ^ 2) *
             z component := by
   funext component
   fin_cases component <;>
@@ -51,10 +51,10 @@ theorem covariant_observable_on_shell_pauli_lubanski_spin_half
     (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (z : CubicalCell4) :
     cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =
-      fun component => -(3 / 4 : ℂ) * (mass : ℂ)^2 * z component := by
+      fun component => -(3 / 4 : ℂ) * (mass : ℂ) ^ 2 * z component := by
   rw [covariant_observable_pauli_lubanski_square_at_momentum]
-  have hshellC : (energy : ℂ)^2 =
-      (mass : ℂ)^2 + (px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2 := by
+  have hshellC : (energy : ℂ) ^ 2 =
+      (mass : ℂ) ^ 2 + (px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2 := by
     exact_mod_cast hshell
   funext component
   rw [hshellC]
@@ -91,12 +91,12 @@ structure MovingSpinInvariantCertificate : Prop where
     cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =
       fun component =>
         -(3 / 4 : ℂ) *
-          ((energy : ℂ)^2 - (px : ℂ)^2 - (py : ℂ)^2 - (pz : ℂ)^2) *
+          ((energy : ℂ) ^ 2 - (px : ℂ) ^ 2 - (py : ℂ) ^ 2 - (pz : ℂ) ^ 2) *
             z component
   onShellSpinHalf : ∀ (mass energy px py pz : ℝ),
     energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ z,
       cubicalPauliLubanskiSquare (energy : ℂ) (covariantObservableMomentum3 px py pz) z =
-        fun component => -(3 / 4 : ℂ) * (mass : ℂ)^2 * z component
+        fun component => -(3 / 4 : ℂ) * (mass : ℂ) ^ 2 * z component
   helicityAgreement : ∀ (radius px py pz : ℝ),
     0 < radius →
     radius ^ 2 = px ^ 2 + py ^ 2 + pz ^ 2 → ∀ z : CubicalCell4,

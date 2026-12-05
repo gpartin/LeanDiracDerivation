@@ -9,21 +9,24 @@ module
 public import LeanDirac.FreeFermionFramework
 public import Mathlib.Analysis.Real.Pi.Bounds
 
+/-! # free-fermion result global spectrum and the finite-C19 first-order obstruction
+
+The unchanged action has an exact scalar finite-C19 normal-mode spectrum.
+The oriented cubical first-order operator derived in the cubical Lorentz/spin
+result instead squares to the quadratic (continuum) C19 symbol.  This file
+proves both statements and
+identifies their exact difference.  Consequently it does not relabel the
+continuum Dirac root as an exact finite-lattice Hamiltonian.
+-/
+
 @[expose] public section
 
 namespace LeanDirac
 
+variable {Mode : Type}
+
 noncomputable section
 open Complex
-
-/-! # free-fermion result global spectrum and the finite-C19 first-order obstruction
-
-The unchanged action has an exact scalar finite-C19 normal-mode spectrum.
-The oriented cubical first-order operator derived in the cubical Lorentz/spin result instead squares to
-the quadratic (continuum) C19 symbol.  This file proves both statements and
-identifies their exact difference.  Consequently it does not relabel the
-continuum Dirac root as an exact finite-lattice Hamiltonian.
--/
 
 def freeFermionExactC19EnergySq (mass : ℝ) (momentum : LatticeMomentum) : ℝ :=
   uniformVacuumModalSquare mass momentum
@@ -37,7 +40,7 @@ def freeFermionExactC19NegativeEnergy (mass : ℝ) (momentum : LatticeMomentum) 
 theorem free_fermion_exact_c19_energy_sq_eq
     (mass : ℝ) (momentum : LatticeMomentum) :
     freeFermionExactC19EnergySq mass momentum =
-      mass^2 + c19TransportSymbol momentum := by
+      mass ^ 2 + c19TransportSymbol momentum := by
   rfl
 
 theorem free_fermion_exact_c19_energy_sq_nonnegative
@@ -47,7 +50,7 @@ theorem free_fermion_exact_c19_energy_sq_nonnegative
 
 theorem free_fermion_exact_c19_energy_sq_ge_mass_sq
     (mass : ℝ) (momentum : LatticeMomentum) :
-    mass^2 ≤ freeFermionExactC19EnergySq mass momentum := by
+    mass ^ 2 ≤ freeFermionExactC19EnergySq mass momentum := by
   rw [free_fermion_exact_c19_energy_sq_eq]
   linarith [c19_transport_symbol_nonnegative momentum]
 
@@ -106,9 +109,15 @@ theorem free_fermion_oriented_root_exact_iff_remainder_zero
     have hcontinuum := congrFun
       (native_c19_root_square_is_exact_hessian_minus_remainder
         mass momentum amplitude) (0 : CubicalCorner)
-    simp [amplitude, freeFermionExactC19EnergySq] at hroot hcontinuum
+    simp only [amplitude, freeFermionExactC19EnergySq, mul_one] at hroot
+    simp only [amplitude, mul_one] at hcontinuum
     rw [hcontinuum] at hroot
-    exact_mod_cast (sub_eq_self.mp hroot)
+    have hrootReal :
+        uniformVacuumModalSquare mass momentum -
+            c19SpatialRemainder momentum =
+          uniformVacuumModalSquare mass momentum := by
+      exact_mod_cast hroot
+    exact sub_eq_self.mp hrootReal
   · intro hremainder amplitude
     rw [native_c19_root_square_is_exact_hessian_minus_remainder]
     simp [freeFermionExactC19EnergySq, hremainder]
@@ -127,7 +136,7 @@ def freeFermionPiAxisMomentum : LatticeMomentum := fun axis =>
   if axis = 0 then Real.pi else 0
 
 theorem free_fermion_pi_axis_remainder_exact :
-    c19SpatialRemainder freeFermionPiAxisMomentum = 48 - 12 * Real.pi^2 := by
+    c19SpatialRemainder freeFermionPiAxisMomentum = 48 - 12 * Real.pi ^ 2 := by
   rw [c19_spatial_remainder_is_bond_error_sum]
   simp [freeFermionPiAxisMomentum, c19PhaseAngle, c19Weight, c19Coord,
     Fin.sum_univ_succ, Real.cos_neg]
@@ -172,8 +181,8 @@ theorem free_fermion_odd_periodic_transport_vanishes_at_pi_axis
         if other = (0 : Fin 3) then 2 * Real.pi else 0) =
         freeFermionPiAxisMomentum := by
     funext other
-    fin_cases other <;> simp [negativePi, freeFermionPiAxisMomentum]
-    all_goals ring
+    fin_cases other <;> simp [negativePi, freeFermionPiAxisMomentum];
+      ring
   have hperiod := hperiodic negativePi component (0 : Fin 3)
   rw [hshift] at hperiod
   have hoddAt := hodd freeFermionPiAxisMomentum component
@@ -243,7 +252,7 @@ theorem free_fermion_no_global_exact_local_oriented_root :
   exact free_fermion_pi_axis_remainder_nonzero hzero
 
 def freeFermionContinuumEnergySq (mass px py pz : ℝ) : ℝ :=
-  mass^2 + px^2 + py^2 + pz^2
+  mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2
 
 def freeFermionContinuumHamiltonian
     (mass px py pz : ℝ) (z : CubicalCell4) : CubicalCell4 :=
@@ -286,7 +295,7 @@ theorem free_fermion_continuum_hamiltonian_is_hermitian
 theorem free_fermion_rest_hamiltonian_square (mass : ℝ) (z : CubicalCell4) :
     freeFermionContinuumHamiltonian mass 0 0 0
         (freeFermionContinuumHamiltonian mass 0 0 0 z) =
-      fun component => (mass^2 : ℂ) * z component := by
+      fun component => (mass ^ 2 : ℂ) * z component := by
   simpa [freeFermionContinuumEnergySq] using
     free_fermion_continuum_hamiltonian_square mass 0 0 0 z
 
@@ -345,7 +354,7 @@ structure GlobalSpectrumCertificate : Prop where
   restSquare : ∀ mass z,
     freeFermionContinuumHamiltonian mass 0 0 0
         (freeFermionContinuumHamiltonian mass 0 0 0 z) =
-      fun component => (mass^2 : ℂ) * z component
+      fun component => (mass ^ 2 : ℂ) * z component
 
 theorem free_fermion_global_spectrum : GlobalSpectrumCertificate where
   framework := free_fermion_framework_lock

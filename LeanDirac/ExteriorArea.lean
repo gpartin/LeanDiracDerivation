@@ -8,11 +8,13 @@ module
 
 public import LeanDirac.Foundation
 
+/-! Cubic exterior-area transport derived from the two endpoint fields. -/
+
 @[expose] public section
 
 namespace LeanDirac
 
-/-! Cubic exterior-area transport derived from the two endpoint fields. -/
+variable {Site : Type} {Edge : Type*}
 
 noncomputable section
 open Complex
@@ -24,7 +26,7 @@ def wedge (u v : C3) : C3
 
 def exteriorAreaBond (chi0 : ℝ) (state : State Site)
     (edge : Bond Site) : ℝ :=
-  edge.weight / (2 * chi0^2) * density
+  edge.weight / (2 * chi0 ^ 2) * density
     (difference
       (wedge (state.chi edge.source) (state.psi edge.source))
       (wedge (state.chi edge.target) (state.psi edge.target)))
@@ -64,4 +66,3 @@ theorem cubic_unit_area_forces_wedge
 
 end
 end LeanDirac
-

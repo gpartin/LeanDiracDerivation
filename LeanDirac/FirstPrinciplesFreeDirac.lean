@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.NativeC19CliffordRoot
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # One connected native-action to free-Dirac diagram
 
@@ -20,6 +16,13 @@ extracted in `UniformVacuumEulerLagrange`.  The target Clifford algebra is
 constructed independently from abstract cube incidence in
 `CubicalClifford`.  The exact C19-to-continuum mismatch remains visible.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 open Complex Filter Topology
 noncomputable section
@@ -30,7 +33,7 @@ def uniformTwoChannelKleinGordonVector
     (mass px py pz : ℂ)
     (phase : UniformTwoChannelPhase) : UniformTwoChannelPhase :=
   (phase.2, fun component =>
-    -(mass^2 + px^2 + py^2 + pz^2) * phase.1 component)
+    -(mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * phase.1 component)
 
 def uniformContinuumPx (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 0 : ℝ)
@@ -49,18 +52,22 @@ theorem uniform_continuum_generator_is_kg
         (uniformContinuumPx momentum)
         (uniformContinuumPy momentum)
         (uniformContinuumPz momentum) phase := by
-  have hc : ((c19ContinuumSpeed : ℂ)^2) = 12 := by
-    exact_mod_cast c19_continuum_speed_square
   have hcoefficient :
-      (((r^2 + c19QuadraticSymbol momentum : ℝ) : ℂ)) =
-        (r : ℂ)^2 + (uniformContinuumPx momentum)^2 +
-          (uniformContinuumPy momentum)^2 +
-          (uniformContinuumPz momentum)^2 := by
-    simp [uniformContinuumPx, uniformContinuumPy,
-      uniformContinuumPz, c19QuadraticSymbol]
-    simp only [mul_pow]
-    rw [hc]
-    ring
+      (((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ)) =
+        (r : ℂ) ^ 2 + (uniformContinuumPx momentum) ^ 2 +
+          (uniformContinuumPy momentum) ^ 2 +
+          (uniformContinuumPz momentum) ^ 2 := by
+    have hreal :
+        r ^ 2 + c19QuadraticSymbol momentum =
+          r ^ 2 + (c19ContinuumSpeed * momentum 0) ^ 2 +
+            (c19ContinuumSpeed * momentum 1) ^ 2 +
+            (c19ContinuumSpeed * momentum 2) ^ 2 := by
+      unfold c19QuadraticSymbol
+      rw [mul_pow, mul_pow, mul_pow, c19_continuum_speed_square]
+      ring
+    simp only [uniformContinuumPx, uniformContinuumPy,
+      uniformContinuumPz]
+    exact_mod_cast hreal
   apply Prod.ext
   · rfl
   · funext component
@@ -182,7 +189,7 @@ theorem cubical_phase_readout_intertwines
       fun component =>
         -I * cubicalStandardHamiltonian mass px py pz
           (cubicalPhaseReadout mass px py pz phase) component := by
-  have hI3 : I^3 = -I := by
+  have hI3 : I ^ 3 = -I := by
     rw [pow_succ, Complex.I_sq]
     ring
   funext component
@@ -217,13 +224,13 @@ theorem cubical_phase_readout_injective
   have hlower0 :
       cubicalPhaseLower mass px py pz first 0 =
         cubicalPhaseLower mass px py pz second 0 := by
-    simp [cubicalPhaseReadout] at h0
+    simp only [cubicalPhaseReadout] at h0
     rw [hpos0] at h0
     exact add_left_cancel h0
   have hlower1 :
       cubicalPhaseLower mass px py pz first 1 =
         cubicalPhaseLower mass px py pz second 1 := by
-    simp [cubicalPhaseReadout] at h1
+    simp only [cubicalPhaseReadout] at h1
     rw [hpos1] at h1
     exact add_left_cancel h1
   apply Prod.ext
@@ -236,7 +243,8 @@ theorem cubical_phase_readout_injective
       · exact hlower0
       · exact hlower1
     simp only [cubicalPhaseLower] at hlower
-    have hn := (div_left_inj' hmass).mp hlower
+    have hnTimesMass := (div_eq_div_iff hmass hmass).mp hlower
+    have hn := mul_right_cancel₀ hmass hnTimesMass
     rw [hposition] at hn
     have hi : I * first.2 component = I * second.2 component :=
       add_right_cancel hn
@@ -405,16 +413,16 @@ structure FirstPrinciplesFreeDiracCertificate : Prop where
   actionTangentExtracted : ∀ (r eps : ℝ), r ≠ 0 →
     ∀ position velocity momentum site,
       uniformCharacterActionDensity r eps position velocity momentum site =
-        eps^2 * uniformVacuumModalLagrangian
+        eps ^ 2 * uniformVacuumModalLagrangian
           r momentum position velocity -
-          eps^4 * uniformCell2Density position ^ 2 / 4
+          eps ^ 4 * uniformCell2Density position ^ 2 / 4
   actionHessianExact : ∀ (r eps : ℝ), r ≠ 0 →
     ∀ position velocity momentum site,
       uniformCharacterTangentQuotient
           r eps position velocity momentum site =
         2 * uniformVacuumModalLagrangian
           r momentum position velocity -
-          eps^2 * uniformCell2Density position ^ 2 / 2
+          eps ^ 2 * uniformCell2Density position ^ 2 / 2
   actionHessianLimit : ∀ (r : ℝ), r ≠ 0 →
     ∀ position velocity momentum site,
       Tendsto
@@ -441,7 +449,7 @@ structure FirstPrinciplesFreeDiracCertificate : Prop where
       (amplitude : ℂ) (site : PeriodicCubicSite L),
       periodicC19LinearizedAcceleration r
           (periodicModeField mode amplitude) site =
-        -((r^2 + c19TransportSymbol momentum : ℝ) : ℂ) *
+        -((r ^ 2 + c19TransportSymbol momentum : ℝ) : ℂ) *
           periodicModeField mode amplitude site
   finitePeriodicPotentialHessianForce : ∀ (L : ℕ) [NeZero L]
       (r : ℝ), r ≠ 0 →

@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.CanonicalSpectralReadout
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Scope of the positive-frequency packet current bridge
 
@@ -21,6 +17,12 @@ explicit two-mode counterexample to the corresponding *pointwise* statement
 for arbitrary positive-energy packets.  The obstruction is an interference
 cross term, not a negative-frequency contribution.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Mode : Type}
 
 open Complex BigOperators
 noncomputable section
@@ -48,8 +50,8 @@ def packetScopeNativeAtOrigin : UniformTwoChannelPhase :=
 momenta `±4` are each on shell. -/
 theorem packet_scope_modes_are_positive_on_shell :
     (0 : ℝ) < 5 + 3 ∧
-      (5 : ℝ)^2 = 3^2 + 4^2 + 0^2 + 0^2 ∧
-      (5 : ℝ)^2 = 3^2 + (-4)^2 + 0^2 + 0^2 := by
+      (5 : ℝ) ^ 2 = 3 ^ 2 + 4 ^ 2 + 0 ^ 2 + 0 ^ 2 ∧
+      (5 : ℝ) ^ 2 = 3 ^ 2 + (-4) ^ 2 + 0 ^ 2 + 0 ^ 2 := by
   norm_num
 
 /-- Both summands are obtained from the same native positive-frequency phase

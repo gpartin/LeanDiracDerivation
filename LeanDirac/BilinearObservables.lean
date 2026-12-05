@@ -9,12 +9,12 @@ module
 public import LeanDirac.SpinSums
 public import LeanDirac.PositiveFrequencyCurrentBridge
 
-@[expose] public section
-
-
 /-!
 # normalized free-spinor observables
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -39,7 +39,7 @@ theorem free_spinor_normalized_scalar_bilinear_formula
 theorem free_spinor_normalized_scalar_bilinear
     (mass energy px py pz : ℝ)
     (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (q : UniformCell2) :
     freeSpinorScalarBilinear
         (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -67,13 +67,13 @@ theorem free_spinor_normalized_scalar_bilinear
 structure FreeSpinorBilinearObservableCertificate : Prop where
   density : ∀ mass energy px py pz : ℝ,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ q : UniformCell2,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ q : UniformCell2,
       cubicalCell4Density
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
         energy * uniformCell2Density q
   current : ∀ mass energy px py pz : ℝ,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 →
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
       ∀ (q : UniformCell2) (axis : Fin 3),
       cubicalDiracCurrent axis
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
@@ -83,13 +83,13 @@ structure FreeSpinorBilinearObservableCertificate : Prop where
           uniformCell2Density q
   scalar : ∀ mass energy px py pz : ℝ,
     0 < energy + mass →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ q : UniformCell2,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ q : UniformCell2,
       freeSpinorScalarBilinear
           (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
         mass * uniformCell2Density q
   nativeOrigin : ∀ mass energy px py pz : ℝ,
     mass ≠ 0 → energy + mass ≠ 0 →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ q : UniformCell2,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ q : UniformCell2,
       ∃ phase : UniformTwoChannelPhase,
         cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) phase =
             normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧

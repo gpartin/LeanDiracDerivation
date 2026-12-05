@@ -9,10 +9,6 @@ module
 public import LeanDirac.FinitePeriodicTangent
 public import LeanDirac.CubicalClifford
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # The oriented-cube square root of the native C19 continuum Hessian
 
@@ -33,6 +29,10 @@ coordinates are eight physical lattice sites.  A global change of cube
 orientation and the two commuting flavor sectors remain genuine coordinate
 freedoms.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex
 noncomputable section
@@ -256,8 +256,7 @@ theorem cubical_exterior_derivative_square_zero (amplitude : CubicalCell8) :
     simp [cubicalExteriorDerivative, cubicalCoboundaryAxis,
       cubicalAxisBit, cubicalIncidenceSign, cubicalFlip,
       cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ]
-  all_goals
+      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ];
     ring
 
 /-- The reverse incidence map is nilpotent for the same geometric reason. -/
@@ -270,8 +269,7 @@ theorem cubical_exterior_coderivative_square_zero
     simp [cubicalExteriorCoderivative, cubicalBoundaryAxis,
       cubicalAxisBit, cubicalIncidenceSign, cubicalFlip,
       cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ]
-  all_goals
+      cubicalBit0, cubicalBit1, cubicalBit2, Fin.sum_univ_succ];
     ring
 
 /-- Summing the three oriented axis-incidence crossings is precisely the
@@ -342,12 +340,12 @@ theorem cubical_beta_is_exterior_degree_parity (amplitude : CubicalCell8) :
 fixed by the diagonal C19 second moment. -/
 theorem c19_incidence_scale_unique
     (scale : ℝ) (hscale : 0 ≤ scale)
-    (hmoment : scale^2 = c19SecondMoment 0 0) :
+    (hmoment : scale ^ 2 = c19SecondMoment 0 0) :
     scale = c19ContinuumSpeed := by
   have hm : c19SecondMoment 0 0 = 12 := by
     simpa using c19_second_moment_isotropic (0 : Fin 3) (0 : Fin 3)
-  have hsquare : scale^2 = 12 := by simpa [hm] using hmoment
-  have hc : c19ContinuumSpeed^2 = 12 := c19_continuum_speed_square
+  have hsquare : scale ^ 2 = 12 := by simpa [hm] using hmoment
+  have hc : c19ContinuumSpeed ^ 2 = 12 := c19_continuum_speed_square
   exact (sq_eq_sq₀ hscale (by simp [c19ContinuumSpeed])).mp
     (hsquare.trans hc.symm)
 
@@ -376,17 +374,21 @@ theorem native_c19_oriented_spatial_root_square
         (nativeC19OrientedSpatialRoot momentum amplitude) =
       fun corner =>
         (c19QuadraticSymbol momentum : ℂ) * amplitude corner := by
-  have hc : ((c19ContinuumSpeed : ℂ)^2) = 12 := by
-    exact_mod_cast c19_continuum_speed_square
   have hcoefficient :
-      (nativeC19Pz momentum)^2 + (-nativeC19Py momentum)^2 +
-          (-nativeC19Px momentum)^2 =
+      (nativeC19Pz momentum) ^ 2 + (-nativeC19Py momentum) ^ 2 +
+          (-nativeC19Px momentum) ^ 2 =
         (c19QuadraticSymbol momentum : ℂ) := by
-    simp [nativeC19Px, nativeC19Py, nativeC19Pz,
-      c19QuadraticSymbol]
-    simp only [mul_pow]
-    rw [hc]
-    ring
+    have hreal :
+        (c19ContinuumSpeed * momentum 2) ^ 2 +
+            (c19ContinuumSpeed * momentum 1) ^ 2 +
+            (c19ContinuumSpeed * momentum 0) ^ 2 =
+          c19QuadraticSymbol momentum := by
+      unfold c19QuadraticSymbol
+      rw [mul_pow, mul_pow, mul_pow, c19_continuum_speed_square]
+      ring
+    simp only [nativeC19Px, nativeC19Py, nativeC19Pz, even_two,
+      Even.neg_pow]
+    exact_mod_cast hreal
   unfold nativeC19OrientedSpatialRoot cubicalNativeSpatial
   rw [cubical_incidence_linear_square]
   funext corner
@@ -408,7 +410,7 @@ theorem native_c19_oriented_massive_root_square
     nativeC19OrientedMassiveRoot r momentum
         (nativeC19OrientedMassiveRoot r momentum amplitude) =
       fun corner =>
-        ((r^2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
+        ((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
           amplitude corner := by
   funext corner
   fin_cases corner <;>
@@ -419,7 +421,7 @@ theorem native_c19_oriented_massive_root_square
       nativeC19Px, nativeC19Py, nativeC19Pz,
       c19QuadraticSymbol] <;>
     ring_nf <;>
-    rw [show ((c19ContinuumSpeed : ℂ)^2) = 12 by
+    rw [show ((c19ContinuumSpeed : ℂ) ^ 2) = 12 by
       exact_mod_cast c19_continuum_speed_square] <;>
     ring
 
@@ -429,7 +431,7 @@ theorem native_c19_root_matches_action_continuum_hessian
     (r : ℝ) (momentum : LatticeMomentum)
     (position : UniformCell2) (component : Fin 2) :
     uniformVacuumContinuumAcceleration r momentum position component =
-      -((r^2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
+      -((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
         position component := by
   rfl
 
@@ -444,10 +446,10 @@ theorem native_c19_root_square_is_exact_hessian_minus_remainder
             c19SpatialRemainder momentum : ℝ) : ℂ) *
           amplitude corner := by
   have hcoefficient :
-      r^2 + c19QuadraticSymbol momentum =
+      r ^ 2 + c19QuadraticSymbol momentum =
         uniformVacuumModalSquare r momentum -
           c19SpatialRemainder momentum := by
-    simp [uniformVacuumModalSquare]
+    simp only [uniformVacuumModalSquare]
     rw [c19_symbol_exact_quadratic_plus_remainder]
     ring
   rw [native_c19_oriented_massive_root_square]
@@ -555,7 +557,7 @@ structure NativeC19CliffordRootCertificate : Prop where
   gradingUnique : ∀ operator,
     IsCubicalDegreeGrading operator → operator = cubicalBeta
   scaleFromC19 : ∀ scale,
-    0 ≤ scale → scale^2 = (c19SecondMoment 0 0 : ℝ) →
+    0 ≤ scale → scale ^ 2 = (c19SecondMoment 0 0 : ℝ) →
       scale = c19ContinuumSpeed
   spatialSquare : ∀ momentum amplitude,
     nativeC19OrientedSpatialRoot momentum
@@ -566,7 +568,7 @@ structure NativeC19CliffordRootCertificate : Prop where
     nativeC19OrientedMassiveRoot r momentum
         (nativeC19OrientedMassiveRoot r momentum amplitude) =
       fun corner =>
-        ((r^2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
+        ((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) *
           amplitude corner
   exactC19Remainder : ∀ r momentum amplitude,
     nativeC19OrientedMassiveRoot r momentum

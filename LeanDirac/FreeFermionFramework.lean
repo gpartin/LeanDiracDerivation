@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.LorentzSpin
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Free-fermion framework and claim lock
 
@@ -20,13 +16,17 @@ certificates. It adds no field, action term, stencil coefficient, physical
 unit, or particle interpretation.
 -/
 
+@[expose] public section
+
+namespace LeanDirac
+
 structure FreeFermionFrameworkCertificate : Prop where
   freeDirac : CompleteFreeDiracCertificate
   lorentzSpin : LorentzSpinHalfCertificate
   nativeMass :
-    (0 : ℝ) ≤ chi0 ∧ chi0^2 = chi0^2 ∧
-      ∀ mass : ℝ, 0 ≤ mass → mass^2 = chi0^2 → mass = chi0
-  c19Speed : c19ContinuumSpeed^2 = 12
+    (0 : ℝ) ≤ chi0 ∧ chi0 ^ 2 = chi0 ^ 2 ∧
+      ∀ mass : ℝ, 0 ≤ mass → mass ^ 2 = chi0 ^ 2 → mass = chi0
+  c19Speed : c19ContinuumSpeed ^ 2 = 12
   zeroMode : c19TransportSymbol (fun _ => 0) = 0
   spatialRemainderAtRest : c19SpatialRemainder (fun _ => 0) = 0
 

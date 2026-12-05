@@ -10,9 +10,6 @@ public import LeanDirac.CompleteFreeSpinor
 public import LeanDirac.CanonicalSpectralReadout
 public import LeanDirac.CovariantFreeDirac
 
-@[expose] public section
-
-
 /-!
 # covariant operators and native-derived spinors
 
@@ -21,6 +18,9 @@ cubical alpha/beta operators. The branch spinors are the normalized-frequency
 embeddings from the action-to-Dirac result, evaluated on the two native channels; no textbook
 spinor or independent Dirac matrix is inserted.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -109,7 +109,8 @@ theorem covariant_spinor_dirac_residual_is_hamiltonian_residual
             (px : ℂ) (py : ℂ) (pz : ℂ) z component) := by
   funext component
   fin_cases component <;>
-    simp [covariantSpinorDiracResidual, covariantSpinorMomentumSlash, covariantSpinorCovariantMomentum,
+    simp [covariantSpinorDiracResidual, covariantSpinorMomentumSlash,
+      covariantSpinorCovariantMomentum,
       covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace, cubicalAlpha,
       cubicalStandardHamiltonian, cubicalStandardSpatial,
       cubicalStandardBeta, cubicalStandardAlphaX,
@@ -119,7 +120,7 @@ theorem covariant_spinor_dirac_residual_is_hamiltonian_residual
 theorem covariant_spinor_positive_spinor_covariant_equation
     (mass energy px py pz : ℝ)
     (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (spin : Fin 2) :
     covariantSpinorDiracResidual mass energy px py pz
         (covariantSpinorPositiveSpinor mass energy px py pz spin) = 0 := by
@@ -133,7 +134,7 @@ theorem covariant_spinor_positive_spinor_covariant_equation
 theorem covariant_spinor_antiparticle_spinor_covariant_equation
     (mass energy px py pz : ℝ)
     (hdenom : energy + mass ≠ 0)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (spin : Fin 2) :
     covariantSpinorAntiparticleResidual mass energy px py pz
         (covariantSpinorAntiparticleSpinor mass energy px py pz spin) = 0 := by
@@ -168,12 +169,12 @@ theorem covariant_spinor_antiparticle_spinor_covariant_equation
 structure CovariantSpinorCertificate : Prop where
   positiveEquation : ∀ mass energy px py pz,
     energy + mass ≠ 0 →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ spin,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ spin,
       covariantSpinorDiracResidual mass energy px py pz
           (covariantSpinorPositiveSpinor mass energy px py pz spin) = 0
   negativeEquation : ∀ mass energy px py pz,
     energy + mass ≠ 0 →
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 → ∀ spin,
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 → ∀ spin,
       covariantSpinorAntiparticleResidual mass energy px py pz
           (covariantSpinorAntiparticleSpinor mass energy px py pz spin) = 0
 

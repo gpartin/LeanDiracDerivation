@@ -9,10 +9,6 @@ module
 public import LeanDirac.UniformVacuumTangent
 public import LeanDirac.C19Fourier
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Euler--Lagrange tangent at the native uniform vacuum
 
@@ -21,6 +17,12 @@ not close. It extracts the exact quadratic modal Lagrangian from the native
 two-field action and proves its weak Euler--Lagrange equation. No Dirac
 operator occurs in this file.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 open Complex Filter Topology
 noncomputable section
@@ -104,14 +106,14 @@ theorem uniform_transverse_chi_source_is_quadratic
     (bond : Edge → Bond Site) :
     potentialFirstVariation r (uniformTransverseState r eps f g)
         (pureChiDirection chiField) bond =
-      eps^2 *
+      eps ^ 2 *
         potentialFirstVariation r (uniformTransverseState r 1 f g)
           (pureChiDirection chiField) bond := by
   unfold potentialFirstVariation
   have hsite : ∀ site,
       sitePotentialFirstVariation r (uniformTransverseState r eps f g)
           (pureChiDirection chiField) site =
-        eps^2 * sitePotentialFirstVariation r
+        eps ^ 2 * sitePotentialFirstVariation r
           (uniformTransverseState r 1 f g)
           (pureChiDirection chiField) site := by
     intro site
@@ -127,7 +129,7 @@ theorem uniform_transverse_chi_source_is_quadratic
       exteriorAreaBondFirstVariation r
           (uniformTransverseState r eps f g)
           (pureChiDirection chiField) (bond edge) =
-        eps^2 * exteriorAreaBondFirstVariation r
+        eps ^ 2 * exteriorAreaBondFirstVariation r
           (uniformTransverseState r 1 f g)
           (pureChiDirection chiField) (bond edge) := by
     intro edge
@@ -148,7 +150,7 @@ def uniformCell2RealPair (z w : UniformCell2) : ℝ :=
   ∑ component, uniformScalarRealPair (z component) (w component)
 
 def uniformVacuumModalSquare (r : ℝ) (momentum : LatticeMomentum) : ℝ :=
-  r^2 + c19TransportSymbol momentum
+  r ^ 2 + c19TransportSymbol momentum
 
 def uniformVacuumModalKinetic (velocity : UniformCell2) : ℝ :=
   uniformCell2Density velocity / 2
@@ -183,7 +185,7 @@ theorem uniform_character_velocity_density
     density ((uniformTransverseVelocity eps
         (fun x => cubicLatticeCharacter momentum x * velocity 0)
         (fun x => cubicLatticeCharacter momentum x * velocity 1)).psiDot site) =
-      eps^2 * uniformCell2Density velocity := by
+      eps ^ 2 * uniformCell2Density velocity := by
   unfold uniformTransverseVelocity uniformCell2Density density
   simp only [Fin.sum_univ_succ]
   simp [Complex.normSq_mul, cubic_character_normSq_one]
@@ -196,8 +198,8 @@ theorem uniform_character_site_potential
         (uniformTransverseState r eps
           (fun x => cubicLatticeCharacter momentum x * position 0)
           (fun x => cubicLatticeCharacter momentum x * position 1)) site =
-      r^2 * eps^2 * uniformCell2Density position / 2 +
-        eps^4 * uniformCell2Density position ^ 2 / 4 := by
+      r ^ 2 * eps ^ 2 * uniformCell2Density position / 2 +
+        eps ^ 4 * uniformCell2Density position ^ 2 / 4 := by
   rw [uniform_transverse_site_potential]
   unfold uniformCell2Density
   simp only [Fin.sum_univ_succ]
@@ -211,8 +213,8 @@ theorem uniform_character_action_density_expansion
     (position velocity : UniformCell2)
     (momentum : LatticeMomentum) (site : InfiniteCubicSite) :
     uniformCharacterActionDensity r eps position velocity momentum site =
-      eps^2 * uniformVacuumModalLagrangian r momentum position velocity -
-        eps^4 * uniformCell2Density position ^ 2 / 4 := by
+      eps ^ 2 * uniformVacuumModalLagrangian r momentum position velocity -
+        eps ^ 4 * uniformCell2Density position ^ 2 / 4 := by
   unfold uniformCharacterActionDensity uniformVacuumModalLagrangian
     uniformVacuumModalKinetic uniformVacuumModalPotential
     uniformVacuumModalSquare
@@ -236,7 +238,7 @@ def uniformCharacterTangentQuotient
     (uniformCharacterActionDensity r eps position velocity momentum site +
       uniformCharacterActionDensity r (-eps) position velocity momentum site -
       2 * uniformCharacterActionDensity r 0
-        position velocity momentum site) / eps^2
+        position velocity momentum site) / eps ^ 2
 
 /-- Exact Hessian extraction from the full nonlinear native action.  This
 prevents the modal tangent operator from being introduced by definition. -/
@@ -246,7 +248,7 @@ theorem uniform_character_tangent_quotient_exact
     (momentum : LatticeMomentum) (site : InfiniteCubicSite) :
     uniformCharacterTangentQuotient r eps position velocity momentum site =
       2 * uniformVacuumModalLagrangian r momentum position velocity -
-        eps^2 * uniformCell2Density position ^ 2 / 2 := by
+        eps ^ 2 * uniformCell2Density position ^ 2 / 2 := by
   by_cases heps : eps = 0
   · subst eps
     simp [uniformCharacterTangentQuotient]
@@ -278,7 +280,7 @@ theorem uniform_character_tangent_quotient_tends_to_hessian
           r eps position velocity momentum site) =
       (fun eps : ℝ =>
         2 * uniformVacuumModalLagrangian r momentum position velocity -
-          eps^2 * uniformCell2Density position ^ 2 / 2) := by
+          eps ^ 2 * uniformCell2Density position ^ 2 / 2) := by
     funext eps
     exact uniform_character_tangent_quotient_exact
       r eps hr position velocity momentum site
@@ -286,7 +288,7 @@ theorem uniform_character_tangent_quotient_tends_to_hessian
   have hcontinuous : ContinuousAt
       (fun eps : ℝ =>
         2 * uniformVacuumModalLagrangian r momentum position velocity -
-          eps^2 * uniformCell2Density position ^ 2 / 2) 0 := by
+          eps ^ 2 * uniformCell2Density position ^ 2 / 2) 0 := by
     fun_prop
   simpa [ContinuousAt] using hcontinuous
 
@@ -299,7 +301,7 @@ theorem uniform_cell2_density_line
     uniformCell2Density (uniformCell2Line position direction eps) =
       uniformCell2Density position +
         2 * eps * uniformCell2RealPair position direction +
-        eps^2 * uniformCell2Density direction := by
+        eps ^ 2 * uniformCell2Density direction := by
   simp [uniformCell2Density, uniformCell2RealPair, uniformCell2Line,
     uniformScalarRealPair, Complex.normSq, Complex.mul_re, Complex.mul_im,
     Fin.sum_univ_succ]
@@ -322,7 +324,7 @@ theorem uniform_modal_potential_line
       uniformVacuumModalPotential r momentum position +
         eps * uniformVacuumModalPotentialVariation
           r momentum position direction +
-        eps^2 * uniformVacuumModalSquare r momentum *
+        eps ^ 2 * uniformVacuumModalSquare r momentum *
           uniformCell2Density direction / 2 := by
   unfold uniformVacuumModalPotential
     uniformVacuumModalPotentialVariation
@@ -359,7 +361,7 @@ def uniformVacuumContinuumAcceleration
     (r : ℝ) (momentum : LatticeMomentum)
     (position : UniformCell2) : UniformCell2 :=
   fun component =>
-    -((r^2 + c19QuadraticSymbol momentum : ℝ) : ℂ) * position component
+    -((r ^ 2 + c19QuadraticSymbol momentum : ℝ) : ℂ) * position component
 
 def uniformVacuumContinuumGenerator
     (r : ℝ) (momentum : LatticeMomentum)
@@ -376,7 +378,7 @@ theorem uniform_native_acceleration_splits
         uniformVacuumContinuumAcceleration r momentum position component -
           (c19SpatialRemainder momentum : ℂ) * position component := by
   funext component
-  simp [uniformVacuumModalAcceleration, uniformVacuumModalSquare,
+  simp only [uniformVacuumModalAcceleration, uniformVacuumModalSquare,
     uniformVacuumContinuumAcceleration]
   rw [c19_symbol_exact_quadratic_plus_remainder]
   push_cast

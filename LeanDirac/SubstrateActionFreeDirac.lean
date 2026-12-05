@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.TransverseActionCompatibility
 
-@[expose] public section
-
-
 /-!
 # Free Dirac result from the substrate action
 
@@ -20,7 +17,13 @@ the already-audited equal-metric tangent expressions. The complete free-Dirac
 result is then transported without weakening its conclusion.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
+variable {Mode : Type}
 
 noncomputable section
 open Complex Filter Topology
@@ -44,7 +47,7 @@ def periodicNormalizedSubstrateLagrangianTangentQuotient
       2 * normalizedSubstrateC19Lagrangian
         (periodicModeState chi0 0 mode position)
         (periodicModeVelocity 0 mode velocity)
-        (periodicC19Geometry L)) / eps^2
+        (periodicC19Geometry L)) / eps ^ 2
 
 theorem periodic_normalized_substrate_tangent_quotient_eq_reference
     {L : Nat} [NeZero L] {momentum : LatticeMomentum}
@@ -169,7 +172,7 @@ def SubstrateActionModeToFreeDirac : Prop :=
        fun component =>
         (uniformVacuumContinuumGenerator chi0 momentum phase).2 component +
           (uniformNativeSpatialDefectPhase momentum phase).2 component)) /\
-    |c19SpatialRemainder momentum| <= 40 * radius^4 /\
+    |c19SpatialRemainder momentum| <= 40 * radius ^ 4 /\
     cubicalCovariantDiracResidual chi0
         (uniformActionToStandardDirac chi0 momentum phase)
         (uniformActionToStandardDirac chi0 momentum
@@ -188,14 +191,14 @@ theorem substrate_action_mode_to_free_dirac :
     (equal_metric_reference_mode_to_free_dirac momentum mode phase direction
       radius hradius hmomentum hsmall)
 
-structure SubstrateActionFreeDiracCertificate : Prop where
-  action : SubstrateActionCertificate
-  variation : SubstrateActionVariationCertificate
+structure SubstrateActionFreeDiracCertificate (Site : Type) : Prop where
+  action : SubstrateActionCertificate Site
+  variation : SubstrateActionVariationCertificate Site
   normalization : CubicalVectorBivectorIsometryCertificate
-  transverseCompatibility : TransverseActionCompatibilityCertificate
+  transverseCompatibility : TransverseActionCompatibilityCertificate Site
   actionToFreeDirac : SubstrateActionModeToFreeDirac
 
-theorem substrate_action_free_dirac : SubstrateActionFreeDiracCertificate where
+theorem substrate_action_free_dirac : SubstrateActionFreeDiracCertificate Site where
   action := substrate_action
   variation := substrate_action_variation
   normalization := cubical_vector_bivector_isometry

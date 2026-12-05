@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.GlobalSpectrum
 
-@[expose] public section
-
-
 /-!
 # spectral projectors
 
@@ -19,6 +16,9 @@ Hamiltonian. The hypotheses on `energy` say that it is a nonzero square root of
 the already-derived dispersion relation; no branch or physical scale is
 inserted.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -62,8 +62,8 @@ private theorem free_fermion_hamiltonian_of_spectral_projector
 
 theorem free_fermion_spectral_projector_idempotent
     (sign mass px py pz energy : ℝ)
-    (hsign : sign^2 = 1)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (hsign : sign ^ 2 = 1)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionSpectralProjector sign mass px py pz energy
         (freeFermionSpectralProjector sign mass px py pz energy z) =
@@ -76,8 +76,8 @@ theorem free_fermion_spectral_projector_idempotent
       sign mass px py pz energy z) component
   simp only [freeFermionSpectralProjector]
   rw [hlinear, hsqc]
-  have hsignC : (sign : ℂ)^2 = 1 := by exact_mod_cast hsign
-  have henergyC : (energy : ℂ)^2 = (freeFermionContinuumEnergySq mass px py pz : ℂ) := by
+  have hsignC : (sign : ℂ) ^ 2 = 1 := by exact_mod_cast hsign
+  have henergyC : (energy : ℂ) ^ 2 = (freeFermionContinuumEnergySq mass px py pz : ℂ) := by
     exact_mod_cast henergy
   have hneC : (energy : ℂ) ≠ 0 := by exact_mod_cast hne
   have hdiv : ((sign / energy : ℝ) : ℂ) = (sign : ℂ) / (energy : ℂ) := by
@@ -90,7 +90,7 @@ theorem free_fermion_spectral_projector_idempotent
 
 theorem free_fermion_positive_projector_idempotent
     (mass px py pz energy : ℝ)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionPositiveProjector mass px py pz energy
         (freeFermionPositiveProjector mass px py pz energy z) =
@@ -100,7 +100,7 @@ theorem free_fermion_positive_projector_idempotent
 
 theorem free_fermion_negative_projector_idempotent
     (mass px py pz energy : ℝ)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionNegativeProjector mass px py pz energy
         (freeFermionNegativeProjector mass px py pz energy z) =
@@ -110,7 +110,7 @@ theorem free_fermion_negative_projector_idempotent
 
 theorem free_fermion_projectors_orthogonal
     (mass px py pz energy : ℝ)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionPositiveProjector mass px py pz energy
         (freeFermionNegativeProjector mass px py pz energy z) = 0 := by
@@ -137,7 +137,7 @@ theorem free_fermion_projectors_orthogonal
   simp only [freeFermionNegativeProjector] at hlinear'
   rw [hlinear', hsqc]
   simp only [Pi.zero_apply]
-  have henergyC : (energy : ℂ)^2 = (freeFermionContinuumEnergySq mass px py pz : ℂ) := by
+  have henergyC : (energy : ℂ) ^ 2 = (freeFermionContinuumEnergySq mass px py pz : ℂ) := by
     exact_mod_cast henergy
   have hneC : (energy : ℂ) ≠ 0 := by exact_mod_cast hne
   have honeDiv : ((1 / energy : ℝ) : ℂ) = (1 : ℂ) / (energy : ℂ) := by
@@ -152,8 +152,8 @@ theorem free_fermion_projectors_orthogonal
 
 theorem free_fermion_spectral_projector_is_eigenbranch
     (sign mass px py pz energy : ℝ)
-    (hsign : sign^2 = 1)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (hsign : sign ^ 2 = 1)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionContinuumHamiltonian mass px py pz
         (freeFermionSpectralProjector sign mass px py pz energy z) =
@@ -168,8 +168,8 @@ theorem free_fermion_spectral_projector_is_eigenbranch
       sign mass px py pz energy z) component
   rw [hlinear, hsqc]
   simp only [freeFermionSpectralProjector]
-  have hsignC : (sign : ℂ)^2 = 1 := by exact_mod_cast hsign
-  have henergyC : (energy : ℂ)^2 =
+  have hsignC : (sign : ℂ) ^ 2 = 1 := by exact_mod_cast hsign
+  have henergyC : (energy : ℂ) ^ 2 =
       (freeFermionContinuumEnergySq mass px py pz : ℂ) := by
     exact_mod_cast henergy
   have hneC : (energy : ℂ) ≠ 0 := by exact_mod_cast hne
@@ -190,7 +190,7 @@ theorem free_fermion_spectral_projector_is_eigenbranch
 
 theorem free_fermion_positive_projector_is_positive_branch
     (mass px py pz energy : ℝ)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionContinuumHamiltonian mass px py pz
         (freeFermionPositiveProjector mass px py pz energy z) =
@@ -203,7 +203,7 @@ theorem free_fermion_positive_projector_is_positive_branch
 
 theorem free_fermion_negative_projector_is_negative_branch
     (mass px py pz energy : ℝ)
-    (henergy : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (henergy : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (z : CubicalCell4) :
     freeFermionContinuumHamiltonian mass px py pz
         (freeFermionNegativeProjector mass px py pz energy z) =
@@ -251,27 +251,27 @@ structure FreeFermionSpectralProjectorCertificate : Prop where
       freeFermionPositiveProjector mass px py pz energy z component +
         freeFermionNegativeProjector mass px py pz energy z component) = z
   positiveIdempotent : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
       freeFermionPositiveProjector mass px py pz energy
           (freeFermionPositiveProjector mass px py pz energy z) =
         freeFermionPositiveProjector mass px py pz energy z
   negativeIdempotent : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
       freeFermionNegativeProjector mass px py pz energy
           (freeFermionNegativeProjector mass px py pz energy z) =
         freeFermionNegativeProjector mass px py pz energy z
   orthogonal : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
       freeFermionPositiveProjector mass px py pz energy
           (freeFermionNegativeProjector mass px py pz energy z) = 0
   positiveInvariant : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
       freeFermionContinuumHamiltonian mass px py pz
           (freeFermionPositiveProjector mass px py pz energy z) =
         fun component => (energy : ℂ) *
           freeFermionPositiveProjector mass px py pz energy z component
   negativeInvariant : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ z,
       freeFermionContinuumHamiltonian mass px py pz
           (freeFermionNegativeProjector mass px py pz energy z) =
         fun component => (-energy : ℂ) *

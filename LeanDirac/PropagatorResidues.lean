@@ -9,9 +9,6 @@ module
 public import LeanDirac.CovariantSpinSums
 public import LeanDirac.FreePropagator
 
-@[expose] public section
-
-
 /-!
 # propagator poles, projectors, and spin sums
 
@@ -20,6 +17,9 @@ projectors proved in the free-fermion result.  Its pole numerators are therefore
 they are exactly the same spectral sectors.  The positive covariant spin sum
 is also tied to the positive projector after the standard beta conversion.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -36,7 +36,7 @@ def covariantSpinorSpectralResolvent
 
 theorem covariant_spinor_resolvent_spectral_decomposition
     (spectralEnergy : ℂ) (mass px py pz energy : ℝ)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
+    (hshell : energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2)
     (henergy : energy ≠ 0)
     (hplus : spectralEnergy + (energy : ℂ) ≠ 0)
     (hminus : spectralEnergy - (energy : ℂ) ≠ 0)
@@ -44,10 +44,10 @@ theorem covariant_spinor_resolvent_spectral_decomposition
     freeSpinorFreeResolvent spectralEnergy (mass : ℂ)
         (px : ℂ) (py : ℂ) (pz : ℂ) z =
       covariantSpinorSpectralResolvent spectralEnergy mass px py pz energy z := by
-  have hshellC : (energy : ℂ)^2 =
-      (mass : ℂ)^2 + (px : ℂ)^2 + (py : ℂ)^2 + (pz : ℂ)^2 := by
+  have hshellC : (energy : ℂ) ^ 2 =
+      (mass : ℂ) ^ 2 + (px : ℂ) ^ 2 + (py : ℂ) ^ 2 + (pz : ℂ) ^ 2 := by
     exact_mod_cast hshell
-  have hquad : spectralEnergy^2 - (energy : ℂ)^2 ≠ 0 := by
+  have hquad : spectralEnergy ^ 2 - (energy : ℂ) ^ 2 ≠ 0 := by
     intro hzero
     have hfactor :
         (spectralEnergy - (energy : ℂ)) *
@@ -55,9 +55,11 @@ theorem covariant_spinor_resolvent_spectral_decomposition
       linear_combination hzero
     exact (mul_ne_zero hminus hplus) hfactor
   funext component
-  simp [freeSpinorFreeResolvent, covariantSpinorSpectralResolvent,
-    freeFermionPositiveProjector, freeFermionNegativeProjector, freeFermionSpectralProjector,
-    freeFermionContinuumHamiltonian]
+  simp only [freeSpinorFreeResolvent, covariantSpinorSpectralResolvent,
+    freeFermionPositiveProjector, freeFermionSpectralProjector, one_div,
+    Complex.ofReal_inv, freeFermionContinuumHamiltonian,
+    freeFermionNegativeProjector, Complex.ofReal_div, Complex.ofReal_neg,
+    Complex.ofReal_one]
   rw [← hshellC]
   field_simp [henergy, hplus, hminus, hquad]
   ring
@@ -102,7 +104,7 @@ theorem covariant_spinor_positive_spin_sum_is_projector_beta
 
 structure CovariantSpinorPropagatorResidueCertificate : Prop where
   decomposition : ∀ (spectralEnergy : ℂ) (mass px py pz energy : ℝ),
-    energy^2 = mass^2 + px^2 + py^2 + pz^2 →
+    energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →
     energy ≠ 0 →
     spectralEnergy + (energy : ℂ) ≠ 0 →
     spectralEnergy - (energy : ℂ) ≠ 0 → ∀ z,

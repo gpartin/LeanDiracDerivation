@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CompleteBilinears
 
-@[expose] public section
-
-
 /-!
 # sixteen-channel Clifford closure
 
@@ -18,6 +15,9 @@ The five covariant classes contain 1 + 1 + 4 + 4 + 6 channels. The six tensor
 labels below are the unordered index pairs; the previously proved
 antisymmetry supplies every reversed pair and makes the diagonal vanish.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -39,15 +39,19 @@ def covariantObservableTensorPair : Fin 6 → Fin 4 × Fin 4
   | 4 => (1, 3)
   | _ => (2, 3)
 
-def covariantObservableBilinearOperator : CovariantObservableBilinearChannel → CubicalCell4 → CubicalCell4
+def covariantObservableBilinearOperator :
+    CovariantObservableBilinearChannel → CubicalCell4 → CubicalCell4
   | .scalar => fun z => z
   | .pseudoscalar => covariantObservableGammaFive
   | .vector mu => covariantSpinorGamma mu
   | .axial mu => fun z => covariantSpinorGamma mu (covariantObservableGammaFive z)
-  | .tensor pair => covariantSpinorSigma (covariantObservableTensorPair pair).1 (covariantObservableTensorPair pair).2
+  | .tensor pair =>
+      covariantSpinorSigma (covariantObservableTensorPair pair).1
+        (covariantObservableTensorPair pair).2
 
 def covariantObservableGammaLower (mu : Fin 4) (z : CubicalCell4) : CubicalCell4 :=
-  if mu = 0 then covariantSpinorGamma mu z else fun component => -covariantSpinorGamma mu z component
+  if mu = 0 then covariantSpinorGamma mu z
+  else fun component => -covariantSpinorGamma mu z component
 
 def covariantObservableAxialUpper (mu : Fin 4) (z : CubicalCell4) : CubicalCell4 :=
   covariantSpinorGamma mu (covariantObservableGammaFive z)
@@ -75,7 +79,8 @@ theorem covariant_observable_tensor_pair_normalization_eq_half :
     covariantObservableTensorPairNormalization = (1 / 2 : ℂ) := by
   norm_num [covariantObservableTensorPairNormalization]
 
-theorem covariant_observable_bilinear_channel_count : Fintype.card CovariantObservableBilinearChannel = 16 := by
+theorem covariant_observable_bilinear_channel_count :
+    Fintype.card CovariantObservableBilinearChannel = 16 := by
   decide
 
 theorem covariant_observable_sigma_diagonal_zero (mu : Fin 4) (z : CubicalCell4) :
@@ -110,7 +115,8 @@ macro "covariant_observable_fierz_finish" : tactic =>
     simp [covariantObservableFierzEntry, covariantObservableSpinorChannelNormalization,
       covariantObservableTensorPairNormalization, standardCell4Basis, covariantSpinorOperatorEntry,
       covariantObservableGammaFive,
-      covariantObservableGammaLower, covariantObservableAxialUpper, covariantObservableAxialLower, covariantObservableSigmaLower,
+      covariantObservableGammaLower, covariantObservableAxialUpper,
+      covariantObservableAxialLower, covariantObservableSigmaLower,
       covariantSpinorSigma, covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace,
       cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
       cubicalStandardAlphaY, cubicalStandardAlphaZ,

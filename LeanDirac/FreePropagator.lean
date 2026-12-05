@@ -8,15 +8,15 @@ module
 
 public import LeanDirac.GordonIdentity
 
-@[expose] public section
-
-
 /-!
 # free momentum-space resolvent
 
 The inverse is proved away from the free pole.  This is an algebraic Green
 operator for the derived free Hamiltonian, not an interacting propagator.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -27,7 +27,7 @@ def freeSpinorFreeResolvent
   fun component =>
     (energy * z component +
       cubicalStandardHamiltonian mass px py pz z component) /
-      (energy^2 - (mass^2 + px^2 + py^2 + pz^2))
+      (energy ^ 2 - (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2))
 
 def freeSpinorFreeDiracOperator
     (energy mass px py pz : ℂ) (z : CubicalCell4) : CubicalCell4 :=
@@ -37,7 +37,7 @@ def freeSpinorFreeDiracOperator
 
 theorem free_spinor_free_resolvent_is_right_inverse
     (energy mass px py pz : ℂ)
-    (hoff : energy^2 - (mass^2 + px^2 + py^2 + pz^2) ≠ 0)
+    (hoff : energy ^ 2 - (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) ≠ 0)
     (z : CubicalCell4) :
     freeSpinorFreeDiracOperator energy mass px py pz
         (freeSpinorFreeResolvent energy mass px py pz z) = z := by
@@ -52,7 +52,7 @@ theorem free_spinor_free_resolvent_is_right_inverse
 
 theorem free_spinor_free_resolvent_is_left_inverse
     (energy mass px py pz : ℂ)
-    (hoff : energy^2 - (mass^2 + px^2 + py^2 + pz^2) ≠ 0)
+    (hoff : energy ^ 2 - (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) ≠ 0)
     (z : CubicalCell4) :
     freeSpinorFreeResolvent energy mass px py pz
         (freeSpinorFreeDiracOperator energy mass px py pz z) = z := by
@@ -67,11 +67,11 @@ theorem free_spinor_free_resolvent_is_left_inverse
 
 structure FreePropagatorCertificate : Prop where
   rightInverse : ∀ energy mass px py pz,
-    energy^2 - (mass^2 + px^2 + py^2 + pz^2) ≠ 0 → ∀ z,
+    energy ^ 2 - (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) ≠ 0 → ∀ z,
       freeSpinorFreeDiracOperator energy mass px py pz
           (freeSpinorFreeResolvent energy mass px py pz z) = z
   leftInverse : ∀ energy mass px py pz,
-    energy^2 - (mass^2 + px^2 + py^2 + pz^2) ≠ 0 → ∀ z,
+    energy ^ 2 - (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) ≠ 0 → ∀ z,
       freeSpinorFreeResolvent energy mass px py pz
           (freeSpinorFreeDiracOperator energy mass px py pz z) = z
 

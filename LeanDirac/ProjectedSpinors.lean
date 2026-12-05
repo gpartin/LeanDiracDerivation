@@ -8,15 +8,15 @@ module
 
 public import LeanDirac.SpinorBasis
 
-@[expose] public section
-
-
 /-!
 # on-shell projected spinors
 
 The states are obtained by applying the free-fermion spectral projectors to the
 derived four-component basis.  They are not independently postulated.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -32,7 +32,7 @@ def freeSpinorNegativeSpinor
 
 theorem free_spinor_positive_spinor_is_eigenstate
     (mass px py pz energy : ℝ)
-    (hshell : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (hshell : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (seed : Fin 4) :
     freeFermionContinuumHamiltonian mass px py pz
         (freeSpinorPositiveSpinor mass px py pz energy seed) =
@@ -43,7 +43,7 @@ theorem free_spinor_positive_spinor_is_eigenstate
 
 theorem free_spinor_negative_spinor_is_eigenstate
     (mass px py pz energy : ℝ)
-    (hshell : energy^2 = freeFermionContinuumEnergySq mass px py pz)
+    (hshell : energy ^ 2 = freeFermionContinuumEnergySq mass px py pz)
     (hne : energy ≠ 0) (seed : Fin 4) :
     freeFermionContinuumHamiltonian mass px py pz
         (freeSpinorNegativeSpinor mass px py pz energy seed) =
@@ -63,13 +63,13 @@ theorem free_spinor_seed_splits_into_energy_branches
 
 structure FreeSpinorProjectedSpinorCertificate : Prop where
   positiveEigenstate : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,
       freeFermionContinuumHamiltonian mass px py pz
           (freeSpinorPositiveSpinor mass px py pz energy seed) =
         fun component => (energy : ℂ) *
           freeSpinorPositiveSpinor mass px py pz energy seed component
   negativeEigenstate : ∀ mass px py pz energy,
-    energy^2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,
+    energy ^ 2 = freeFermionContinuumEnergySq mass px py pz → energy ≠ 0 → ∀ seed,
       freeFermionContinuumHamiltonian mass px py pz
           (freeSpinorNegativeSpinor mass px py pz energy seed) =
         fun component => (-energy : ℂ) *

@@ -8,10 +8,10 @@ module
 
 public import LeanDirac.CenteredStepTransport
 
+/-! # finite positive-frequency packet contract -/
+
 @[expose] public section
 
-
-/-! # finite positive-frequency packet contract -/
 
 namespace LeanDirac
 

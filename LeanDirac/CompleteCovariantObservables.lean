@@ -14,9 +14,6 @@ public import LeanDirac.CompleteBilinears
 public import LeanDirac.BilinearCliffordClosure
 public import LeanDirac.MovingSpinInvariant
 
-@[expose] public section
-
-
 /-!
 # complete covariant-observable closure
 
@@ -24,6 +21,9 @@ The certificate packages the theorem-only covariant-observable extension. The
 transport field is algebraic covariance of free solutions under the derived finite
 boost; it is not a claim about finite packets or nonlinear evolution.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

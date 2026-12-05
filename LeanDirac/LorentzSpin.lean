@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.CompleteFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Lorentz covariance and spin one-half from the cubical root
 
@@ -21,6 +17,10 @@ generators are constructed from the same signed cube-incidence operators that
 produce the action-to-Dirac Clifford root. The boost generators are then constructed from
 the already-derived transport operators.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
 
 open Complex BigOperators
 noncomputable section
@@ -179,12 +179,13 @@ theorem cubical_operational_rotation_scale_unique
     (scale : ℝ) (hscale : cubicalOperationalRotationAtScale scale) :
     scale = 1 / 2 := by
   have hcomponent := congrFun (hscale.1 cubicalUniformAmplitude) 0
-  simp [cubicalUniformAmplitude, scaledCubicalSpin, cubicalSigma,
-    cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-    cubicalFlip, cubicalFlip1, cubicalFlip2,
-    cubicalBit0, cubicalBit1] at hcomponent
-  apply_fun Complex.im at hcomponent
-  norm_num at hcomponent
+  have hreduced : (scale : ℂ) * I + (scale : ℂ) * I = I := by
+    simpa [cubicalUniformAmplitude, scaledCubicalSpin, cubicalSigma,
+      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
+      cubicalFlip, cubicalFlip1, cubicalFlip2,
+      cubicalBit0, cubicalBit1] using hcomponent
+  apply_fun Complex.im at hreduced
+  norm_num at hreduced
   linarith
 
 theorem exists_unique_cubical_operational_rotation_scale :
@@ -199,7 +200,7 @@ theorem cubical_scaled_spin_commutator_01
       scaledCubicalSpin scale 0 (scaledCubicalSpin scale 1 amplitude) corner -
         scaledCubicalSpin scale 1 (scaledCubicalSpin scale 0 amplitude) corner) =
       fun corner =>
-        ((2 * scale^2 : ℝ) : ℂ) * I * cubicalSigma 2 amplitude corner := by
+        ((2 * scale ^ 2 : ℝ) : ℂ) * I * cubicalSigma 2 amplitude corner := by
   funext corner
   fin_cases corner <;>
     simp [scaledCubicalSpin, cubicalSigma, cubicalPlaneBivector,
@@ -207,17 +208,21 @@ theorem cubical_scaled_spin_commutator_01
       cubicalFlip1, cubicalFlip2, cubicalBit0, cubicalBit1] <;> ring
 
 theorem cubical_spin_closure_iff_scale_equation (scale : ℝ) :
-    cubicalSpinClosureAtScale scale ↔ 2 * scale^2 = scale := by
+    cubicalSpinClosureAtScale scale ↔ 2 * scale ^ 2 = scale := by
   constructor
   · intro hclosure
     have hcomponent := congrFun (hclosure cubicalUniformAmplitude) 0
-    simp [cubicalUniformAmplitude, scaledCubicalSpin, cubicalSigma,
-      cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
-      cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
-      cubicalBit0, cubicalBit1] at hcomponent
-    apply_fun Complex.re at hcomponent
-    norm_num at hcomponent
-    nlinarith [hcomponent]
+    have hreduced :
+        (scale : ℂ) * (I * ((scale : ℂ) * I)) +
+            (scale : ℂ) * (I * ((scale : ℂ) * I)) =
+          I * ((scale : ℂ) * I) := by
+      simpa [cubicalUniformAmplitude, scaledCubicalSpin, cubicalSigma,
+        cubicalPlaneBivector, cubicalGamma, cubicalIncidenceSign,
+        cubicalFlip, cubicalFlip0, cubicalFlip1, cubicalFlip2,
+        cubicalBit0, cubicalBit1] using hcomponent
+    apply_fun Complex.re at hreduced
+    norm_num at hreduced
+    nlinarith [hreduced]
   · intro hscale amplitude
     rw [cubical_scaled_spin_commutator_01]
     funext corner
@@ -398,28 +403,26 @@ theorem standard_spin0_basis_spectrum :
   constructor
   · funext component
     fin_cases component <;>
-      simp [standardCubicalSpin, standardCubicalPlaneBivector,
+      norm_num [standardCubicalSpin, standardCubicalPlaneBivector,
         standardCubicalGamma, standardCell4Basis,
-        cubicalStandardAlphaX, cubicalStandardAlphaY]
-    all_goals norm_num
+        cubicalStandardAlphaX, cubicalStandardAlphaY, Complex.I_sq]
   constructor
   · funext component
     fin_cases component <;>
-      simp [standardCubicalSpin, standardCubicalPlaneBivector,
+      norm_num [standardCubicalSpin, standardCubicalPlaneBivector,
         standardCubicalGamma, standardCell4Basis,
-        cubicalStandardAlphaX, cubicalStandardAlphaY]
+        cubicalStandardAlphaX, cubicalStandardAlphaY, Complex.I_sq]
   constructor
   · funext component
     fin_cases component <;>
-      simp [standardCubicalSpin, standardCubicalPlaneBivector,
+      norm_num [standardCubicalSpin, standardCubicalPlaneBivector,
         standardCubicalGamma, standardCell4Basis,
-        cubicalStandardAlphaX, cubicalStandardAlphaY]
-    all_goals norm_num [pow_succ, Complex.I_sq]
+        cubicalStandardAlphaX, cubicalStandardAlphaY, Complex.I_sq]
   · funext component
     fin_cases component <;>
-      simp [standardCubicalSpin, standardCubicalPlaneBivector,
+      norm_num [standardCubicalSpin, standardCubicalPlaneBivector,
         standardCubicalGamma, standardCell4Basis,
-        cubicalStandardAlphaX, cubicalStandardAlphaY]
+        cubicalStandardAlphaX, cubicalStandardAlphaY, Complex.I_sq]
 
 theorem cubical_beta_commutes_spin
     (axis : Fin 3) (amplitude : CubicalCell8) :
@@ -467,7 +470,7 @@ def standardCubicalRotorCoefficients
 
 theorem standard_cubical_rotor_coefficients_preserves_density
     (cosHalf sinHalf : ℝ) (axis : Fin 3) (z : CubicalCell4)
-    (hunit : cosHalf^2 + sinHalf^2 = 1) :
+    (hunit : cosHalf ^ 2 + sinHalf ^ 2 = 1) :
     cubicalCell4Density
         (standardCubicalRotorCoefficients cosHalf sinHalf axis z) =
       cubicalCell4Density z := by
@@ -1131,7 +1134,7 @@ theorem standard_spin_component_square
 theorem rest_pauli_lubanski_spin_half
     (mass : ℂ) (z : CubicalCell4) :
     cubicalPauliLubanskiSquare mass (fun _ => 0) z =
-      fun component => -(3 / 4 : ℂ) * mass^2 * z component := by
+      fun component => -(3 / 4 : ℂ) * mass ^ 2 * z component := by
   funext component
   fin_cases component <;>
     simp [cubicalPauliLubanskiSquare, cubicalPauliLubanskiTime,
@@ -1362,7 +1365,7 @@ structure LorentzSpinHalfCertificate : Prop where
       fun _ => 0
   restPauliLubanskiCasimir : ∀ mass z,
     cubicalPauliLubanskiSquare mass (fun _ => 0) z =
-      fun component => -(3 / 4 : ℂ) * mass^2 * z component
+      fun component => -(3 / 4 : ℂ) * mass ^ 2 * z component
 
 theorem lorentz_spin_half_from_native_action :
     LorentzSpinHalfCertificate where

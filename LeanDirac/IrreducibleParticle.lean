@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CopyClassification
 
-@[expose] public section
-
-
 /-!
 # massive spin-one-half sector
 
@@ -19,6 +16,9 @@ the little-group algebra, finite rotations, and the rest Pauli--Lubanski
 Casimir. This module combines it with the global branch projectors and the
 two-copy classification without promoting the result to a physical electron.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 
@@ -72,12 +72,15 @@ theorem free_fermion_rest_spin_commutant_is_scalar
   have hz1 := congrFun (hcommute (2 : Fin 3) freeFermionSpin2Basis1) 0
   have hx0 := congrFun (hcommute (0 : Fin 3) freeFermionSpin2Basis0) 1
   have hx1 := congrFun (hcommute (0 : Fin 3) freeFermionSpin2Basis1) 0
-  simp [freeFermionRestSpin, freeFermionRestPositiveRead, freeFermionRestPositiveEmbed,
-    freeFermionSpin2MatrixAction,
-    freeFermionSpin2Basis0, freeFermionSpin2Basis1, standardCubicalSpin,
-    standardCubicalPlaneBivector, standardCubicalGamma,
-    cubicalStandardAlphaX, cubicalStandardAlphaY,
-    cubicalStandardAlphaZ, native_cubical_spin_scale_eq_half] at hx0 hx1 hz1
+  simp only [freeFermionSpin2MatrixAction, Fin.isValue,
+    freeFermionRestSpin, freeFermionRestPositiveRead, standardCubicalSpin,
+    native_cubical_spin_scale_eq_half, one_div, Complex.ofReal_inv,
+    Complex.ofReal_ofNat, standardCubicalPlaneBivector,
+    standardCubicalGamma, cubicalStandardAlphaY, cubicalStandardAlphaX,
+    freeFermionRestPositiveEmbed, freeFermionSpin2Basis0, mul_neg,
+    mul_one, neg_neg, neg_mul, Complex.I_mul_I, neg_zero, mul_zero,
+    add_zero, neg_inj, freeFermionSpin2Basis1, zero_add,
+    cubicalStandardAlphaZ] at hx0 hx1 hz1
   have hII (x : ℂ) : Complex.I * (Complex.I * x) = -x := by
     rw [← mul_assoc, Complex.I_mul_I, neg_one_mul]
   constructor
@@ -98,7 +101,7 @@ structure IrreducibleParticleCertificate : Prop where
   lorentzSpin : LorentzSpinHalfCertificate
   restCasimir : ∀ mass z,
     cubicalPauliLubanskiSquare mass (fun _ => 0) z =
-      fun component => -(3 / 4 : ℂ) * mass^2 * z component
+      fun component => -(3 / 4 : ℂ) * mass ^ 2 * z component
   uniqueHalfScale : ∃! scale : ℝ, admissibleCubicalSpinScale scale
   positiveRestProjectorIsTwoState : ∀ mass, 0 < mass → ∀ z,
     freeFermionPositiveProjector mass 0 0 0 mass (freeFermionRestPositiveEmbed z) =

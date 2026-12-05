@@ -8,9 +8,6 @@ module
 
 public import LeanDirac.CovariantObservableFramework
 
-@[expose] public section
-
-
 /-!
 # antiparticle residue closure
 
@@ -18,6 +15,9 @@ the covariant-spinor result connected the positive spin sum to the positive spec
 This stage proves the corresponding negative-branch statement, including the
 momentum reversal required by the antiparticle convention.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

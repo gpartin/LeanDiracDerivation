@@ -9,10 +9,6 @@ module
 public import LeanDirac.NativeVariation
 public import LeanDirac.C19Fourier
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Native uniform-vacuum tangent
 
@@ -26,6 +22,12 @@ and proves their exact finite-amplitude local and bond energies.  The
 quadratic part is therefore two identical massive scalar C19 sectors; the
 quartic remainder is retained explicitly.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 open Complex
 noncomputable section
@@ -44,7 +46,7 @@ def zeroPsiVacuumTexture (chiField : Site → C3) : State Site where
 
 theorem zero_psi_vacuum_texture_site_zero
     (r : ℝ) (chiField : Site → C3)
-    (hnorm : ∀ site, density (chiField site) = r^2) (site : Site) :
+    (hnorm : ∀ site, density (chiField site) = r ^ 2) (site : Site) :
     sitePotential r (zeroPsiVacuumTexture chiField) site = 0 := by
   unfold sitePotential
   dsimp [zeroPsiVacuumTexture]
@@ -62,7 +64,7 @@ vacuum sector; it does not claim the action dynamically aligns that sector. -/
 theorem zero_psi_vacuum_texture_potential_zero
     [Fintype Site] [Fintype Edge]
     (r : ℝ) (chiField : Site → C3)
-    (hnorm : ∀ site, density (chiField site) = r^2)
+    (hnorm : ∀ site, density (chiField site) = r ^ 2)
     (bond : Edge → Bond Site) :
     potential r (zeroPsiVacuumTexture chiField) bond = 0 := by
   simp [potential, zero_psi_vacuum_texture_site_zero r chiField hnorm,
@@ -97,8 +99,8 @@ def uniformTransverseLongitudinalState
 theorem uniform_transverse_longitudinal_density
     (r eps eta : ℝ) (f g h : Site → ℂ) (site : Site) :
     density ((uniformTransverseLongitudinalState r eps eta f g h).psi site) =
-      eps^2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
-        eta^2 * Complex.normSq (h site) := by
+      eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
+        eta ^ 2 * Complex.normSq (h site) := by
   simp [uniformTransverseLongitudinalState, density, Fin.sum_univ_succ,
     Complex.normSq_mul]
   ring_nf
@@ -126,16 +128,16 @@ theorem uniform_transverse_longitudinal_site_potential
     (r eps eta : ℝ) (f g h : Site → ℂ) (site : Site) :
     sitePotential r
         (uniformTransverseLongitudinalState r eps eta f g h) site =
-      r^2 / 2 *
-          (eps^2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
-            eta^2 * Complex.normSq (h site)) +
-        (eps^2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
-          eta^2 * Complex.normSq (h site))^2 / 4 := by
+      r ^ 2 / 2 *
+          (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
+            eta ^ 2 * Complex.normSq (h site)) +
+        (eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) +
+          eta ^ 2 * Complex.normSq (h site)) ^ 2 / 4 := by
   unfold sitePotential
   rw [uniform_transverse_longitudinal_density]
   have hchi : density
       ((uniformTransverseLongitudinalState r eps eta f g h).chi site) =
-        r^2 := by
+        r ^ 2 := by
     simp [uniformTransverseLongitudinalState, density,
       Fin.sum_univ_succ, Complex.normSq]
     ring
@@ -173,25 +175,28 @@ theorem uniform_axial_vacuum_is_global_minimum
 theorem uniform_transverse_psi_density
     (r eps : ℝ) (f g : Site → ℂ) (site : Site) :
     density ((uniformTransverseState r eps f g).psi site) =
-      eps^2 * (Complex.normSq (f site) + Complex.normSq (g site)) := by
+      eps ^ 2 * (Complex.normSq (f site) + Complex.normSq (g site)) := by
   simp [uniformTransverseState, density, Fin.sum_univ_succ,
     Complex.normSq_mul]
   ring_nf
 
 theorem uniform_transverse_chi_density
     (r eps : ℝ) (f g : Site → ℂ) (site : Site) :
-    density ((uniformTransverseState r eps f g).chi site) = r^2 := by
+    density ((uniformTransverseState r eps f g).chi site) = r ^ 2 := by
   simp [uniformTransverseState, density, Fin.sum_univ_succ, Complex.normSq]
   ring
 
 theorem uniform_transverse_kinetic
     [Fintype Site] (B eps : ℝ) (fDot gDot : Site → ℂ) :
     kinetic B (uniformTransverseVelocity eps fDot gDot) =
-      eps^2 / 2 * ∑ site,
+      eps ^ 2 / 2 * ∑ site,
         (Complex.normSq (fDot site) + Complex.normSq (gDot site)) := by
   unfold kinetic uniformTransverseVelocity density
   simp only [Fin.sum_univ_succ]
-  simp [Complex.normSq]
+  simp only [↓reduceIte, map_mul, normSq_ofReal, Fin.isValue,
+    Fin.succ_zero_eq_one, one_ne_zero, Fin.succ_one_eq_two, Fin.reduceEq,
+    map_zero, Finset.univ_eq_empty, Fin.succ_ne_zero, Finset.sum_empty,
+    add_zero, Finset.sum_const_zero, mul_zero, zero_div]
   rw [div_eq_mul_inv, Finset.sum_mul, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro site _
@@ -209,14 +214,14 @@ theorem uniform_transverse_wedge
   fin_cases component <;> simp [uniformTransverseState, wedge] <;> ring
 
 /-- Exact onsite expansion.  Its quadratic coefficient is the native mass
-`r^2`; the action's quartic self-interaction is displayed, not dropped. -/
+`r ^ 2`; the action's quartic self-interaction is displayed, not dropped. -/
 theorem uniform_transverse_site_potential
     (r eps : ℝ) (f g : Site → ℂ) (site : Site) :
     sitePotential r (uniformTransverseState r eps f g) site =
-      r^2 * eps^2 *
+      r ^ 2 * eps ^ 2 *
           (Complex.normSq (f site) + Complex.normSq (g site)) / 2 +
-        eps^4 *
-          (Complex.normSq (f site) + Complex.normSq (g site))^2 / 4 := by
+        eps ^ 4 *
+          (Complex.normSq (f site) + Complex.normSq (g site)) ^ 2 / 4 := by
   unfold sitePotential
   rw [uniform_transverse_psi_density, uniform_transverse_chi_density]
   ring
@@ -226,12 +231,12 @@ the ordinary C19 bond energies of the two transverse complex channels. -/
 theorem uniform_transverse_bond_energy
     (r eps : ℝ) (hr : r ≠ 0) (f g : Site → ℂ) (edge : Bond Site) :
     exteriorAreaBond r (uniformTransverseState r eps f g) edge =
-      edge.weight * eps^2 / 2 *
+      edge.weight * eps ^ 2 / 2 *
         (Complex.normSq (f edge.target - f edge.source) +
           Complex.normSq (g edge.target - g edge.source)) := by
   unfold exteriorAreaBond
   rw [uniform_transverse_wedge, uniform_transverse_wedge]
-  have hr2 : r^2 ≠ 0 := pow_ne_zero 2 hr
+  have hr2 : r ^ 2 ≠ 0 := pow_ne_zero 2 hr
   simp [difference, density, Fin.sum_univ_succ, Complex.normSq,
     Complex.mul_re, Complex.mul_im]
   field_simp [hr2]
@@ -243,7 +248,7 @@ def uniformScalarBondEnergy (weight : ℝ) (source target : ℂ) : ℝ :=
 theorem uniform_transverse_bond_is_two_scalar_bonds
     (r eps : ℝ) (hr : r ≠ 0) (f g : Site → ℂ) (edge : Bond Site) :
     exteriorAreaBond r (uniformTransverseState r eps f g) edge =
-      eps^2 *
+      eps ^ 2 *
         (uniformScalarBondEnergy edge.weight (f edge.source) (f edge.target) +
           uniformScalarBondEnergy edge.weight (g edge.source) (g edge.target)) := by
   rw [uniform_transverse_bond_energy r eps hr]
@@ -261,7 +266,7 @@ theorem uniform_transverse_bond_is_two_scalar_bonds
 /-- The exact quadratic form seen by the two transverse channels. -/
 def uniformTransverseQuadratic [Fintype Site] [Fintype Edge]
     (r : ℝ) (f g : Site → ℂ) (bond : Edge → Bond Site) : ℝ :=
-  r^2 * ∑ site,
+  r ^ 2 * ∑ site,
       (Complex.normSq (f site) + Complex.normSq (g site)) / 2 +
     ∑ edge, (bond edge).weight / 2 *
       (Complex.normSq (f (bond edge).target - f (bond edge).source) +
@@ -275,9 +280,9 @@ theorem uniform_transverse_potential_expansion
     (r eps : ℝ) (hr : r ≠ 0) (f g : Site → ℂ)
     (bond : Edge → Bond Site) :
     potential r (uniformTransverseState r eps f g) bond =
-      eps^2 * uniformTransverseQuadratic r f g bond +
-        eps^4 / 4 * ∑ site,
-          (Complex.normSq (f site) + Complex.normSq (g site))^2 := by
+      eps ^ 2 * uniformTransverseQuadratic r f g bond +
+        eps ^ 4 / 4 * ∑ site,
+          (Complex.normSq (f site) + Complex.normSq (g site)) ^ 2 := by
   unfold potential uniformTransverseQuadratic
   simp_rw [uniform_transverse_site_potential,
     uniform_transverse_bond_energy r eps hr f g]
@@ -302,7 +307,7 @@ theorem uniform_transverse_character_has_c19_symbol
     (r eps : ℝ) (hr : r ≠ 0) (first second : ℂ)
     (momentum : LatticeMomentum) (site : InfiniteCubicSite) :
     uniformTransverseCharacterTransportEnergy r eps first second momentum site =
-      eps^2 / 2 *
+      eps ^ 2 / 2 *
         (Complex.normSq first + Complex.normSq second) *
           c19TransportSymbol momentum := by
   unfold uniformTransverseCharacterTransportEnergy c19TransportSymbol

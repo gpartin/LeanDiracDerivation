@@ -10,9 +10,6 @@ public import LeanDirac.SpectralProjectors
 public import LeanDirac.BrillouinZoneAudit
 public import LeanDirac.FlavorClassification
 
-@[expose] public section
-
-
 /-!
 # internal-copy classification
 
@@ -21,6 +18,9 @@ from momentum-space doubling.  Both sectors intertwine the same derived free
 Hamiltonian, their intersection is zero, and every eight-corner amplitude has
 their canonical flavor decomposition.
 -/
+
+@[expose] public section
+
 
 namespace LeanDirac
 

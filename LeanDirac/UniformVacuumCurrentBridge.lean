@@ -8,10 +8,6 @@ module
 
 public import LeanDirac.FirstPrinciplesFreeDirac
 
-@[expose] public section
-
-namespace LeanDirac
-
 /-!
 # Density and current through the same action-derived cubical readout
 
@@ -25,6 +21,12 @@ The native second-order U(1) current is also derived separately. It is
 indefinite on mixed-frequency data and therefore is not silently identified
 with the positive four-component density.
 -/
+
+@[expose] public section
+
+namespace LeanDirac
+
+variable {Site : Type} {Edge : Type*}
 
 open Complex BigOperators
 noncomputable section

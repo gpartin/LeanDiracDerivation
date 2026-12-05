@@ -9,9 +9,6 @@ module
 public import LeanDirac.SubstrateActionFreeDirac
 public import LeanDirac.CompleteCovariantObservables
 
-@[expose] public section
-
-
 /-!
 # Complete Dirac derivation
 
@@ -20,19 +17,22 @@ substrate action and its derived first variation to the free transverse
 linearized Dirac result and the downstream free-particle consequences.
 -/
 
+@[expose] public section
+
+
 namespace LeanDirac
 
-structure CompleteDiracDerivationCertificate : Prop where
-  action : SubstrateActionCertificate
-  variation : SubstrateActionVariationCertificate
+structure CompleteDiracDerivationCertificate (Site : Type) : Prop where
+  action : SubstrateActionCertificate Site
+  variation : SubstrateActionVariationCertificate Site
   normalization : CubicalVectorBivectorIsometryCertificate
-  exactTransverseRestriction : TransverseActionCompatibilityCertificate
-  freeDirac : SubstrateActionFreeDiracCertificate
+  exactTransverseRestriction : TransverseActionCompatibilityCertificate Site
+  freeDirac : SubstrateActionFreeDiracCertificate Site
   freeConsequences : CompleteCovariantObservablesCertificate
   directActionResult : SubstrateActionModeToFreeDirac
 
-theorem complete_dirac_derivation :
-    CompleteDiracDerivationCertificate where
+theorem complete_dirac_derivation {Site : Type} :
+    CompleteDiracDerivationCertificate Site where
   action := substrate_action
   variation := substrate_action_variation
   normalization := cubical_vector_bivector_isometry
