@@ -17,17 +17,21 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Selected component of a three-component lattice momentum. -/
 def freeFermionMomentumComponent (px py pz : ℝ) (axis : Fin 3) : ℝ :=
   if axis = 0 then px else if axis = 1 then py else pz
 
+/-- Group-velocity component of the positive continuum energy branch. -/
 def freeFermionPositiveGroupVelocity
     (energy px py pz : ℝ) (axis : Fin 3) : ℝ :=
   c19ContinuumSpeed * freeFermionMomentumComponent px py pz axis / energy
 
+/-- Group-velocity component of the negative continuum energy branch. -/
 def freeFermionNegativeGroupVelocity
     (energy px py pz : ℝ) (axis : Fin 3) : ℝ :=
   -freeFermionPositiveGroupVelocity energy px py pz axis
 
+/-- Squared group speed of the positive or negative continuum branch. -/
 def freeFermionGroupSpeedSq (energy px py pz : ℝ) : ℝ :=
   ∑ axis, freeFermionPositiveGroupVelocity energy px py pz axis ^ 2
 
@@ -75,6 +79,7 @@ theorem free_fermion_group_speed_bounded_by_lattice_speed_sq
   apply (div_le_iff₀ he2).2
   nlinarith
 
+/-- Certificate for branch group velocities, speed bounds, and their relation to the dispersion law. -/
 structure FreeFermionTransportObservableCertificate : Prop where
   currentIsMomentumResponse : UniformVacuumCurrentCertificate
   exactFreeChain : CompleteFreeDiracCertificate

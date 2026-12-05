@@ -24,15 +24,18 @@ namespace LeanDirac
 noncomputable section
 open Complex BigOperators
 
+/-- A matrix entry obtained by applying a linear operator to a standard basis state. -/
 def covariantSpinorOperatorEntry
     (operator : CubicalCell4 → CubicalCell4)
     (row column : Fin 4) : ℂ :=
   operator (standardCell4Basis column) row
 
+/-- A matrix entry of the covariant spinor outer product. -/
 def covariantSpinorCovariantOuterEntry
     (left right : CubicalCell4) (row column : Fin 4) : ℂ :=
   left row * covariantSpinorDiracAdjointComponent right column
 
+/-- The sum over the two positive-energy spin states. -/
 def covariantSpinorPositiveSpinSum
     (mass energy px py pz : ℝ) (row column : Fin 4) : ℂ :=
   ∑ spin : Fin 2,
@@ -40,6 +43,7 @@ def covariantSpinorPositiveSpinSum
       (covariantSpinorPositiveSpinor mass energy px py pz spin)
       (covariantSpinorPositiveSpinor mass energy px py pz spin) row column
 
+/-- The sum over the two antiparticle spin states. -/
 def covariantSpinorAntiparticleSpinSum
     (mass energy px py pz : ℝ) (row column : Fin 4) : ℂ :=
   ∑ spin : Fin 2,
@@ -47,12 +51,14 @@ def covariantSpinorAntiparticleSpinSum
       (covariantSpinorAntiparticleSpinor mass energy px py pz spin)
       (covariantSpinorAntiparticleSpinor mass energy px py pz spin) row column
 
+/-- The standard covariant numerator for the positive-energy branch. -/
 def covariantSpinorPositiveCovariantNumerator
     (mass energy px py pz : ℝ) (row column : Fin 4) : ℂ :=
   (1 / 2 : ℂ) *
     (covariantSpinorOperatorEntry (covariantSpinorMomentumSlash energy px py pz) row column +
       (mass : ℂ) * standardCell4Basis column row)
 
+/-- The standard covariant numerator for the antiparticle branch. -/
 def covariantSpinorAntiparticleCovariantNumerator
     (mass energy px py pz : ℝ) (row column : Fin 4) : ℂ :=
   (1 / 2 : ℂ) *
@@ -227,6 +233,7 @@ theorem covariant_spinor_antiparticle_covariant_spin_sum
     | linear_combination facts.scaleSq
     | ring
 
+/-- Certificate identifying both explicit spin sums with their covariant numerators. -/
 structure CovariantSpinSumCertificate : Prop where
   positive : ∀ mass energy px py pz,
     0 < energy + mass →

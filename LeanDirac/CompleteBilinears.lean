@@ -24,27 +24,33 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Gamma-five constructed from the inherited four covariant gamma operators. -/
 def covariantObservableGammaFive (z : CubicalCell4) : CubicalCell4 :=
   fun component => Complex.I *
     covariantSpinorGamma 0
       (covariantSpinorGamma 1
         (covariantSpinorGamma 2 (covariantSpinorGamma 3 z))) component
 
+/-- The scalar member of the complete covariant bilinear family. -/
 def covariantObservableScalarBilinear (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left (fun z => z) right
 
+/-- Pseudoscalar bilinear formed with gamma-five. -/
 def covariantObservablePseudoscalarBilinear (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left covariantObservableGammaFive right
 
+/-- Vector bilinear for covariant index `mu`. -/
 def covariantObservableVectorBilinear
     (mu : Fin 4) (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left (covariantSpinorGamma mu) right
 
+/-- Axial-vector bilinear for covariant index `mu`. -/
 def covariantObservableAxialBilinear
     (mu : Fin 4) (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left
     (fun z => covariantSpinorGamma mu (covariantObservableGammaFive z)) right
 
+/-- Antisymmetric tensor bilinear for covariant indices `mu` and `nu`. -/
 def covariantObservableTensorBilinear
     (mu nu : Fin 4) (left right : CubicalCell4) : ℂ :=
   covariantSpinorDiracBilinear left (covariantSpinorSigma mu nu) right
@@ -79,6 +85,8 @@ theorem covariant_observable_tensor_bilinear_antisymmetric
     Fin.sum_univ_four]
   ring
 
+/-- Certificate for gamma-five identities and the five standard bilinear
+classes. -/
 structure CompleteBilinearCertificate : Prop where
   gammaFiveSquare : ∀ z, covariantObservableGammaFive (covariantObservableGammaFive z) = z
   gammaFiveAnticommutes : ∀ mu z,

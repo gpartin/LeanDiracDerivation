@@ -29,12 +29,23 @@ and reaches the covariant free Dirac residual with an explicit C19 spatial
 remainder bound. No Dirac matrix, spinor equation, or measured electron mass
 is an input to the substrate action.
 
+The current substrate action is not the same full nonlinear action as the
+retained quartic reference tangent: it uses a sixth-power radial well and a
+direct C19 chi spring. Lean proves exact agreement only on the selected
+uniform-vacuum transverse family used below. The repository also proves that
+the common Euclidean cubical metric forces the relative kinetic weight
+`B = 1`; it keeps the historical quartic radial-frequency comparison as an
+explicitly scoped reference result rather than attributing it to the current
+sixth-power radial law.
+
 ## What the chain establishes
 
 - a complex `C3` matter-like field `Psi` and complex `C3` substrate field
   `chi` on directed C19 cubic geometry;
 - the declared action, nonnegative Hamiltonian, and its derived first
   variation;
+- the scoped uniqueness of `B = 1` under the common inherited cubical metric,
+  alongside clearly labeled normalization controls;
 - an exact uniform vacuum and a finite-periodic transverse tangent sector;
 - a lossless four-component phase-space readout and cubical Clifford root;
 - two exhaustive rank-four cubical copies, without selecting one by hand;

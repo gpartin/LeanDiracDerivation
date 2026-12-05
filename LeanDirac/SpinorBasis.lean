@@ -32,6 +32,7 @@ theorem free_spinor_standard_basis_resolves (z : CubicalCell4) :
   fin_cases component <;>
     simp [standardCell4Basis]
 
+/-- Certificate for the four native spinor basis states. -/
 structure SpinorBasisCertificate : Prop where
   orthonormal : ∀ i j : Fin 4,
     cubicalCell4Inner (standardCell4Basis i) (standardCell4Basis j) =

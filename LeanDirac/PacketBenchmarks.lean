@@ -17,6 +17,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Certificate collecting exact packet-level phase and transport benchmark identities. -/
 structure FreeFermionPacketBenchmarkCertificate : Prop where
   centeredStep : CenteredStepTransportCertificate
   freeChainWithIntegratedPackets : CompleteFreeDiracCertificate

@@ -154,6 +154,7 @@ def cubicalDegreeParitySign (corner : CubicalCorner) : ℂ :=
   if (cubicalBit0 corner + cubicalBit1 corner +
       cubicalBit2 corner) % 2 = 0 then 1 else -1
 
+/-- A grading of cube corners compatible with the oriented degree changes. -/
 def IsCubicalDegreeGrading
     (operator : CubicalCell8 → CubicalCell8) : Prop :=
   ∀ amplitude corner,
@@ -209,9 +210,11 @@ def cubicalBoundaryAxis
     cubicalIncidenceSign axis corner * amplitude (cubicalFlip axis corner)
   else 0
 
+/-- Sum the incidence maps that raise the cubical degree. -/
 def cubicalExteriorDerivative (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => ∑ axis : Fin 3, cubicalCoboundaryAxis axis amplitude corner
 
+/-- Sum the incidence maps that lower the cubical degree. -/
 def cubicalExteriorCoderivative (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => ∑ axis : Fin 3, cubicalBoundaryAxis axis amplitude corner
 
@@ -355,12 +358,15 @@ does not change the square. -/
 def nativeC19Px (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 0 : ℝ)
 
+/-- The second continuum momentum component in the oriented C19 root. -/
 def nativeC19Py (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 1 : ℝ)
 
+/-- The third continuum momentum component in the oriented C19 root. -/
 def nativeC19Pz (momentum : LatticeMomentum) : ℂ :=
   (c19ContinuumSpeed * momentum 2 : ℝ)
 
+/-- The momentum-weighted root of the quadratic C19 symbol built from oriented crossings. -/
 def nativeC19OrientedSpatialRoot
     (momentum : LatticeMomentum) (amplitude : CubicalCell8) : CubicalCell8 :=
   cubicalNativeSpatial

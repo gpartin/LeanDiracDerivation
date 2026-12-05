@@ -6,6 +6,7 @@ organized by meaningful mathematical handoffs.
 | Handoff | Representative modules | Machine-checked result |
 |---|---|---|
 | Substrate definition | `Foundation`, `C19Geometry`, `ExteriorArea`, `SubstrateAction` | Two complex `C3` fields, directed C19 geometry, fixed constants, declared action, and nonnegative Hamiltonian |
+| Normalization classification | `CubicalVectorBivectorIsometry`, `NormalizationClassification` | The common inherited cubical metric forces `B = 1`; C19-weighted and historical controls remain explicit, and quartic radial comparisons are reference-action scoped |
 | Variational dynamics | `NativeVariation`, `SubstrateActionVariation` | Directional first variation of every substrate-potential term |
 | Vacuum and tangent | `UniformVacuumTangent`, `FinitePeriodicTangent`, `TransverseActionCompatibility` | Exact vacuum, finite-periodic transverse tangent, and exact restricted action/variation bridge |
 | Four-component readout | `NativeCubicalCompression`, `ReadoutCharacterization` | Lossless phase-space readout and scoped uniqueness from the intertwining requirements |
@@ -38,13 +39,14 @@ substrate-action tangent quotient directly in its statement.
 
 ## Auxiliary tangent lemma
 
-`NativeAction` defines a compact equal-metric reference expression that
-isolates the transverse quadratic tangent used by the cubical factorization.
-The current substrate action is the only production action. Lean proves that
-its restriction to the selected uniform-vacuum transverse family equals the
-reference expression for every perturbation amplitude, for arbitrary first-
-variation directions, and for the finite-periodic tangent quotient. No
-comparison between repository releases is part of the theorem.
+`NativeAction` defines a compact quartic equal-metric reference expression
+that isolates the transverse tangent used by the cubical factorization. The
+current substrate action is the only production action, but it is a genuine
+nonlinear extension: it replaces the radial well by a sixth-power law and
+adds a direct C19 chi spring. Lean proves equality with the reference action
+only on the selected uniform-vacuum transverse family, for every perturbation
+amplitude, arbitrary first-variation directions, and the finite-periodic
+tangent quotient. It does not prove equality of their full radial dynamics.
 
 ## Claim boundary
 

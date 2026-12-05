@@ -57,6 +57,7 @@ def check_structure() -> None:
         "SubstrateAction.lean",
         "SubstrateActionVariation.lean",
         "TransverseActionCompatibility.lean",
+        "NormalizationClassification.lean",
         "SubstrateActionFreeDirac.lean",
         "CompleteDiracDerivation.lean",
     }
@@ -169,6 +170,12 @@ def check_required_declarations() -> None:
         LEAN_DIR / "CompleteDiracDerivation.lean": [
             "structure CompleteDiracDerivationCertificate",
             "theorem complete_dirac_derivation",
+        ],
+        LEAN_DIR / "NormalizationClassification.lean": [
+            "structure KineticMetricClassificationCertificate",
+            "theorem equal_inherited_metric_forces_B_one",
+            "structure ReferenceRadialResponseCertificate",
+            "theorem reference_radial_response",
         ],
     }
     for path, fragments in expectations.items():

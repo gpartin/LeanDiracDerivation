@@ -21,6 +21,7 @@ free-sector result before any new notation is added.
 
 namespace LeanDirac
 
+/-- Certificate collecting the covariant spinor and finite Lorentz foundations used by the observable chain. -/
 structure CovariantObservableFrameworkCertificate : Prop where
   prior : CompleteCovariantFreeSpinorCertificate
   nativeMass : chi0 = 19

@@ -39,6 +39,7 @@ theorem cube_every_unit_blade_has_live_relative_weight
   rw [chi_kinetic_normalization_eq_one, one_mul]
   exact (cube_corresponding_unit_blades_have_equal_weight selected).symm
 
+/-- The cubical vector representative of the exterior product of `chi` and `psi`. -/
 def cubeAntisymmetricProduct (chi psi : C3) : C3 :=
   cubicalBivectorToVector (wedge chi psi)
 
@@ -52,6 +53,7 @@ theorem cube_antisymmetric_product_components (chi psi : C3) :
   fin_cases component <;>
     simp [cubeAntisymmetricProduct, cubicalBivectorToVector, wedge]
 
+/-- Certificate for the cubical vector--bivector isometry and native interaction. -/
 structure CubicalVectorBivectorIsometryCertificate : Prop where
   vectorRoundTrip : ∀ v,
     cubicalBivectorToVector (cubicalVectorToBivector v) = v

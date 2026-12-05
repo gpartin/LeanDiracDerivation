@@ -25,23 +25,28 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- One finite Lorentz-word step, represented by either an axis boost or an axis rotation. -/
 inductive CovariantObservableLorentzStep where
   | rotation (axis : Fin 3) (angle : ℝ)
   | boost (axis : Fin 3) (rapidity : ℝ)
 
+/-- A finite sequence of inherited cubical rotations and boosts. -/
 abbrev CovariantObservableLorentzWord := List CovariantObservableLorentzStep
 
+/-- Apply one generated rotation or boost to a cubical four-component state. -/
 def covariantObservableApplyLorentzStep
     (step : CovariantObservableLorentzStep) (z : CubicalCell4) : CubicalCell4 :=
   match step with
   | .rotation axis angle => standardCubicalContinuousTurn angle axis z
   | .boost axis rapidity => standardCubicalFiniteBoost axis rapidity z
 
+/-- Return the generator with negated angle or rapidity. -/
 def covariantObservableInverseLorentzStep :
     CovariantObservableLorentzStep → CovariantObservableLorentzStep
   | .rotation axis angle => .rotation axis (-angle)
   | .boost axis rapidity => .boost axis (-rapidity)
 
+/-- Apply a finite transformation word in list order. -/
 def covariantObservableApplyLorentzWord :
     CovariantObservableLorentzWord → CubicalCell4 → CubicalCell4
   | [], z => z
@@ -49,6 +54,7 @@ def covariantObservableApplyLorentzWord :
       covariantObservableApplyLorentzWord rest
         (covariantObservableApplyLorentzStep step z)
 
+/-- Reverse a transformation word and invert each generator. -/
 def covariantObservableInverseLorentzWord
     (word : CovariantObservableLorentzWord) : CovariantObservableLorentzWord :=
   word.reverse.map covariantObservableInverseLorentzStep
@@ -129,6 +135,8 @@ theorem covariant_observable_apply_lorentz_word_inverse
   rw [covariant_observable_inverse_lorentz_word_involutive] at h
   exact h
 
+/-- Certificate for composition, inversion, and two-sided cancellation of the
+generated transformations. -/
 structure GeneratedLorentzTransformationCertificate : Prop where
   stepInverse : ∀ step z,
     covariantObservableApplyLorentzStep (covariantObservableInverseLorentzStep step)

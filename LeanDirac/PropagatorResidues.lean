@@ -25,6 +25,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- The free resolvent decomposed into its positive- and negative-energy poles. -/
 def covariantSpinorSpectralResolvent
     (spectralEnergy : ℂ) (mass px py pz energy : ℝ)
     (z : CubicalCell4) : CubicalCell4 :=
@@ -64,10 +65,12 @@ theorem covariant_spinor_resolvent_spectral_decomposition
   field_simp [henergy, hplus, hminus, hquad]
   ring
 
+/-- The positive-energy pole numerator, identified with its spectral projector. -/
 abbrev covariantSpinorPositivePoleNumerator
     (mass px py pz energy : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   freeFermionPositiveProjector mass px py pz energy z
 
+/-- The negative-energy pole numerator, identified with its spectral projector. -/
 abbrev covariantSpinorNegativePoleNumerator
     (mass px py pz energy : ℝ) (z : CubicalCell4) : CubicalCell4 :=
   freeFermionNegativeProjector mass px py pz energy z
@@ -102,6 +105,7 @@ theorem covariant_spinor_positive_spin_sum_is_projector_beta
       Fin.sum_univ_four] <;>
     field_simp [henergy]
 
+/-- Certificate relating propagator residues, projectors, and covariant spin sums. -/
 structure CovariantSpinorPropagatorResidueCertificate : Prop where
   decomposition : ∀ (spectralEnergy : ℂ) (mass px py pz energy : ℝ),
     energy ^ 2 = mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2 →

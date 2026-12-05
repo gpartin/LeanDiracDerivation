@@ -28,6 +28,7 @@ variable {Mode : Type}
 noncomputable section
 open Complex Filter Topology
 
+/-- Second symmetric difference quotient of the normalized periodic substrate Lagrangian along a tangent direction. -/
 def periodicNormalizedSubstrateLagrangianTangentQuotient
     {L : Nat} [NeZero L] {momentum : LatticeMomentum}
     (eps : Real) (mode : PeriodicC19FourierMode L momentum)
@@ -143,8 +144,9 @@ def SubstrateActionModeToFreeDirac : Prop :=
       AnalyticHasDerivAt
         (fun eps : Real =>
           substratePotentialFirstVariation chi0
-            (periodicTransverseComponentState chi0 eps component
-              (periodicModeField mode (phase.1 component)))
+            (uniformTransverseState chi0 eps
+              (periodicModeField mode (phase.1 0))
+              (periodicModeField mode (phase.1 1)))
             (periodicTransverseComponentDirection component
               (periodicSingleSiteScalarDirection site testAmplitude))
             (c19Bond (periodicC19Geometry L)))
@@ -186,11 +188,11 @@ theorem substrate_action_mode_to_free_dirac :
   intro L inst momentum mode phase direction radius hradius hmomentum hsmall
   simpa only [
     substrate_uniform_transverse_potential_first_variation_eq_reference,
-    substrate_periodic_transverse_component_first_variation_eq_reference,
     periodic_normalized_substrate_tangent_quotient_eq_reference] using
     (equal_metric_reference_mode_to_free_dirac momentum mode phase direction
       radius hradius hmomentum hsmall)
 
+/-- Certificate connecting the normalized substrate-action Hessian to the scoped free Dirac factorization. -/
 structure SubstrateActionFreeDiracCertificate (Site : Type) : Prop where
   action : SubstrateActionCertificate Site
   variation : SubstrateActionVariationCertificate Site

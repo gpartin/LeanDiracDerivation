@@ -23,6 +23,7 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Certificate combining the finite-lattice spectrum, artifact bounds, symmetries, and transport readouts. -/
 structure CompleteFreeFermionCertificate : Prop where
   framework : FreeFermionFrameworkCertificate
   spectrum : GlobalSpectrumCertificate

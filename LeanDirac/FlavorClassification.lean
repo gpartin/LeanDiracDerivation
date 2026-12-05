@@ -29,9 +29,11 @@ namespace LeanDirac
 noncomputable section
 open Complex
 
+/-- Project a cube amplitude to the positive eigenspace of the flavor involution. -/
 def cubicalFlavorPlusProjection (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => (amplitude corner + cubicalFlavor amplitude corner) / 2
 
+/-- Project a cube amplitude to the negative eigenspace of the flavor involution. -/
 def cubicalFlavorMinusProjection (amplitude : CubicalCell8) : CubicalCell8 :=
   fun corner => (amplitude corner - cubicalFlavor amplitude corner) / 2
 
@@ -144,6 +146,7 @@ theorem cubical_flavor_copies_intersect_only_at_zero
     sub_eq_zero.mpr h
   linear_combination (1 / 2 : ℂ) * hzero
 
+/-- The decomposition of the oriented cube into its two four-component flavor eigenspaces. -/
 structure CubicalFlavorClassificationCertificate : Prop where
   everyAmplitudeDecomposes : ∀ amplitude,
     (fun corner =>

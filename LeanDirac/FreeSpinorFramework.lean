@@ -20,6 +20,7 @@ result. No native dynamics are changed.
 
 namespace LeanDirac
 
+/-- Certificate collecting the four-component free-spinor framework inherited from the cubical derivation. -/
 structure FreeSpinorFrameworkCertificate : Prop where
   prior : CompleteFreeFermionCertificate
   framework : FreeFermionFrameworkCertificate

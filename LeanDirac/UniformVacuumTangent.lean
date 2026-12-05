@@ -79,6 +79,7 @@ def uniformTransverseState (r eps : ℝ) (f g : Site → ℂ) : State Site where
     else 0
   chi := fun _ component => if component = 2 then (r : ℂ) else 0
 
+/-- The native velocity with only the two transverse components varying. -/
 def uniformTransverseVelocity (eps : ℝ) (fDot gDot : Site → ℂ) :
     Velocity Site where
   psiDot := fun site component =>
@@ -242,6 +243,7 @@ theorem uniform_transverse_bond_energy
   field_simp [hr2]
   ring
 
+/-- The energy from a scalar transverse increment on a weighted bond. -/
 def uniformScalarBondEnergy (weight : ℝ) (source target : ℂ) : ℝ :=
   weight / 2 * Complex.normSq (source - target)
 
@@ -291,6 +293,7 @@ theorem uniform_transverse_potential_expansion
   simp_rw [Finset.sum_add_distrib]
   ring_nf
 
+/-- The transport part of the transverse energy for a character mode. -/
 def uniformTransverseCharacterTransportEnergy
     (r eps : ℝ) (first second : ℂ) (momentum : LatticeMomentum)
     (site : InfiniteCubicSite) : ℝ :=

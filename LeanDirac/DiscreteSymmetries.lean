@@ -17,20 +17,24 @@ namespace LeanDirac
 
 noncomputable section
 
+/-- Parity action on a four-component free-fermion amplitude. -/
 def freeFermionParity (z : CubicalCell4) : CubicalCell4 := cubicalStandardBeta z
 
+/-- Charge-conjugation action on a four-component free-fermion amplitude. -/
 def freeFermionChargeConjugate (z : CubicalCell4) : CubicalCell4
   | 0 => starRingEnd ℂ (z 3)
   | 1 => -starRingEnd ℂ (z 2)
   | 2 => -starRingEnd ℂ (z 1)
   | _ => starRingEnd ℂ (z 0)
 
+/-- Time-reversal action on a four-component free-fermion amplitude. -/
 def freeFermionTimeReverse (z : CubicalCell4) : CubicalCell4
   | 0 => starRingEnd ℂ (z 1)
   | 1 => -starRingEnd ℂ (z 0)
   | 2 => starRingEnd ℂ (z 3)
   | _ => -starRingEnd ℂ (z 2)
 
+/-- The composed charge, parity, and time-reversal action. -/
 def freeFermionCPT (z : CubicalCell4) : CubicalCell4 :=
   freeFermionChargeConjugate (freeFermionParity (freeFermionTimeReverse z))
 
@@ -127,6 +131,7 @@ theorem free_fermion_cpt_commutes_spin
       cubicalStandardAlphaX, cubicalStandardAlphaY,
       cubicalStandardAlphaZ, map_mul]
 
+/-- Certificate collecting the proved parity, charge-conjugation, time-reversal, and CPT identities. -/
 structure FreeFermionDiscreteSymmetryCertificate : Prop where
   paritySquare : ∀ z, freeFermionParity (freeFermionParity z) = z
   chargeSquare : ∀ z, freeFermionChargeConjugate (freeFermionChargeConjugate z) = z

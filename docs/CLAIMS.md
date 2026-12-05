@@ -4,6 +4,9 @@
 
 - The declared substrate action has `chi0 = 19`, `kappa = 19`, equal kinetic
   weight `B = 1`, and a nonnegative Hamiltonian under nonnegative C19 weights.
+- Under the explicitly stated common inherited Euclidean cubical metric, the
+  relative kinetic weight is uniquely `B = 1`; a common cubical rotation alone
+  does not choose `B`.
 - Every term used in the substrate potential has a proved directional first
   variation.
 - The uniform axial vacuum has zero substrate potential and is a global
@@ -34,6 +37,11 @@ compiled theorems.
 The result is conditional on the declared substrate action and the selected
 uniform-vacuum transverse sector. It does not establish that the action is the
 unique possible microscopic model.
+
+The values `38/63`, `38`, and `722` in `NormalizationClassification` compare
+candidate radial-frequency formulas for the retained quartic reference
+action. They are not radial-frequency claims for the current sixth-power
+substrate action.
 
 ## Not established
 
