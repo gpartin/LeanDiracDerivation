@@ -354,7 +354,3 @@ theorem uniform_axial_vacuum_first_variation_zero
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_axial_vacuum_first_variation_zero
-#print axioms LeanDirac.uniform_transverse_potential_expansion
-#print axioms LeanDirac.uniform_transverse_character_has_c19_symbol

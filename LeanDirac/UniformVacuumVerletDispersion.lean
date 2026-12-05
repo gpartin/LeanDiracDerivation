@@ -205,7 +205,3 @@ theorem uniform_verlet_characteristic_solution
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_verlet_angular_frequency_tends_to_native
-#print axioms LeanDirac.uniform_verlet_exact_dispersion
-#print axioms LeanDirac.uniform_verlet_characteristic_solution

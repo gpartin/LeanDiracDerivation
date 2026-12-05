@@ -15,7 +15,7 @@ namespace LeanDirac
 /-!
 # Density and current through the same action-derived cubical readout
 
-This module does not import the historical prepared-background current
+This module does not import the obsolete prepared-background current
 certificate. The velocity operator is first derived as the momentum response
 of the cubical Hamiltonian. Its density and current are then pulled through
 the same bijective phase-space map used by the main operator theorem, and the
@@ -376,7 +376,3 @@ theorem uniform_vacuum_current_bridge : UniformVacuumCurrentCertificate where
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.cubical_velocity_is_hamiltonian_momentum_response
-#print axioms LeanDirac.uniform_action_readout_local_continuity
-#print axioms LeanDirac.uniform_vacuum_current_bridge

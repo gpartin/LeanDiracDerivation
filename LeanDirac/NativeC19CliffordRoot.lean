@@ -599,7 +599,3 @@ theorem native_c19_clifford_root : NativeC19CliffordRootCertificate where
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.native_c19_oriented_massive_root_square
-#print axioms LeanDirac.native_c19_root_intertwines_negative_flavor
-#print axioms LeanDirac.native_c19_clifford_root

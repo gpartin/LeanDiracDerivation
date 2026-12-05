@@ -189,7 +189,3 @@ theorem covariant_free_dirac : CovariantFreeDiracCertificate where
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.cubical_gamma_space_anticommute
-#print axioms LeanDirac.cubical_hamiltonian_iff_covariant_dirac
-#print axioms LeanDirac.covariant_free_dirac

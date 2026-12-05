@@ -408,9 +408,3 @@ theorem periodic_native_sector_intertwines_dirac_with_remainder
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.periodic_mode_sector_is_invariant
-#print axioms LeanDirac.periodic_full_native_tangent_generator_intertwines
-#print axioms LeanDirac.periodic_full_native_tangent_sector_is_action_invariant
-#print axioms LeanDirac.periodic_full_native_action_generator_intertwines
-#print axioms LeanDirac.periodic_native_sector_intertwines_dirac_with_remainder

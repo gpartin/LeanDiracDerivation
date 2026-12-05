@@ -469,9 +469,3 @@ theorem finite_spectral_native_c19_obeys_position_dirac_with_remainder
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.periodic_full_native_action_to_canonical_spectral
-#print axioms LeanDirac.canonical_spectral_centered_update_exact
-#print axioms LeanDirac.canonical_spectral_verlet_step_exact
-#print axioms LeanDirac.canonical_spectral_verlet_local_defect_is_little_o_dt_sq
-#print axioms LeanDirac.finite_spectral_native_c19_obeys_position_dirac_with_remainder

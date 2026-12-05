@@ -389,52 +389,6 @@ theorem lfm_canonical_spectral_positive_mode_has_density_current
     exact normalized_positive_frequency_current
       mass energy px py pz hpositive hshell q axis
 
-/-- Legacy componentwise bridge for moving positive-frequency data.
-
-The existential preimage in the first conjunct uses the older cubical phase
-readout, while the density/current conjuncts use the explicit native phase
-`(q, -i E q)`.  The statements are individually useful, but this theorem is
-not the canonical same-state linkage.  That stronger linkage is supplied by
-`lfm_canonical_spectral_positive_mode_has_density_current`, where one
-bijective spectral readout carries evolution, density, and current together.
--/
-theorem lfm_positive_frequency_mode_has_dirac_density_current
-    (mass energy px py pz : ℝ)
-    (hmass : mass ≠ 0)
-    (hpositive : 0 < energy + mass)
-    (hshell : energy^2 = mass^2 + px^2 + py^2 + pz^2)
-    (q : UniformCell2) :
-    (∃ nativePhase : UniformTwoChannelPhase,
-      cubicalPhaseReadout (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
-          nativePhase =
-        normalizedPositiveFrequencyEmbedding mass energy px py pz q ∧
-      uniformTwoChannelKleinGordonVector
-          (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ) nativePhase =
-        uniformTwoChannelScale (-I * (energy : ℂ)) nativePhase) ∧
-    cubicalStandardHamiltonian (mass : ℂ) (px : ℂ) (py : ℂ) (pz : ℂ)
-        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-      (fun component => (energy : ℂ) *
-        normalizedPositiveFrequencyEmbedding mass energy px py pz q component) ∧
-    cubicalCell4Density
-        (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-      -uniformNativePhaseDensity q
-        (fun component => -I * (energy : ℂ) * q component) ∧
-    ∀ axis,
-      cubicalDiracCurrent axis
-          (normalizedPositiveFrequencyEmbedding mass energy px py pz q) =
-        c19ContinuumSpeed *
-          (fun axis : Fin 3 =>
-            if axis = 0 then px else if axis = 1 then py else pz) axis *
-          uniformCell2Density q := by
-  exact ⟨normalized_embedding_has_action_positive_preimage
-      mass energy px py pz hmass (ne_of_gt hpositive) hshell q,
-    normalized_positive_frequency_is_energy_eigenstate
-      mass energy px py pz (ne_of_gt hpositive) hshell q,
-    normalized_density_is_positive_native_u1
-      mass energy px py pz hpositive hshell q,
-    fun axis => normalized_positive_frequency_current
-      mass energy px py pz hpositive hshell q axis⟩
-
 /-- Literal native-current bridge at finite C19 spacing.  The current on the
 left is the oriented sum of the action-derived bond current; the right is the
 positive-energy Dirac current of the same polar sector coordinate plus the
@@ -1127,11 +1081,3 @@ theorem complete_first_principles_free_dirac :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.canonical_native_tangent_is_free_dirac
-#print axioms LeanDirac.canonical_spectral_native_tangent_is_free_dirac
-#print axioms LeanDirac.lfm_periodic_action_mode_to_free_dirac
-#print axioms LeanDirac.lfm_canonical_spectral_positive_mode_has_density_current
-#print axioms LeanDirac.lfm_canonical_spectral_positive_c19_flux_is_dirac_current
-#print axioms LeanDirac.lfm_positive_frequency_mode_has_dirac_density_current
-#print axioms LeanDirac.complete_first_principles_free_dirac

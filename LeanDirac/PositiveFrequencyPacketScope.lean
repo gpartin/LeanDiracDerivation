@@ -101,5 +101,3 @@ theorem positive_packet_pointwise_bridge_is_false :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.positive_packet_pointwise_bridge_is_false

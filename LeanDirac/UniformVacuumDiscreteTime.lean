@@ -231,7 +231,3 @@ theorem uniform_centered_temporal_defect_readout_tends_to_zero
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_centered_difference_quotient_splits
-#print axioms LeanDirac.uniform_centered_update_through_same_dirac_readout
-#print axioms LeanDirac.uniform_centered_temporal_defect_readout_tends_to_zero

@@ -532,8 +532,3 @@ theorem canonical_spectral_positive_phase_has_native_density_current
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.canonical_spectral_readout_positive_phase
-#print axioms LeanDirac.canonical_spectral_readout_intertwines
-#print axioms LeanDirac.canonical_spectral_readout_bijective
-#print axioms LeanDirac.canonical_spectral_positive_phase_has_native_density_current

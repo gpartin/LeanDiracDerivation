@@ -605,6 +605,3 @@ theorem first_principles_free_dirac :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_action_tangent_intertwines_cubical_dirac
-#print axioms LeanDirac.first_principles_free_dirac

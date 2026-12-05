@@ -1146,11 +1146,3 @@ theorem periodic_c19_action_hessian_mode_force
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.periodic_c19_lagrangian_mode_expansion
-#print axioms LeanDirac.periodic_c19_lagrangian_tangent_tends_to_modal
-#print axioms LeanDirac.periodic_c19_transverse_potential_hessian_localized
-#print axioms LeanDirac.periodic_c19_transverse_component_hessian_localized
-#print axioms LeanDirac.periodic_c19_transverse_chi_cross_hessian_zero
-#print axioms LeanDirac.periodic_c19_linearized_force_diagonalizes
-#print axioms LeanDirac.periodic_c19_action_hessian_mode_force

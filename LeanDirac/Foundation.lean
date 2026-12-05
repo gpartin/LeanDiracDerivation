@@ -45,7 +45,7 @@ def density (v : C3) : ℝ :=
 /-!
 The oriented plane order is `(01, 02, 12)`.  The Euclidean cubical Hodge map
 sends vector coordinates `(x, y, z)` to bivector coordinates `(z, -y, x)`.
-The V3.6 action uses the one Euclidean Clifford metric on these two grades,
+The geometrically normalized action uses one Euclidean Clifford metric on these two grades,
 so corresponding unit vector and unit bivector blades carry equal kinetic
 weight. This fixes the relative chi kinetic normalization to one. The two
 native fields remain distinct; the grade map is a representation used for the
@@ -98,8 +98,9 @@ def cubicalReferenceUnitVector : C3
   | 0 => 1
   | _ => 0
 
-/-- V3.6 live action value computed as the bivector/vector norm ratio for
-corresponding unit blades in the standard Euclidean cubical Clifford metric. -/
+/-- The relative chi kinetic weight computed as the bivector/vector norm ratio
+for corresponding unit blades in the standard Euclidean cubical Clifford
+metric. -/
 def chiKineticNormalization : ℝ :=
   density (cubicalVectorToBivector cubicalReferenceUnitVector) /
     density cubicalReferenceUnitVector
@@ -128,15 +129,15 @@ def kinetic [Fintype Site] (B : ℝ) (velocity : Velocity Site) : ℝ :=
   (∑ site, density (velocity.psiDot site)) / 2 +
     B * (∑ site, density (velocity.chiDot site)) / 2
 
-def v36ResearchKinetic [Fintype Site] (velocity : Velocity Site) : ℝ :=
+def equalMetricKinetic [Fintype Site] (velocity : Velocity Site) : ℝ :=
   kinetic chiKineticNormalization velocity
 
-theorem v36_research_kinetic_has_equal_grade_weights [Fintype Site]
+theorem equal_metric_kinetic_has_equal_grade_weights [Fintype Site]
     (velocity : Velocity Site) :
-    v36ResearchKinetic velocity =
+    equalMetricKinetic velocity =
       (∑ site, density (velocity.psiDot site)) / 2 +
         (∑ site, density (velocity.chiDot site)) / 2 := by
-  rw [v36ResearchKinetic, kinetic, chi_kinetic_normalization_eq_one]
+  rw [equalMetricKinetic, kinetic, chi_kinetic_normalization_eq_one]
   ring
 
 theorem density_nonnegative (v : C3) : 0 ≤ density v := by

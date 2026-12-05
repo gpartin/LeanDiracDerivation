@@ -158,7 +158,3 @@ theorem uniform_verlet_velocity_bounded_by_initial_energy
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_verlet_modified_energy_invariant
-#print axioms LeanDirac.uniform_verlet_modified_energy_iterate
-#print axioms LeanDirac.uniform_verlet_velocity_bounded_by_initial_energy

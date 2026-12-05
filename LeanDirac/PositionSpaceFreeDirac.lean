@@ -228,6 +228,3 @@ theorem finite_native_c19_obeys_position_dirac_with_remainder [Fintype Mode]
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.finite_native_tangent_obeys_position_space_dirac
-#print axioms LeanDirac.finite_native_c19_obeys_position_dirac_with_remainder
