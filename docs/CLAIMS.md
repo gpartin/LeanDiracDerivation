@@ -86,10 +86,37 @@ the metric for arbitrary `B`, so symmetry alone is not presented as the
 selection mechanism. All three values retain the same free transverse Dirac
 tangent but have distinct radial-response consequences.
 
+V3.7 replaces the V3.6 nonlinear radial well and adds a direct directed-C19
+`chi` spring while retaining the same fields, weights, wedge-area term, and
+equal kinetic metric. Lean proves that this action is not globally V3.6: one
+explicit radial state distinguishes the wells, and one explicit two-site
+state has positive spring energy while its old wedge-area energy is zero.
+
+On the restricted transverse family used by the cumulative Dirac proof,
+however, `chi` is exactly uniform with vacuum density. Lean proves, for every
+amplitude and before taking any limit, that the V3.7 site term equals V3.6,
+the new spring is zero, and the complete finite-periodic Lagrangians agree.
+Lean also derives the V3.7 first variation directly from every potential term
+and proves that it equals V3.6 on this base family for arbitrary variation
+directions. It then proves that the tangent quotient defined directly from
+`v37ResearchC19Lagrangian` is exactly the V3.6 quotient and reaches the same
+modal limit. Together with the complete inherited action-to-Dirac theorem,
+this establishes that the finalized V3.7 action preserves the already-proved
+free transverse linearized Dirac sector.
+
+The direct action-to-Dirac statement names `v37PotentialFirstVariation` in its
+longitudinal, cross-field, and localized-Hessian clauses and names the V3.7
+tangent quotient in its action clause. This is still a compatibility and
+inheritance theorem, not a claim that all V3.7
+nonlinear trajectories equal V3.6 trajectories. In particular, the added
+spring changes nonuniform `chi` dynamics and the sixth-power radial well
+changes nonlinear radial response.
+
 ## Not claimed
 
-- a derivation of every term in the native action (V3.6 addresses only its
-  relative kinetic normalization);
+- a first-principles derivation or uniqueness proof for every V3.7 action term
+  (V3.6 addresses only the relative kinetic normalization, while V3.7 tests
+  the finalized shared action for Dirac compatibility);
 - dynamic cosmological selection or an origin story for one vacuum
   orientation (explicitly outside the target theorem);
 - a derivation or promotion of the historical `B = 1197` value;
@@ -97,6 +124,9 @@ tangent but have distinct radial-response consequences.
   cubical Clifford kinetic-metric class;
 - validation of the revised action by nonlinear electron mobility or by an
   operational Einstein/continuum limit;
+- global equality of the V3.7 and V3.6 nonlinear actions or equations;
+- a derivation of Einstein's field equation or radiative gravitational-wave
+  closure from the V3.7 action;
 - a nonlinear localized electron or its motion;
 - electromagnetic interaction or later particle properties;
 - exact continuum symmetry at finite lattice spacing;

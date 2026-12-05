@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.7.0-research (2026-12-05)
+
+- Adopted the finalized nonlinear action root shared with the LeanEinstein
+  V3.7 derivation: a normalized sixth-power `chi` radial well and a directed
+  C19 `chi` spring, with the V3.6 fields, weights, wedge-area term, and equal
+  kinetic metric unchanged.
+- Defined that action upstream of every Dirac, Clifford, spinor, and cumulative
+  completion theorem.
+- Derived the full V3.7 potential first variation directly from the changed
+  action and proved exact transverse-family agreement for arbitrary test
+  directions.
+- Proved concrete witnesses that V3.7 is not globally identical to V3.6.
+- Proved exact V3.7/V3.6 Lagrangian equality for every amplitude on the
+  finite-periodic uniform-vacuum transverse family used by the Dirac chain.
+- Defined the tangent quotient directly from the V3.7 action and proved it is
+  exactly the V3.6 quotient and reaches the same modal limit.
+- Recompiled the complete cumulative free-Dirac result and environment audit
+  under the V3.7 production facade without unfinished proofs or new axioms.
+- Kept nonlinear localized-electron, transport, electromagnetic, and Einstein
+  closure outside the claim boundary.
+
 ## 3.6.0-research (2026-11-28)
 
 - Revised the research action's live relative chi kinetic normalization from

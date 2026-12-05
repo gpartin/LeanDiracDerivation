@@ -1,4 +1,4 @@
-# Cumulative proof chain through V3.6
+# Cumulative proof chain through V3.7
 
 This is the authoritative top-down map of the active production import
 `LeanDirac`. Version labels identify meaningful cumulative handoffs; they are
@@ -34,27 +34,40 @@ not independent proof lines.
 | V3.4 | Native-derived covariant branch spinors, covariant spin sums, arbitrary-momentum helicity, non-forward Gordon identity, and propagator residues | `v34_complete_covariant_free_spinor` | PASS |
 | V3.5 | Antiparticle residue closure, finite generated Lorentz covariance, complete bilinear/Fierz package, and moving Pauli--Lubanski invariant | `v35_complete_covariant_observables` | PASS |
 | V3.6 | Upstream cube vector/bivector isometry, common-metric action normalization, direct live-action specialization, controls, and radial consequences | `v36_complete_geometrically_normalized_action` | PASS |
+| V3.7 | Finalized shared nonlinear action root, derived first variation, explicit V3.6 difference witnesses, exact restricted transverse equality, and action-named free-Dirac inheritance | `v37_complete_shared_einstein_action` | PASS |
 
-## V3.6 action-to-result route
+## V3.7 action-to-result route
 
 ```text
 native complex-C3 fields
   -> upstream cube vector/bivector inverse and norm isometry
   -> common Euclidean cubical Clifford kinetic metric
   -> chi kinetic normalization B = 1 within that metric class
-  -> live V3.6 reciprocal C19 action and Hamiltonian
-  -> action variation and exact native vacuum
-  -> finite-periodic action tangent
+  -> V3.7 sixth-power radial well and directed C19 chi spring
+  -> live V3.7 reciprocal C19 action and Hamiltonian
+  -> V3.7 directional first variation derived from every potential term
+  -> exact equality with V3.6 on the uniform-vacuum transverse family
+  -> V3.7 action-defined finite-periodic tangent quotient
   -> invariant transverse phase space
   -> cubical Clifford factorization and four-component readout
   -> free Dirac equation with explicit C19/time remainders
   -> V3.1--V3.5 free representation and observable consequences
 ```
 
-The direct theorem
-`v36_live_research_action_mode_to_free_dirac` uses a tangent quotient defined
-from `v36ResearchC19Lagrangian`; it is not an inference made by placing a new
-action certificate beside an older Dirac certificate.
+`V37NativeAction.lean` imports only the upstream native-action vocabulary, so
+the new action does not depend on a Dirac result. The direct theorem
+`v37_live_research_action_mode_to_free_dirac` states the complete conclusion
+with `v37PotentialFirstVariation` in its longitudinal, cross-field, and
+localized-Hessian clauses and with the tangent quotient defined from
+`v37ResearchC19Lagrangian`. Lean transports the V3.6 result only after proving
+exact equality of the restricted actions, first variations for arbitrary test
+directions, and tangent quotients. It is not an inference made by merely
+placing a new action certificate beside an older Dirac certificate.
+
+`v37_action_difference` prevents the restricted bridge from being read as a
+global equivalence: it proves a radial witness differs and that the added
+`chi` spring has positive energy on a state invisible to the old wedge-area
+term.
 
 ## Claim boundary
 
@@ -63,4 +76,4 @@ representation/observable consequences. It does not establish a nonlinear
 localized electron, indivisible occupation, electromagnetic charge, exchange
 statistics, magnetic response, SI/MeV calibration, nonlinear mobility,
 Einstein closure, or repository-wide promotion of this research action to the
-canonical V40.1 framework.
+canonical V40.3 framework.
