@@ -181,7 +181,3 @@ theorem uniform_verlet_local_defect_is_little_o_dt_sq
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_verlet_position_is_centered_recurrence
-#print axioms LeanDirac.uniform_verlet_step_is_second_order
-#print axioms LeanDirac.uniform_verlet_local_defect_is_little_o_dt_sq

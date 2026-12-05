@@ -312,7 +312,7 @@ theorem periodic_positive_native_packet_axis_flux
                     amplitude mode component)).im) =
       ∑ direction : C19Neighbor, ∑ component : Fin 2, ∑ mode, F direction component mode := by
         simp only [F, Finset.mul_sum]
-        ring
+        ring_nf
     _ = ∑ direction : C19Neighbor, ∑ mode, ∑ component : Fin 2,
           F direction component mode := by
         apply Finset.sum_congr rfl
@@ -332,7 +332,7 @@ theorem periodic_positive_native_packet_axis_flux
         apply Finset.sum_congr rfl
         intro mode _
         simp only [F, Finset.mul_sum]
-        ring
+        ring_nf
 
 /-! ## Integrated four-component current -/
 
@@ -378,7 +378,7 @@ theorem periodic_cell4_synthesis_velocity
       cubicalVelocityOperator, cubicalStandardAlphaX,
       cubicalStandardAlphaY, cubicalStandardAlphaZ,
       Finset.mul_sum] <;>
-    ring
+    ring_nf
 
 theorem periodic_cell4_synthesis_velocity_component
     (L : ℕ) [NeZero L] (axis : Fin 3)
@@ -465,11 +465,3 @@ theorem periodic_integrated_positive_packet_current_bridge
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.periodic_scalar_synthesis_parseval
-#print axioms LeanDirac.periodic_integrated_positive_packet_charge_bridge
-#print axioms LeanDirac.periodic_positive_native_packet_axis_flux
-#print axioms LeanDirac.periodic_cell4_synthesis_real_pair
-#print axioms LeanDirac.periodic_cell4_synthesis_velocity
-#print axioms LeanDirac.periodic_averaged_dirac_current_diagonalizes
-#print axioms LeanDirac.periodic_integrated_positive_packet_current_bridge

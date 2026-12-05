@@ -17,7 +17,7 @@ namespace LeanDirac
 
 This module derives the directional derivative of the full native potential.
 It imports only the native action and therefore carries no prepared rays,
-background, spinor, or historical Dirac-stage dependency.
+background, spinor, or downstream Dirac dependency.
 -/
 
 noncomputable section
@@ -243,5 +243,3 @@ theorem potential_hasDerivAt [Fintype Site] [Fintype Edge]
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.potential_hasDerivAt

@@ -164,7 +164,3 @@ theorem cubical_flavor_classification :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.positive_flavor_is_exactly_plus_embedding
-#print axioms LeanDirac.negative_flavor_is_exactly_minus_embedding
-#print axioms LeanDirac.cubical_flavor_classification

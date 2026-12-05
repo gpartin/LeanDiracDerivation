@@ -23,8 +23,6 @@ Dirac stage, spinor, or Clifford matrix.
 noncomputable section
 open BigOperators Complex
 
-set_option maxHeartbeats 1000000
-
 abbrev LatticeMomentum := Fin 3 → ℝ
 abbrev InfiniteCubicSite := Fin 3 → ℤ
 
@@ -137,34 +135,6 @@ theorem normSq_one_sub_exp_I (angle : ℝ) :
   simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
   nlinarith [Real.sin_sq_add_cos_sq angle]
 
-private def c19ClosedPhase
-    (momentum : LatticeMomentum) (direction : C19Neighbor) : ℝ :=
-  match direction.val with
-  | 0 => momentum 0
-  | 1 => -momentum 0
-  | 2 => momentum 1
-  | 3 => -momentum 1
-  | 4 => momentum 2
-  | 5 => -momentum 2
-  | 6 => -momentum 0 + -momentum 1
-  | 7 => -momentum 0 + momentum 1
-  | 8 => momentum 0 + -momentum 1
-  | 9 => momentum 0 + momentum 1
-  | 10 => -momentum 0 + -momentum 2
-  | 11 => -momentum 0 + momentum 2
-  | 12 => momentum 0 + -momentum 2
-  | 13 => momentum 0 + momentum 2
-  | 14 => -momentum 1 + -momentum 2
-  | 15 => -momentum 1 + momentum 2
-  | 16 => momentum 1 + -momentum 2
-  | _ => momentum 1 + momentum 2
-
-private theorem c19_phase_angle_closed
-    (momentum : LatticeMomentum) (direction : C19Neighbor) :
-    c19PhaseAngle momentum direction = c19ClosedPhase momentum direction := by
-  fin_cases direction <;>
-    simp [c19PhaseAngle, c19ClosedPhase, c19Coord, Fin.sum_univ_succ]
-
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
 
@@ -195,52 +165,52 @@ theorem c19_spatial_remainder_is_bond_error_sum
   intro direction _
   ring
 
-private theorem abs_le_two_mul_of_abs_le
-    (value radius : ℝ) (hradius : 0 ≤ radius)
-    (hvalue : |value| ≤ radius) :
-    |value| ≤ 2 * radius := by
-  linarith
+private def c19CoordL1 (direction : C19Neighbor) : Nat :=
+  ∑ axis : Fin 3, (c19Coord axis direction).natAbs
 
-private theorem abs_add_le_two_mul
-    (first second radius : ℝ)
-    (hfirst : |first| ≤ radius) (hsecond : |second| ≤ radius) :
-    |first + second| ≤ 2 * radius := by
+private theorem c19_coord_l1_le_two (direction : C19Neighbor) :
+    c19CoordL1 direction ≤ 2 := by
+  fin_cases direction <;> decide
+
+private theorem c19_coord_abs_sum_le_two (direction : C19Neighbor) :
+    (∑ axis : Fin 3, |(c19Coord axis direction : ℝ)|) ≤ 2 := by
+  have h := c19_coord_l1_le_two direction
+  unfold c19CoordL1 at h
   calc
-    |first + second| ≤ |first| + |second| := abs_add_le first second
-    _ ≤ radius + radius := add_le_add hfirst hsecond
-    _ = 2 * radius := by ring
+    (∑ axis : Fin 3, |(c19Coord axis direction : ℝ)|) =
+        ∑ axis : Fin 3, ((c19Coord axis direction).natAbs : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro axis _
+      calc
+        |(c19Coord axis direction : ℝ)| =
+            ((|c19Coord axis direction| : ℤ) : ℝ) := Int.cast_abs.symm
+        _ = ((c19Coord axis direction).natAbs : ℝ) := by
+          rw [Int.abs_eq_natAbs, Int.cast_natCast]
+    _ ≤ 2 := by exact_mod_cast h
 
 theorem c19_phase_angle_abs_le_two_mul
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
     (direction : C19Neighbor) :
     |c19PhaseAngle momentum direction| ≤ 2 * radius := by
-  have h0 := hmomentum (0 : Fin 3)
-  have h1 := hmomentum (1 : Fin 3)
-  have h2 := hmomentum (2 : Fin 3)
-  have hn0 : |-momentum 0| ≤ radius := by simpa using h0
-  have hn1 : |-momentum 1| ≤ radius := by simpa using h1
-  have hn2 : |-momentum 2| ≤ radius := by simpa using h2
-  rw [c19_phase_angle_closed]
-  fin_cases direction
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h0
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn0
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h1
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn1
-  · exact abs_le_two_mul_of_abs_le _ _ hradius h2
-  · exact abs_le_two_mul_of_abs_le _ _ hradius hn2
-  · exact abs_add_le_two_mul _ _ _ hn0 hn1
-  · exact abs_add_le_two_mul _ _ _ hn0 h1
-  · exact abs_add_le_two_mul _ _ _ h0 hn1
-  · exact abs_add_le_two_mul _ _ _ h0 h1
-  · exact abs_add_le_two_mul _ _ _ hn0 hn2
-  · exact abs_add_le_two_mul _ _ _ hn0 h2
-  · exact abs_add_le_two_mul _ _ _ h0 hn2
-  · exact abs_add_le_two_mul _ _ _ h0 h2
-  · exact abs_add_le_two_mul _ _ _ hn1 hn2
-  · exact abs_add_le_two_mul _ _ _ hn1 h2
-  · exact abs_add_le_two_mul _ _ _ h1 hn2
-  · exact abs_add_le_two_mul _ _ _ h1 h2
+  unfold c19PhaseAngle
+  calc
+    |∑ axis, momentum axis * (c19Coord axis direction : ℝ)| ≤
+        ∑ axis, |momentum axis * (c19Coord axis direction : ℝ)| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ axis, |momentum axis| * |(c19Coord axis direction : ℝ)| := by
+      apply Finset.sum_congr rfl
+      intro axis _
+      rw [abs_mul]
+    _ ≤ ∑ axis, radius * |(c19Coord axis direction : ℝ)| := by
+      apply Finset.sum_le_sum
+      intro axis _
+      exact mul_le_mul_of_nonneg_right (hmomentum axis) (abs_nonneg _)
+    _ = radius * ∑ axis, |(c19Coord axis direction : ℝ)| := by
+      rw [Finset.mul_sum]
+    _ ≤ radius * 2 :=
+      mul_le_mul_of_nonneg_left (c19_coord_abs_sum_le_two direction) hradius
+    _ = 2 * radius := by ring
 
 theorem cosine_phase_error_bound
     (angle radius : ℝ) (_hradius : 0 ≤ radius)
@@ -303,6 +273,3 @@ theorem c19_spatial_remainder_zero_at_origin :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.c19_second_moment_isotropic
-#print axioms LeanDirac.c19_spatial_remainder_bound

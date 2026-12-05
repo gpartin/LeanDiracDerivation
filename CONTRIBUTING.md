@@ -8,7 +8,7 @@ Before opening a pull request:
 2. distinguish free linearized mathematics from nonlinear or physical-electron
    claims;
 3. do not introduce measured electron inputs or unproved physical closure;
-4. preserve historical release and external-submission artifacts; and
+4. keep module names descriptive rather than release-numbered; and
 5. run `python scripts/verify_release.py` from the repository root.
 
 New production theorems must compile without `sorry`, custom axioms, or opaque

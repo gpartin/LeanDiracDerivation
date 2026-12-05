@@ -255,7 +255,3 @@ theorem cubical_readout_characterization :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.cubical_phase_readout_unique_from_intertwining
-#print axioms LeanDirac.cubical_phase_readout_is_uniquely_characterized
-#print axioms LeanDirac.cubical_readout_characterization

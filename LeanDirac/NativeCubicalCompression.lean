@@ -228,7 +228,3 @@ theorem native_exact_generator_intertwines_cubical_plus
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.native_continuum_generator_intertwines_cubical_minus
-#print axioms LeanDirac.native_exact_generator_intertwines_cubical_minus
-#print axioms LeanDirac.native_exact_generator_intertwines_cubical_plus

@@ -26,8 +26,6 @@ It changes neither the action nor the full phase-space readout.
 open Complex BigOperators Filter Topology
 noncomputable section
 
-set_option maxHeartbeats 1000000
-
 /-- The two-coordinate spatial Pauli response obtained from the lower half of
 the same standard cubical spatial operator. -/
 def positivePauliSpatial (px py pz : ℝ)
@@ -496,14 +494,49 @@ def finiteC19CurrentRemainder
           c19PhaseAngle momentum direction)) *
     uniformCell2Density q
 
+private def c19NatWeight (direction : C19Neighbor) : Nat :=
+  if direction.val < 6 then 2 else 1
+
+private theorem c19_weight_eq_nat_weight (direction : C19Neighbor) :
+    c19Weight direction = (c19NatWeight direction : ℝ) := by
+  unfold c19Weight c19NatWeight
+  split <;> norm_num
+
+private def c19AxisAbsoluteWeightSumNat (axis : Fin 3) : Nat :=
+  ∑ direction : C19Neighbor,
+    c19NatWeight direction * (c19Coord axis direction).natAbs
+
+private theorem c19_axis_absolute_weight_sum_nat (axis : Fin 3) :
+    c19AxisAbsoluteWeightSumNat axis = 12 := by
+  fin_cases axis <;> decide
+
 /-- The absolute C19 weight carried by bonds crossing any one coordinate
-axis is exactly twelve.  This is a property of the native six face and
+axis is exactly twelve. This is a property of the native six face and
 twelve edge bonds, not an estimated continuum coefficient. -/
 theorem c19_axis_absolute_weight_sum (axis : Fin 3) :
     ∑ direction : C19Neighbor,
       c19Weight direction * |(c19Coord axis direction : ℝ)| = 12 := by
-  fin_cases axis <;>
-    norm_num [c19Weight, c19Coord, Fin.sum_univ_succ]
+  calc
+    (∑ direction : C19Neighbor,
+      c19Weight direction * |(c19Coord axis direction : ℝ)|) =
+        ∑ direction : C19Neighbor,
+          ((c19NatWeight direction *
+            (c19Coord axis direction).natAbs : Nat) : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro direction _
+      have hcoord : |(c19Coord axis direction : ℝ)| =
+          ((c19Coord axis direction).natAbs : ℝ) := by
+        calc
+          |(c19Coord axis direction : ℝ)| =
+              ((|c19Coord axis direction| : ℤ) : ℝ) := Int.cast_abs.symm
+          _ = ((c19Coord axis direction).natAbs : ℝ) := by
+            rw [Int.abs_eq_natAbs, Int.cast_natCast]
+      rw [c19_weight_eq_nat_weight, hcoord]
+      norm_cast
+    _ = 12 := by
+      have h := c19_axis_absolute_weight_sum_nat axis
+      unfold c19AxisAbsoluteWeightSumNat at h
+      exact_mod_cast h
 
 /-- The sine error on every C19 bond is cubic in the momentum radius. -/
 theorem c19_sine_phase_error_bound
@@ -530,7 +563,7 @@ theorem c19_sine_phase_error_bound
     _ = (4 / 3 : ℝ) * radius^3 := by ring
 
 /-- Explicit finite-spacing bound for the action-derived C19 current.  The
-constant sixteen comes from the exact axis weight twelve and the global
+coefficient sixteen comes from the exact axis weight twelve and the global
 sine remainder bound on face/edge phases. -/
 theorem finite_c19_current_remainder_bound
     (momentum : LatticeMomentum) (axis : Fin 3) (q : UniformCell2)
@@ -689,14 +722,3 @@ theorem native_plane_wave_flux_is_dirac_current_plus_remainder
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.normalized_positive_frequency_is_energy_eigenstate
-#print axioms LeanDirac.normalized_density_is_positive_native_u1
-#print axioms LeanDirac.normalized_positive_frequency_current
-#print axioms LeanDirac.normalized_positive_frequency_intertwines_native_phase
-#print axioms LeanDirac.normalized_embedding_has_action_positive_preimage
-#print axioms LeanDirac.finite_c19_current_remainder_bound
-#print axioms LeanDirac.finite_c19_current_remainder_tends_to_zero
-#print axioms LeanDirac.finite_c19_flux_is_continuum_plus_remainder
-#print axioms LeanDirac.uniform_native_positive_axis_flux_eq_finite_c19
-#print axioms LeanDirac.native_plane_wave_flux_is_dirac_current_plus_remainder

@@ -378,7 +378,3 @@ theorem cubical_standard_hamiltonian_square
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.cubical_gamma_anticommute
-#print axioms LeanDirac.cubical_hamiltonian_intertwines_minus
-#print axioms LeanDirac.cubical_hamiltonian_intertwines_plus

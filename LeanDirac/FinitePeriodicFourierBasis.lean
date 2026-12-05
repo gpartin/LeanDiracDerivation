@@ -90,6 +90,3 @@ theorem periodic_cubic_fourier_basis_is_character
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.periodic_quantized_add_char_bijective
-#print axioms LeanDirac.periodic_cubic_fourier_basis_is_character

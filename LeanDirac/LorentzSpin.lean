@@ -13,16 +13,14 @@ public import LeanDirac.CompleteFreeDirac
 namespace LeanDirac
 
 /-!
-# Lorentz covariance and spin one-half from the V2 cubical root
+# Lorentz covariance and spin one-half from the cubical root
 
 This module is downstream of the complete free-Dirac theorem.  It changes no
 native field, action term, stencil, update, vacuum, or readout.  The rotation
 generators are constructed from the same signed cube-incidence operators that
-produce the V2 Clifford root.  The boost generators are then constructed from
+produce the action-to-Dirac Clifford root. The boost generators are then constructed from
 the already-derived transport operators.
 -/
-
-set_option maxHeartbeats 800000
 
 open Complex BigOperators
 noncomputable section
@@ -331,7 +329,7 @@ theorem cubical_spin_casimir (amplitude : CubicalCell8) :
     congrFun (cubical_spin_component_square 2 amplitude) corner]
   ring
 
-/-! ## The same rotation representation in the V2 standard coordinates -/
+/-! ## The same rotation representation in standard Dirac coordinates -/
 
 def standardCubicalGamma
     (axis : Fin 3) (z : CubicalCell4) : CubicalCell4 :=
@@ -489,7 +487,7 @@ def standardCubicalContinuousTurn
     (Real.sin (nativeCubicalSpinScale * angle)) axis z
 
 /-- The finite rotor preserves the same positive four-component density used
-by the V2 current bridge.  Thus the rotation is unitary for the already-derived
+by the action-to-Dirac current bridge. Thus the rotation is unitary for the already-derived
 Dirac readout, rather than merely having the right return period. -/
 theorem standard_cubical_continuous_turn_preserves_density
     (angle : ℝ) (axis : Fin 3) (z : CubicalCell4) :
@@ -1143,7 +1141,7 @@ theorem rest_pauli_lubanski_spin_half
       cubicalStandardAlphaY, cubicalStandardAlphaZ] <;>
     ring_nf <;> norm_num [pow_succ, Complex.I_sq] <;> ring
 
-/-! ## Cumulative theorem -/
+/-! ## Complete Lorentz and spin certificate -/
 
 structure LorentzSpinHalfCertificate : Prop where
   priorFreeDirac : CompleteFreeDiracCertificate
@@ -1431,5 +1429,3 @@ theorem lorentz_spin_half_from_native_action :
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.lorentz_spin_half_from_native_action

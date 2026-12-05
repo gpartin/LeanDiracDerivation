@@ -396,7 +396,3 @@ theorem uniform_native_generator_splits
 
 end
 end LeanDirac
-
-#print axioms LeanDirac.uniform_character_action_density_expansion
-#print axioms LeanDirac.uniform_modal_euler_lagrange
-#print axioms LeanDirac.uniform_native_acceleration_splits
