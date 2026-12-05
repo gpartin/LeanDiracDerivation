@@ -202,7 +202,7 @@ def main() -> int:
     check_structure()
     check_source_hygiene()
     check_required_declarations()
-    run(["lake", "build", "LeanDirac"])
+    run(["lake", "build", "LeanDirac", "LeanDirac.EnvironmentAudit"])
     audit_output = run(
         ["lake", "env", "lean", "LeanDiracAudit.lean"], allow_info=True
     )
