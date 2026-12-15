@@ -48,6 +48,39 @@ only on the selected uniform-vacuum transverse family, for every perturbation
 amplitude, arbitrary first-variation directions, and the finite-periodic
 tangent quotient. It does not prove equality of their full radial dynamics.
 
+## Real coordinates for the free mode
+
+Number the corners by the binary address xyz, with x the high bit.
+Write f for the eight real amplitudes. The signed move
+
+```text
+(K f)(x,y,z) = (−1)^z f(x,1−y,1−z)
+```
+
+reverses its own sign on the second application. The proof checks its
+commutation with all three signed flips and with parity. This gives a
+complex structure compatible with the massive free symbol. The product of
+three signed axis flips would instead exchange the two parity classes.
+
+For the cyclic oriented planes P₀ = Γ₁Γ₂, P₁ = Γ₂Γ₀ and P₂ = Γ₀Γ₁,
+put Tⱼ = −s Pⱼ. Then [T₀,T₁] = −2s² P₂. Requiring [T₀,T₁] = T₂
+and excluding zero gives s = 1/2. Each Tⱼ then squares to −I/4.
+Here I is the identity. This argument uses only real operators.
+
+In the negative-flavor frame the forward map Φ is
+
+```text
+Φ f = (f₀ − i f₃, f₅ + i f₆, f₄ − i f₇, −f₁ − i f₂).
+```
+
+Its inverse takes the real part of the existing negative-flavor embedding.
+Both inverse identities are proved. For real mass m and momentum (x,y,z)
+in the native spatial convention, H = mβ + zΓ₀ − yΓ₁ − xΓ₂.
+The intertwining identities ΦK = iΦ and ΦH = H_D Φ carry K f′ = H f
+to i(Φf)′ = H_D(Φf), where H_D is the standard four-component Hamiltonian.
+The trajectory theorem transports existence of the derivative at any
+given time. It assumes no initial-value existence or convergence theorem.
+
 ## Claim boundary
 
 The endpoint is a free linearized tangent theorem. It is not a nonlinear

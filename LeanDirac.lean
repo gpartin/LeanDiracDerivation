@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanDirac.CompleteDiracDerivation
+public import LeanDirac.RealToComplexSpinor
 
 @[expose] public section
 

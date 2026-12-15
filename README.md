@@ -57,6 +57,25 @@ sixth-power radial law.
 The value `19` is a native dimensionless scale fixed by the declared C19
 framework. It is not a prediction of the electron mass in MeV.
 
+## Eight real corners and a complex spinor
+
+The [real cube construction](LeanDirac/RealCubicalIncidence.lean) starts
+with one real amplitude at each of eight corners. Flip the last two bits
+and change the sign when the original last bit was 1. This real linear
+map K squares to minus the identity and commutes with each signed
+transport and the mass grading. For the oriented plane generators, the
+unit rotation bracket fixes the nonzero common scale to one half.
+
+The [spinor equivalence](LeanDirac/RealToComplexSpinor.lean) pairs the
+eight entries into four complex coordinates. It takes K to multiplication
+by i and the real free Hamiltonian to the existing Dirac Hamiltonian.
+The theorem `realCube_dirac_trajectory_iff` transports the derivative
+in both directions, for real mass and momentum at a given time.
+
+This is a real representation of the free mode. The orientation and
+coordinate frame are explicit choices. The original two-field action
+still uses complex fields. See the [proof chain](docs/PROOF_CHAIN.md).
+
 ## Claim boundary
 
 This is a theorem about the free linearized transverse sector of the declared
