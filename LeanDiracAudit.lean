@@ -10,6 +10,7 @@ public import LeanDirac.LorentzSpin
 public import LeanDirac.EnvironmentAudit
 public import LeanDirac.CompleteDiracDerivation
 public import LeanDirac.RealToComplexSpinor
+public import LeanDirac.ComplexStructureSelection
 
 @[expose] public section
 
@@ -30,3 +31,19 @@ public import LeanDirac.RealToComplexSpinor
 #print axioms LeanDirac.realCube_free_dirac_iff
 #print axioms LeanDirac.realCube_turn_square
 #print axioms LeanDirac.realCube_dirac_trajectory_iff
+#print axioms LeanDirac.cubeCommutes_iff_modes
+#print axioms LeanDirac.cube_commutant_classification
+#print axioms LeanDirac.CubeQuat.act_prod
+#print axioms LeanDirac.CubeCommutes.unit
+#print axioms LeanDirac.cube_complex_sphere
+#print axioms LeanDirac.CubeQuat.perpendicular_iff
+#print axioms LeanDirac.cube_two_generators
+#print axioms LeanDirac.cubePair_action
+#print axioms LeanDirac.CubeComplex.isometry
+#print axioms LeanDirac.cube_orientation_covariance
+#print axioms LeanDirac.cube_sphere_trajectory
+#print axioms LeanDirac.CubeQuat.residual_circle
+#print axioms LeanDirac.cube_center
+#print axioms LeanDirac.cube_no_preferred_unit
+#print axioms LeanDirac.cube_axis_choices
+#print axioms LeanDirac.cube_oriented_entry

@@ -8,6 +8,7 @@ module
 
 public import LeanDirac.CompleteDiracDerivation
 public import LeanDirac.RealToComplexSpinor
+public import LeanDirac.ComplexStructureSelection
 
 @[expose] public section
 
