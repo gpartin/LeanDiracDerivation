@@ -81,6 +81,53 @@ to i(Φf)′ = H_D(Φf), where H_D is the standard four-component Hamiltonian.
 The trajectory theorem transports existence of the derivative at any
 given time. It assumes no initial-value existence or convergence theorem.
 
+## Which imaginary units are possible?
+
+On the eight real corners, let K be the signed yz flip above and A the
+xy flip with sign given by the output y bit. A real-linear map commutes
+with **every** free Hamiltonian exactly when it has the unique form
+
+    F = a Id + b A + c K + d AK.
+
+Composition is Hamilton quaternion multiplication. The compatible maps
+with F² = −Id are exactly a = 0 and b² + c² + d² = 1. Each preserves the
+sum of the eight squared amplitudes. One constant orthogonal change of
+frame carries each such choice to K for the whole family of free modes.
+No point on this sphere is fixed by all frame symmetries. Specifying
+the oriented entry (F e₀)₃ = −1 selects K. Here e₀ is the unit impulse
+at corner zero. The entry is extra information.
+
+### How to check the classification
+
+1. [RealCubicalQuaternion](../LeanDirac/RealCubicalQuaternion.lean) isolates
+   parity and the three signed flips by varying mass and momentum independently.
+   A and K commute with all four operators and anticommute with each other.
+2. [RealCommutantClassification](../LeanDirac/RealCommutantClassification.lean)
+   generates every basis impulse from e₀ by applying the necessary flips in
+   z, y, x order. Parity forces F e₀ to have only even corners. Read its
+   entries at 0, 6, 3, 5 with signs +, −, −, − to recover a, b, c, d.
+3. [QuaternionMultiplication](../LeanDirac/QuaternionMultiplication.lean)
+   checks the full product and constructs both inverses by conjugation and
+   division by a² + b² + c² + d² for nonzero F.
+4. [ComplexStructureSphere](../LeanDirac/ComplexStructureSphere.lean)
+   expands the square. Its vector part is 2a(b,c,d). A real scalar alone
+   cannot square to −1. The scalar part then forces a unit vector.
+   Anticommutation of two units is equivalent to perpendicular vectors.
+5. [QuaternionSpinorEquivalence](../LeanDirac/QuaternionSpinorEquivalence.lean)
+   splits the cube into the two parity blocks with generators e₀ and e₁.
+   The same quaternion multiplies both entries on the left. The sum of
+   their squared lengths is the sum of the eight squared amplitudes.
+6. [OrientationCovariance](../LeanDirac/OrientationCovariance.lean) normalizes
+   J + K to obtain UJ = KU, using A when J = −K. The map ΦU intertwines
+   the derivative equations in both directions at each time. A varying
+   frame would introduce a derivative term and lies outside this proof.
+7. [ComplexStructureSelection](../LeanDirac/ComplexStructureSelection.lean)
+   computes the center and the residual circle of isometries preserving K.
+   Commuting with K restricts the sphere to ±K. An oriented entry fixes
+   the sign. These are internal changes of coordinates on a free mode.
+   This calculation does not derive a local gauge interaction or select a
+   physical orientation from the nonlinear action.
+
 ## Claim boundary
 
 The endpoint is a free linearized tangent theorem. It is not a nonlinear

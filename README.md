@@ -76,6 +76,24 @@ This is a real representation of the free mode. The orientation and
 coordinate frame are explicit choices. The original two-field action
 still uses complex fields. See the [proof chain](docs/PROOF_CHAIN.md).
 
+## Which imaginary units are possible?
+
+On the eight real corners, let K be the signed yz flip above and A the
+xy flip with sign given by the output y bit. A real-linear map commutes
+with **every** free Hamiltonian exactly when it has the unique form
+
+    F = a Id + b A + c K + d AK.
+
+Composition is Hamilton quaternion multiplication. The compatible maps
+with F² = −Id are exactly a = 0 and b² + c² + d² = 1. Each preserves the
+sum of the eight squared amplitudes. One constant orthogonal change of
+frame carries each such choice to K for the whole family of free modes.
+No point on this sphere is fixed by all frame symmetries. Specifying
+the oriented entry (F e₀)₃ = −1 selects K. Here e₀ is the unit impulse
+at corner zero. The entry is extra information.
+
+See the [step-by-step proof chain](docs/PROOF_CHAIN.md#which-imaginary-units-are-possible).
+
 ## Claim boundary
 
 This is a theorem about the free linearized transverse sector of the declared
