@@ -1,0 +1,646 @@
+{
+  "project": "LatticeDiracDerivation",
+  "repository": "LeanDiracDerivation",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "df5ebb09d3e81dd6bc26ba8fa4f4514c366a353a59eee44078c0c8538212aa2b",
+  "modules": [
+    {
+      "file": "LeanPool/LatticeDiracDerivation/AntiparticleResidueClosure.lean",
+      "source": "LeanDirac/AntiparticleResidueClosure.lean",
+      "input": "1b6d4da8e7cdc7757e0c79689e683795d6d0a7480826f2c998907b1d7f5a010e",
+      "output": "6451eb3fa5a4df8d4904e5929694a0a6c6e1a5a7dffdd5e16fe12f8258fd6cf1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/BilinearCliffordClosure.lean",
+      "source": "LeanDirac/BilinearCliffordClosure.lean",
+      "input": "d482698f797cfa04dbbb3feb0cd0dfe44a9bf3bab4e1804f396726554ca8de71",
+      "output": "657a7f8ff1dd90d9030a434003a94523c31f5a47d80d28b21377b061e65f0bdd",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/BilinearObservables.lean",
+      "source": "LeanDirac/BilinearObservables.lean",
+      "input": "77f912bdde52cabe704c3b1138132b751924f7f8466b39dfd819e838745cd97b",
+      "output": "51628259a776d09d5403ab6a93b3da5eeea797ceec7e9d80c85dc0536d4ed31a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/BrillouinZoneAudit.lean",
+      "source": "LeanDirac/BrillouinZoneAudit.lean",
+      "input": "1652af27dcce74dcf168304856c4efc7918a2a351fd39aebae1072c12f643bad",
+      "output": "18dfb47e14ffb179f58ed2e34e8af5892c4bf07a22c6182d83c1cc38d4b1a5d8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/C19Fourier.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "369489a27e90893dbfc327d0686079da69da89d9a6613e6d94bad6f8a753cb2d",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/C19Geometry.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "269b911c6fbe64d593d58f820a1c15d171a1e124a99a0a9822b7c3a68dc034fd",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CanonicalSpectralExactChain.lean",
+      "source": "LeanDirac/CanonicalSpectralExactChain.lean",
+      "input": "899a800ae5b9308f35357704c34c07429c791b0a97085d02526355a85e3ba085",
+      "output": "7d4ba77419a4ccb1d32d6aaa93846a66297b6d567cc5620f100bd68c5ddb5bbd",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CanonicalSpectralReadout.lean",
+      "source": "LeanDirac/CanonicalSpectralReadout.lean",
+      "input": "a667dbe0f1566b9e3545a35cc7cac847e986587493617dcd92bf3d899281cf4f",
+      "output": "7a48b52eeed4ef2200affbc4c56eb8df4dcc7cded23194314199560d55def394",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CenteredStepTransport.lean",
+      "source": "LeanDirac/CenteredStepTransport.lean",
+      "input": "4b114f112e059003151c3d18a28640892874d0e047efab1d569606ef41a09def",
+      "output": "d8b051ea742f7772b4c17245e490c8fea899c474aa317107706cb96c8812be83",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteBilinears.lean",
+      "source": "LeanDirac/CompleteBilinears.lean",
+      "input": "8b750c135bc0276e066d39d307d0a9360c35c8fd77e510d9fc815f1cd5ba5731",
+      "output": "cfe46a81e0f23188668d86b96581c9a18ed83725523ce3f0912b3cde55603ea1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteCovariantFreeSpinor.lean",
+      "source": "LeanDirac/CompleteCovariantFreeSpinor.lean",
+      "input": "66b1a38f717d9353e95d2656dced76a61c5d9d80817a8251939ffcda76d26007",
+      "output": "df4687f956c5a04f97c53036d9387fcf215c322f065b8af3674655005443e9af",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteCovariantObservables.lean",
+      "source": "LeanDirac/CompleteCovariantObservables.lean",
+      "input": "5c7e8e94a865086f1e6f6a2da96c37fdc2814d2d7ecfe0abb85d0f00e4692b31",
+      "output": "7e17e41d4270c8dff463f834479208c069925828706ce9c3915c8b06b1f8388f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteDiracDerivation.lean",
+      "source": "LeanDirac/CompleteDiracDerivation.lean",
+      "input": "4102afc1b8f54287369d3119453c126ec16efa3046b6f9d82a91c57a768fee30",
+      "output": "d9ea39fcc3a5e4b7207eed3f31dfb491c92d7cd720cc447c328bda82644a8a7e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteFreeDirac.lean",
+      "source": "LeanDirac/CompleteFreeDirac.lean",
+      "input": "63da6cf22af212bbe74a84dde6e96b0a029aae216115be3126393751fe50bff1",
+      "output": "c7116f9b2081d35df49f793280cfd1814d740831049133f5910ff62a6535f9e5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteFreeFermion.lean",
+      "source": "LeanDirac/CompleteFreeFermion.lean",
+      "input": "f516b92a39ca8a8145b6d0463af89eef3de5f00bb8e6b9ff5d5f0d0633a3a2e0",
+      "output": "84218b79a817e9e94fc2528385e14f86975f3e7290bc6ec36e480a95b4a65c08",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CompleteFreeSpinor.lean",
+      "source": "LeanDirac/CompleteFreeSpinor.lean",
+      "input": "354b541333985b3e1e4e1eafe375a024ae690575d89dfb5217355d4b69507b23",
+      "output": "071f1932295cf993731237c2939b10545e240851a0551652c907822a4e9b9d70",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ComplexStructureSelection.lean",
+      "source": "LeanDirac/ComplexStructureSelection.lean",
+      "input": "1afd91931923a69000b560723f52025dda2d618cd8f55b4fe0d76c1f1115a40d",
+      "output": "6dfe4d443db82644b5bf7ec0c4013e45582a02545a41c11105192ad60a89b7cc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ComplexStructureSphere.lean",
+      "source": "LeanDirac/ComplexStructureSphere.lean",
+      "input": "ae5f653aa053b60db33435cfa48e5d8ccd4ad6880228d4261d19e98eef1cf6c1",
+      "output": "f89cf446caeccd655a770335dc57578ee55f9bb4ef338e21058704a06f39d099",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ContinuumOperatorConvergence.lean",
+      "source": "LeanDirac/ContinuumOperatorConvergence.lean",
+      "input": "6d5d269e1462284a3f15ac3455959253e79afb0e1df85a862769357bf1a1cb2e",
+      "output": "6aaa38fa121c41f06eadf2fff4a78a562bfed6b5edeadcf09bad428b3293c6b8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CopyClassification.lean",
+      "source": "LeanDirac/CopyClassification.lean",
+      "input": "ce201e9d7afed98ba7262197199ed25582eb6dd77b701b8fc609e6cdec079618",
+      "output": "940adcb2bc23a44ae76c855276c0de8e4aeabf150f7400704a58fa86c03e235a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean",
+      "source": "LeanDirac/CovariantFreeDirac.lean",
+      "input": "2e6567279e6ff59a65f9073d891b3fd0c771b419cf5bba261170c8be0e8dfbd4",
+      "output": "8def7f820c31f74ab64c9f7fef99d6eeda94396b0bdae65fc9cd25166e7f1c4e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CovariantObservableFramework.lean",
+      "source": "LeanDirac/CovariantObservableFramework.lean",
+      "input": "0f4c34f31e49e4a83a86f07c358e8f6cacc2c4bf2a7afb690e37917d83d5cb49",
+      "output": "d4f3cbe4e21a6cb1cc6719889f93e73eae75dd64375a14d4353415ea85696577",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CovariantSolutionTransport.lean",
+      "source": "LeanDirac/CovariantSolutionTransport.lean",
+      "input": "dfda2ce068d63f8db30f2c5725a731c94f77c1fc45e9a2de0b895a8c5f688d7d",
+      "output": "509fd04921ed9736a12696d163aa84a0d8f84f4c3cc8ece85fcf2ead0ca0d29e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CovariantSpinSums.lean",
+      "source": "LeanDirac/CovariantSpinSums.lean",
+      "input": "32e83b79d2891b0dfdfcf0984cf0ff4343bb8e1b08be0ba36488e23a14011881",
+      "output": "1745d6128df262419b1f42e0728d073f7a68a8ca88379d8f2b3471308f3a74bb",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CovariantSpinors.lean",
+      "source": "LeanDirac/CovariantSpinors.lean",
+      "input": "1be3bc92cc74eef12bc56d0a047f3f4443a7f0a1ff016c34d5af83bd19f7b0f2",
+      "output": "98c480f007a73f0ff7c6b9ddeea1b181cb91f4d7c703228efba1817a90f86817",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CubicalClifford.lean",
+      "source": "LeanDirac/CubicalClifford.lean",
+      "input": "907b1f8d357453ac26b8836f17a5de8d9bb9c55e7810c8714710e5987b7da029",
+      "output": "4126ac1a665bba69909d441ab92e239b4d4c89ef439a0307618cff72a31d2b76",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/CubicalVectorBivectorIsometry.lean",
+      "source": "LeanDirac/CubicalVectorBivectorIsometry.lean",
+      "input": "76d77e27ba41de1f39f64e853e296d282bbf5a2411de1cad4f43834f2bbd07db",
+      "output": "80c5de147e663f456fa33802dfae963278ed295c946ddce9f8726bcfc98d8499",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/DiscreteSymmetries.lean",
+      "source": "LeanDirac/DiscreteSymmetries.lean",
+      "input": "3d97183c32ff8d2d7b39275e03863e4f7f5623f66397d20bfaff9206f8659ca7",
+      "output": "f950b19270a7cf8f446e5c4aa29c99f2019fa462d111e5219f16fe0044366f3f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/EqualMetricReferenceDirac.lean",
+      "source": "LeanDirac/EqualMetricReferenceDirac.lean",
+      "input": "27c9ffd04cc7bad25f6c26dee9ce8522a8f986d510486f1ed85a4d90df2564f8",
+      "output": "e27795e1edd2b7cb3b763f192aa29144a4779e5a7601bc38246db41fe5652e1a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ExteriorArea.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "9374ad49723a7d18612caae6f592cebc5dafd2e9ebc72fea84ac292991a7e734",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FieldBridge.lean",
+      "source": "FieldBridge.lean",
+      "input": "96b9b0b321a13c38aaac3f7f0c39b672d1957ee94d7c015ffce969bdcb9cabc6",
+      "output": "f1e8ce3f748d7fd1729136a4d25ec26e9ebb8a2c3d423eb5fcf7213624a708dc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FiniteFramePairing.lean",
+      "source": "LeanDirac/FiniteFramePairing.lean",
+      "input": "799dcb799d40ae2996b4af6ec7f004428d59e0d8e2f5735ae8da168709a0d7d3",
+      "output": "0d7e0b7a542994d937e7b3ed05eb58fcce7f7be95034009882a892e30b719344",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FiniteLorentz.lean",
+      "source": "LeanDirac/FiniteLorentz.lean",
+      "input": "a50021671d680b96748780ce557f122e3f02df7a4a576e8e36011211ca134190",
+      "output": "5c4cbc898daff7c0247ed5c6fdd634d80bf2bdcdfe3160765ab5c04d15388c5d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FinitePeriodicFourierBasis.lean",
+      "source": "LeanDirac/FinitePeriodicFourierBasis.lean",
+      "input": "34828a612ee82194318f2051ebd8c47094d3a71330b915eb1ace197dd3bbe3d0",
+      "output": "5eb46e7f98928a3bb34aa5d5a381aecd360a4e134e7790cdb411f2546790829d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean",
+      "source": "LeanDirac/FinitePeriodicSector.lean",
+      "input": "f8c84df9e3e017311bee2025d99d647fcefc88344afee7646eb83cf1b3e73f2d",
+      "output": "edd412db5555608fab23738ec9026f71627d6b00603c9b08536716e917078d89",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean",
+      "source": "LeanDirac/FinitePeriodicTangent.lean",
+      "input": "c54e83f77c830e832351468ed9f3d64748392f247127463e745cc8cf7d4f607a",
+      "output": "3fac7a1595590262a2e238da3e3f310d8dd9905cbbc0439b7d892f21e627a4ac",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean",
+      "source": "LeanDirac/FirstPrinciplesFreeDirac.lean",
+      "input": "d882259b831a64a83310d7d99d055db2bcc5bd773268bca853def65cfea97079",
+      "output": "9bf7293a1c47ed0bb7aad00cbb3b251c3bd3cf24e42d056137910d70a9f53f95",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FlavorClassification.lean",
+      "source": "LeanDirac/FlavorClassification.lean",
+      "input": "7c692384dfdc381f3cd48e7df06dbb3335a2aa474129296336aa3f1c81ac1cec",
+      "output": "1b5369c7c245b45396aa33ff0d054f33110f71ccb691a0f43a52a6cb73abccef",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FreeFermionFramework.lean",
+      "source": "LeanDirac/FreeFermionFramework.lean",
+      "input": "3ce83698de81c8dbaf97d9909f2ddbf12e6249e8da7858aafbeaf27d26c18016",
+      "output": "c6dadb06f956d0ffa8e456fc130e0fe2fd70866d0bd8a11436ad94273bc5e048",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FreePropagator.lean",
+      "source": "LeanDirac/FreePropagator.lean",
+      "input": "945d0a03a9c70b5e32283eb163d38d6451b2900fdbde2f33508c891797bbc79c",
+      "output": "71abd11ae73ef427ca071742136a2e2cb9a2342be52202b6ebe55cab4bb29d3b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/FreeSpinorFramework.lean",
+      "source": "LeanDirac/FreeSpinorFramework.lean",
+      "input": "8bae7dc3c86d2b185606b7c0b29adce3e7e4030f9be171f7eeef3a44a1a384bd",
+      "output": "cdd0d64a3643ee8fad0a626c1888c0c32a0c76cc35a07c32eaf082b08f29d22f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/GeneratedLorentzTransformations.lean",
+      "source": "LeanDirac/GeneratedLorentzTransformations.lean",
+      "input": "7d70a7e9f033ddb73ee3d5cd09996750d71053da062794550240797458e3a22b",
+      "output": "f3b2036dd17789e40cef04fac645594e6c3728e4452b489de3215a6e358ebefc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/GlobalSpectrum.lean",
+      "source": "LeanDirac/GlobalSpectrum.lean",
+      "input": "f488983c300864d00910db870c2d511c389626e687ad33b572f4edbfb3ead744",
+      "output": "68e23283c0ae0166ded7fe2644d47702c0c1880c18aeba7d0854aaee41f793b6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/GordonIdentity.lean",
+      "source": "LeanDirac/GordonIdentity.lean",
+      "input": "655cfabda326d8f6c9827f3ab5a46dc57872aa78d5de372309610c0798260f8b",
+      "output": "36106b7066f1304fc27c81b42c34e96299ae4b0a17dd5ba096f2171749b3c2d7",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/Helicity.lean",
+      "source": "LeanDirac/Helicity.lean",
+      "input": "aa471995403ecd1cefe315e40812d857dd2916cd40154abe9aa38c7d94285cdb",
+      "output": "3cf87a955e99af06d86c21dc0fc12314e8d0876c8f44fe1d68049296d54dd322",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/IrreducibleParticle.lean",
+      "source": "LeanDirac/IrreducibleParticle.lean",
+      "input": "48f75493a9c56d043d41adcd3e975fc5b1a8ce18bf667ad4225def8c9b70b0b1",
+      "output": "f608acf49540997690e4f21fd323e5b175de672c9895e01d93cbe6cb4e495284",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/LatticeArtifacts.lean",
+      "source": "LeanDirac/LatticeArtifacts.lean",
+      "input": "b191a5bb90af8da2df987de57e5f168b4b9480c470a05b6702ec528a8fef5d4e",
+      "output": "2053bb4245c7cc4b75c860132681cebcfaea5e2e3fd29c101c4cc8372ca6c332",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/LorentzSpin.lean",
+      "source": "LeanDirac/LorentzSpin.lean",
+      "input": "56663a63c2d23d7ac8554d47eab6141f6614496ce879b8fb7d911557806102d5",
+      "output": "b4433eea0c0eff0e69796a9c6f0e67896e91a98158f7334c063a8d8237c7cf2a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/MomentumHelicity.lean",
+      "source": "LeanDirac/MomentumHelicity.lean",
+      "input": "7b66317a7ab1268ffb7556085f2e1ad71784225ab13008655a5459377dbe59c6",
+      "output": "17abf248caa2bad672daa78d774c6a025a58d13a3a2d8e948757d6f4c912a9ce",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/MovingSpinInvariant.lean",
+      "source": "LeanDirac/MovingSpinInvariant.lean",
+      "input": "2248ac76c1139619ca3bc03683c8dc5480afdc1e9192af874beb69101baf8e53",
+      "output": "aa547f052795d8d542945b10c62afe6492d2f638f287500910764b4995aed32d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NativeAction.lean",
+      "source": "LeanDirac/NativeAction.lean",
+      "input": "e41cfa62c41d9d4792636f6a65a447f631a45a2f74e1c42b75152cf9607bddad",
+      "output": "bb5e91ee21f3560accb027f28f9ca080dec2eed0666d772edcac1cb6e085be2b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean",
+      "source": "LeanDirac/NativeC19CliffordRoot.lean",
+      "input": "67b5d92a6068edcb20c687cabea645ec1e2c711c87cf111918f8fc495ae6cb74",
+      "output": "5bc4f0de5b7d28cd9cf183900be12aeca69d7f3c7d5b9b1057266eab33e97c00",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NativeCubicalCompression.lean",
+      "source": "LeanDirac/NativeCubicalCompression.lean",
+      "input": "3e12e8ae3124bccf95920683f2127fc17f6fafc456e0274bdfd71d65959dde02",
+      "output": "f443e7f1038ca29337a286a92c8cbacb25a05868de66aeb0776411b7f3e2c540",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NativeVariation.lean",
+      "source": "LeanDirac/NativeVariation.lean",
+      "input": "875c041eac23d35ee7c882c8d6903d229d0566f23d621078021efb5485b20e20",
+      "output": "d27e3e9c65092a706dca98988a86c5768e4c9a9afddee20b2e246051a453eddc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NonforwardGordon.lean",
+      "source": "LeanDirac/NonforwardGordon.lean",
+      "input": "9a19c43f06d2b6ca35db4c42a6326339153f3a776c60fc802bc50a309b9282d4",
+      "output": "6397fc3e273daf7cc48c7384f8e3fde6ac8f1da18bb35ac5d046ee618fa30290",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NonrelativisticLimit.lean",
+      "source": "LeanDirac/NonrelativisticLimit.lean",
+      "input": "559ce338a4f20c696175fe3185b9a84839fe1f2c1b6a2a7cc19dd1f9872e532a",
+      "output": "ec0ea7dd1a93b9ffba243d25ffd2ad6703e55add7e5081c86b7622e4c67931f8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/NormalizationClassification.lean",
+      "source": "LeanDirac/NormalizationClassification.lean",
+      "input": "175ad3fe356be35948dabf506c8942be659d0370391a5ed5cb1c1abe7ef5247e",
+      "output": "13474dae048f8de11c26c083c65b9d1cbadcd1667782bb161ff43ff5c716572f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/OrientationCovariance.lean",
+      "source": "LeanDirac/OrientationCovariance.lean",
+      "input": "3826994b4416d34dddc46afd41f60d70f754c9f2ad817590758551294462b97f",
+      "output": "ce7be703b1a323dcdb57cd828ce9ba0670ccbd58924eb027571868142a64e8a6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PacketBenchmarks.lean",
+      "source": "LeanDirac/PacketBenchmarks.lean",
+      "input": "49c5ea1bff5aecc6c571222d9bbdefdadf6e4c64c32d2fd43a83c0aef9b4091d",
+      "output": "39a55e799a63f50717def318f1a6cf07a56b67ae62571ff9e23cf4349a61417b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PositionSpaceFreeDirac.lean",
+      "source": "LeanDirac/PositionSpaceFreeDirac.lean",
+      "input": "590ac3bbc74155f927a42a5306672237d37fbed5c36691ff7bceb33c9036251e",
+      "output": "9cf7b43fc76c62bca3d54c5cbda43cd8d4f57567f2a5eacf55d45408e495a244",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PositiveFrequencyCurrentBridge.lean",
+      "source": "LeanDirac/PositiveFrequencyCurrentBridge.lean",
+      "input": "e8af49aad5e28ae6248bde42394dfe5939353bc3dfcb9f0fb8f6db52245c8e0a",
+      "output": "13f472e5e6f415d6be80294aab6d89eaa60da15bb297926a3e1424f17426477a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketBridge.lean",
+      "source": "LeanDirac/PositiveFrequencyPacketBridge.lean",
+      "input": "fcedab458a64fa16e606d740e9ff3f8d1015e2ed8d78f35183902c2d1d37861f",
+      "output": "0e11d8b0aa15050a4d96af516aa0f07f45ce7f4ecc14f7551b632bb3029dcad1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketScope.lean",
+      "source": "LeanDirac/PositiveFrequencyPacketScope.lean",
+      "input": "0d21320daf00b6bbbeefdce7ae68abdb6ffaf5a142cb778cc9e768423049c610",
+      "output": "d37ec0ba7437a9706970ca74061187fcc8cfb2ee6cee6b3d3c54f117cc3de687",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ProjectedSpinors.lean",
+      "source": "LeanDirac/ProjectedSpinors.lean",
+      "input": "c182df8e359d523814fc0c7bb690ad16bc6578e9cf8aec69d5b6a3a0d6775ad0",
+      "output": "20a31cd3ab354651534f2d07b8efe338369aa020f41b40c4129c8461046dea3e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/PropagatorResidues.lean",
+      "source": "LeanDirac/PropagatorResidues.lean",
+      "input": "c41bc62153d83b111a08c0c5e4c2a2b41e727627f01ca7162089084148b1a329",
+      "output": "63b657257cb9de6441466beb270a8df4ec13062ad7fc91cbf02e9b4efe1b5763",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/QuaternionMultiplication.lean",
+      "source": "LeanDirac/QuaternionMultiplication.lean",
+      "input": "10dc4854028914223ccea53fcce2ba57d8b6a314a39726d46e730ef8cb737cd2",
+      "output": "014eeecadcd515ed4c1a0af98f284ffdce51096159b06bc039679b4623af9307",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/QuaternionSpinorEquivalence.lean",
+      "source": "LeanDirac/QuaternionSpinorEquivalence.lean",
+      "input": "a569a05d2e85452d4ad5c9af710c8409b18d457ab6bf7ebbc0e3fc501606050f",
+      "output": "971b01a5bdd777fb54f25207f293d119e757be5c872698bc83fccf30215d2b20",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ReadoutCharacterization.lean",
+      "source": "LeanDirac/ReadoutCharacterization.lean",
+      "input": "b3f7759ea06ba4f6a48e2dcd7f6f055a546b2db0984f8716c11b1044de1c87df",
+      "output": "6928a212763cdc5b407e48252ee15c8921cfaadc7cff95681f3f2d93da420794",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/RealCommutantClassification.lean",
+      "source": "LeanDirac/RealCommutantClassification.lean",
+      "input": "0f62d81ff1863a8fd0a2f5465a390b25e05463f83185c97fa693dbd9f399eb8f",
+      "output": "cfa7a3b11f5671835f4918095aea981a159fb3a4dfde0b7e1e7a0f27d0498fd1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/RealCubicalIncidence.lean",
+      "source": "LeanDirac/RealCubicalIncidence.lean",
+      "input": "182daebc0382252a5689d5bef3a220fb7d285170dcfc8588dba402ef9686ecee",
+      "output": "974a5b90622c26b6ec8b88361011574a1b2f02bb6be83b5cffc99fb4270c68d3",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/RealCubicalQuaternion.lean",
+      "source": "LeanDirac/RealCubicalQuaternion.lean",
+      "input": "fdb12e44d93dd73b0c9ef1e9a504a0d500416a1f2de812e1ac89d7d651c544b1",
+      "output": "8b503f10874dcb35593714fc8e3818e8c4c1d096da2a8b05227ac77feaa7d3fa",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/RealToComplexSpinor.lean",
+      "source": "LeanDirac/RealToComplexSpinor.lean",
+      "input": "f44d6e0dc9c9bcff02aba522761ccf1e18ee5e32014f88c06ac4227db00c6b55",
+      "output": "32a2f69b3746f4fdd6a1b083b473714116e4d063f95676f9d66be177e43be81b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/Robustness.lean",
+      "source": "LeanDirac/Robustness.lean",
+      "input": "886a1b3d9965281f2f8317a0ad126f0eab2ecddd516040affaa74e7295ab7417",
+      "output": "58e31d706937518841cb8f46253835460895da784b3ee08405dddc7214708d9a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ScaleIdentifiability.lean",
+      "source": "LeanDirac/ScaleIdentifiability.lean",
+      "input": "21aa8ef8049325723d949de6d73baeedd53b7e3299ac6515ada76c0fe12809d5",
+      "output": "bf29c3bab24f049c67f9dab6943a8f5ffe85fcde4666c433d03ec74121d16d76",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/ScopeAudit.lean",
+      "source": "LeanDirac/ScopeAudit.lean",
+      "input": "d6041298f65c099d77f511ca5f3ee08937a08dc6190126c737f0f0f3fbd21b18",
+      "output": "2dcc99b7a6a8d20c22c4ab7f42143c077c177bf2b52644e25c5ca2815e57f21e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SpectralProjectors.lean",
+      "source": "LeanDirac/SpectralProjectors.lean",
+      "input": "6923bcd1ea527a2cebde2de972a2283061b3bd0f79166290e7853cfaedaa98cc",
+      "output": "f0ba326210b7d87228ea9a6e1619c56d00ab89969f96fd18990bf8e1b4188654",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SpinSums.lean",
+      "source": "LeanDirac/SpinSums.lean",
+      "input": "c6d3ac533d1f30f32b2fafd339fe9c03209fd724b4fe7d02e9218ef917b6c579",
+      "output": "8aa08435c1db48a938bbc0fd9550fc03d60b4a1149f4cf3b51b2db5cd3fbcce2",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SpinorBasis.lean",
+      "source": "LeanDirac/SpinorBasis.lean",
+      "input": "d45d42e7398bcfed6e17fd228079bd343a1649f284dd4db856f353297f887f25",
+      "output": "937e42aa6e7007915c73a406169641356de9b6692134c2ba3972db65d85e18eb",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SpinorSectorBasis.lean",
+      "source": "LeanDirac/SpinorSectorBasis.lean",
+      "input": "5c368e21a7ef075ecfbafab9703e3fc3ef06878a94c6cdbd677c77252d8b9e09",
+      "output": "f9605da3915a8ec564bbcdc61ef27336d0d4a2a041ad3a172f352fc8649171d5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SubstrateAction.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "b2c1deff2951846365076727905daafc977aaa308641b7564ba567b8607b9f17",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SubstrateActionFreeDirac.lean",
+      "source": "LeanDirac/SubstrateActionFreeDirac.lean",
+      "input": "064a0fa732cc9bf51e5293393380eb3eea22a1b5485ba411f8d63cc68a84d99d",
+      "output": "8e328f31e512486878b17c2372ca50469e5df5531b5810a1463be46da33a40a8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/SubstrateActionVariation.lean",
+      "source": null,
+      "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "f3b7104da0747201426f2eeda2bed2aaa2710c7adae572682cde512429110b60",
+      "role": "import"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/TransportObservables.lean",
+      "source": "LeanDirac/TransportObservables.lean",
+      "input": "fa8fd168ce4a297b53dde592bc8f595684ac5188676fadd8ce4055dc91d973e9",
+      "output": "193c356248c7d8cdfd0b79c3ef2c37ce65756a9d36c3daf06ed4911ea81ecbe5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/TransverseActionCompatibility.lean",
+      "source": "LeanDirac/TransverseActionCompatibility.lean",
+      "input": "92dd37a90e228ab419ad511575500b4e4e36a610d1688a460f856b71a09babd4",
+      "output": "48d833488eb54564feec8f64d1703329f64dab62453401064d63bc060dd47b70",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean",
+      "source": "LeanDirac/UniformVacuumCurrentBridge.lean",
+      "input": "2cf4ead4e17a6832132ec531cbb82195044c018bcd14f2bd076a9234cd0fcdd8",
+      "output": "411b844525615ad96f4d6de112b33518d949439feaee6d9dae0ac0330142f245",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumDiscreteTime.lean",
+      "source": "LeanDirac/UniformVacuumDiscreteTime.lean",
+      "input": "c0fe76382733c887ac3bb2533e0fee2d810070796cea553dad3057c5aff0315d",
+      "output": "8e648a5956419055d23bfb875cd2d0cbc1aad1233a420b5db9e518314c4b5a5c",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean",
+      "source": "LeanDirac/UniformVacuumEulerLagrange.lean",
+      "input": "50c06e02dae5a77d3a58c0eee087f644c1db907af5eada73a0c834e3e2dd75a6",
+      "output": "85207761431d10b725f1e2bad373b0595b627013f64ac6ff5e253d309390d88c",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean",
+      "source": "LeanDirac/UniformVacuumTangent.lean",
+      "input": "c8c1dacf722e6da682e83cfc883d1a3c9f2f8af9dd509b01657500d29f92a37c",
+      "output": "2cd87e3c3c41f9e0b01d38fa8cfb98e64f184340b00f3d1df69239e961dd2a4f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletDispersion.lean",
+      "source": "LeanDirac/UniformVacuumVerletDispersion.lean",
+      "input": "4f000278391f892fbcb3a58307f2f697bf6b11a27104ec4d647973d13087bc11",
+      "output": "9365d4c8338e3decf2f862c8dba0e8b946df9d28fd1d60715367d3afb621404a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletStability.lean",
+      "source": "LeanDirac/UniformVacuumVerletStability.lean",
+      "input": "b31182adc06487f393eddd3c44cdbfe9f22c10d8046038b80085713996b9597e",
+      "output": "9e51b3533e7de9301ff3f6425298c49d47045cfaba4a9ec8e46a41133260d642",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/LatticeDiracDerivation/UniformVacuumVerletTime.lean",
+      "source": "LeanDirac/UniformVacuumVerletTime.lean",
+      "input": "874d440b5fbcdf324fd6380acf96a69e27b6099b7d678485fc54d0b7367b36cf",
+      "output": "72bcf92770eefc99beeef860c86165409ba6a5f1828104e4b561bc4170d731bf",
+      "role": "proof"
+    }
+  ]
+}

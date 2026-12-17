@@ -11,6 +11,8 @@ public import LeanDirac.EnvironmentAudit
 public import LeanDirac.CompleteDiracDerivation
 public import LeanDirac.RealToComplexSpinor
 public import LeanDirac.ComplexStructureSelection
+public import LeanDirac.FiniteFramePairing
+public import LeanDirac.ReviewedIdentities
 
 @[expose] public section
 

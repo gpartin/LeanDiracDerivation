@@ -9,6 +9,8 @@ module
 public import LeanDirac.CompleteDiracDerivation
 public import LeanDirac.RealToComplexSpinor
 public import LeanDirac.ComplexStructureSelection
+public import LeanDirac.FiniteFramePairing
+public import LeanDirac.ReviewedIdentities
 
 @[expose] public section
 
@@ -22,4 +24,3 @@ substrate action and the retained quartic reference action are not globally
 identical; the production theorem proves their exact agreement only on the
 selected uniform-vacuum transverse family used by the free derivation.
 -/
-
