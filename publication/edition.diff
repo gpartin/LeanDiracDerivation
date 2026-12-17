@@ -1,0 +1,2435 @@
+--- a/LeanPool/LatticeDiracDerivation/AntiparticleResidueClosure.lean
++++ b/LeanPool/LatticeDiracDerivation/AntiparticleResidueClosure.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CovariantObservableFramework
++public import LeanPool.LatticeDiracDerivation.CovariantObservableFramework
+--- a/LeanPool/LatticeDiracDerivation/BilinearCliffordClosure.lean
++++ b/LeanPool/LatticeDiracDerivation/BilinearCliffordClosure.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CompleteBilinears
++public import LeanPool.LatticeDiracDerivation.CompleteBilinears
+@@ -45 +51,4 @@
+-/-- Returns the Clifford operator associated with a scalar, pseudoscalar, vector, axial, or tensor channel. -/
++/--
++Returns the Clifford operator associated with a scalar, pseudoscalar, vector, axial,
++or tensor channel.
++-/
+@@ -122,413 +131,119 @@
+-/-- Close one concrete component of the covariant Fierz completeness identity. -/
+-macro "covariantObservableFierzFinish" : tactic =>
+-  `(tactic|
+-    simp [covariantObservableFierzEntry, covariantObservableSpinorChannelNormalization,
+-      covariantObservableTensorPairNormalization, standardCell4Basis, covariantSpinorOperatorEntry,
+-      covariantObservableGammaFive,
+-      covariantObservableGammaLower, covariantObservableAxialUpper,
+-      covariantObservableAxialLower, covariantObservableSigmaLower,
+-      covariantSpinorSigma, covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace,
+-      cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
+-      cubicalStandardAlphaY, cubicalStandardAlphaZ,
+-      Fin.sum_univ_four] <;>
+-    ring_nf <;> norm_num [Complex.I_sq])
+-
+-private theorem covariant_observable_fierz_000 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 0 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_001 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 0 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_002 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 0 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_003 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 0 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_010 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 1 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_011 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 1 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_012 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 1 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_013 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 1 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_020 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 2 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_021 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 2 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_022 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 2 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_023 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 2 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_030 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 3 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_031 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 3 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_032 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 3 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_033 (d : Fin 4) :
+-    covariantObservableFierzEntry 0 3 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_100 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 0 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_101 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 0 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_102 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 0 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_103 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 0 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_110 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 1 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_111 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 1 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_112 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 1 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_113 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 1 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_120 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 2 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_121 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 2 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_122 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 2 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_123 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 2 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_130 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 3 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_131 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 3 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_132 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 3 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_133 (d : Fin 4) :
+-    covariantObservableFierzEntry 1 3 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_200 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 0 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_201 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 0 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_202 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 0 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_203 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 0 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_210 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 1 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_211 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 1 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_212 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 1 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_213 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 1 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_220 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 2 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_221 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 2 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_222 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 2 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_223 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 2 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_230 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 3 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_231 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 3 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_232 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 3 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_233 (d : Fin 4) :
+-    covariantObservableFierzEntry 2 3 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_300 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 0 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_301 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 0 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_302 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 0 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_303 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 0 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_310 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 1 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_311 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 1 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_312 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 1 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_313 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 1 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_320 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 2 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_321 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 2 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_322 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 2 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_323 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 2 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_330 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 3 0 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_331 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 3 1 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_332 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 3 2 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_333 (d : Fin 4) :
+-    covariantObservableFierzEntry 3 3 3 d := by
+-  fin_cases d <;> covariantObservableFierzFinish
+-
+-private theorem covariant_observable_fierz_00 (c d : Fin 4) :
+-    covariantObservableFierzEntry 0 0 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_000 d
+-    | exact covariant_observable_fierz_001 d
+-    | exact covariant_observable_fierz_002 d
+-    | exact covariant_observable_fierz_003 d
+-
+-private theorem covariant_observable_fierz_01 (c d : Fin 4) :
+-    covariantObservableFierzEntry 0 1 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_010 d
+-    | exact covariant_observable_fierz_011 d
+-    | exact covariant_observable_fierz_012 d
+-    | exact covariant_observable_fierz_013 d
+-
+-private theorem covariant_observable_fierz_02 (c d : Fin 4) :
+-    covariantObservableFierzEntry 0 2 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_020 d
+-    | exact covariant_observable_fierz_021 d
+-    | exact covariant_observable_fierz_022 d
+-    | exact covariant_observable_fierz_023 d
+-
+-private theorem covariant_observable_fierz_03 (c d : Fin 4) :
+-    covariantObservableFierzEntry 0 3 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_030 d
+-    | exact covariant_observable_fierz_031 d
+-    | exact covariant_observable_fierz_032 d
+-    | exact covariant_observable_fierz_033 d
+-
+-private theorem covariant_observable_fierz_10 (c d : Fin 4) :
+-    covariantObservableFierzEntry 1 0 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_100 d
+-    | exact covariant_observable_fierz_101 d
+-    | exact covariant_observable_fierz_102 d
+-    | exact covariant_observable_fierz_103 d
+-
+-private theorem covariant_observable_fierz_11 (c d : Fin 4) :
+-    covariantObservableFierzEntry 1 1 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_110 d
+-    | exact covariant_observable_fierz_111 d
+-    | exact covariant_observable_fierz_112 d
+-    | exact covariant_observable_fierz_113 d
+-
+-private theorem covariant_observable_fierz_12 (c d : Fin 4) :
+-    covariantObservableFierzEntry 1 2 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_120 d
+-    | exact covariant_observable_fierz_121 d
+-    | exact covariant_observable_fierz_122 d
+-    | exact covariant_observable_fierz_123 d
+-
+-private theorem covariant_observable_fierz_13 (c d : Fin 4) :
+-    covariantObservableFierzEntry 1 3 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_130 d
+-    | exact covariant_observable_fierz_131 d
+-    | exact covariant_observable_fierz_132 d
+-    | exact covariant_observable_fierz_133 d
+-
+-private theorem covariant_observable_fierz_20 (c d : Fin 4) :
+-    covariantObservableFierzEntry 2 0 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_200 d
+-    | exact covariant_observable_fierz_201 d
+-    | exact covariant_observable_fierz_202 d
+-    | exact covariant_observable_fierz_203 d
+-
+-private theorem covariant_observable_fierz_21 (c d : Fin 4) :
+-    covariantObservableFierzEntry 2 1 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_210 d
+-    | exact covariant_observable_fierz_211 d
+-    | exact covariant_observable_fierz_212 d
+-    | exact covariant_observable_fierz_213 d
+-
+-private theorem covariant_observable_fierz_22 (c d : Fin 4) :
+-    covariantObservableFierzEntry 2 2 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_220 d
+-    | exact covariant_observable_fierz_221 d
+-    | exact covariant_observable_fierz_222 d
+-    | exact covariant_observable_fierz_223 d
+-
+-private theorem covariant_observable_fierz_23 (c d : Fin 4) :
+-    covariantObservableFierzEntry 2 3 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_230 d
+-    | exact covariant_observable_fierz_231 d
+-    | exact covariant_observable_fierz_232 d
+-    | exact covariant_observable_fierz_233 d
+-
+-private theorem covariant_observable_fierz_30 (c d : Fin 4) :
+-    covariantObservableFierzEntry 3 0 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_300 d
+-    | exact covariant_observable_fierz_301 d
+-    | exact covariant_observable_fierz_302 d
+-    | exact covariant_observable_fierz_303 d
+-
+-private theorem covariant_observable_fierz_31 (c d : Fin 4) :
+-    covariantObservableFierzEntry 3 1 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_310 d
+-    | exact covariant_observable_fierz_311 d
+-    | exact covariant_observable_fierz_312 d
+-    | exact covariant_observable_fierz_313 d
+-
+-private theorem covariant_observable_fierz_32 (c d : Fin 4) :
+-    covariantObservableFierzEntry 3 2 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_320 d
+-    | exact covariant_observable_fierz_321 d
+-    | exact covariant_observable_fierz_322 d
+-    | exact covariant_observable_fierz_323 d
+-
+-private theorem covariant_observable_fierz_33 (c d : Fin 4) :
+-    covariantObservableFierzEntry 3 3 c d := by
+-  fin_cases c
+-  all_goals first
+-    | exact covariant_observable_fierz_330 d
+-    | exact covariant_observable_fierz_331 d
+-    | exact covariant_observable_fierz_332 d
+-    | exact covariant_observable_fierz_333 d
++private def gammaColumn (mu : Fin 4) : Fin 4 → Fin 4 :=
++  match mu with
++  | 0 => ![0, 1, 2, 3]
++  | 1 => ![3, 2, 1, 0]
++  | 2 => ![3, 2, 1, 0]
++  | _ => ![2, 3, 0, 1]
++
++private def gammaCoefficient (mu : Fin 4) : Fin 4 → ℂ :=
++  match mu with
++  | 0 => ![1, 1, -1, -1]
++  | 1 => ![1, 1, -1, -1]
++  | 2 => ![-Complex.I, Complex.I, Complex.I, -Complex.I]
++  | _ => ![1, -1, -1, 1]
++
++private def gammaFiveColumn : Fin 4 → Fin 4 := ![2, 3, 0, 1]
++
++private def gammaSignature (mu : Fin 4) : ℂ := if mu = 0 then 1 else -1
++
++-- Evaluate the inherited monomial operators once, with arbitrary spinor
++-- entries. The entry lemmas below reuse these identities for every basis state.
++private theorem gamma_apply (mu row : Fin 4) (z : CubicalCell4) :
++    covariantSpinorGamma mu z row = gammaCoefficient mu row * z (gammaColumn mu row) := by
++  fin_cases mu <;> fin_cases row <;>
++    simp [covariantSpinorGamma, cubicalGammaTime, cubicalGammaSpace, cubicalAlpha,
++      cubicalStandardBeta, cubicalStandardAlphaX, cubicalStandardAlphaY,
++      cubicalStandardAlphaZ, gammaColumn, gammaCoefficient]
++
++private theorem gamma_five_apply (row : Fin 4) (z : CubicalCell4) :
++    covariantObservableGammaFive z row = z (gammaFiveColumn row) := by
++  fin_cases row <;>
++    simp [covariantObservableGammaFive, gamma_apply, gammaColumn, gammaCoefficient,
++      gammaFiveColumn, ← mul_assoc]
++
++private theorem gamma_entry (mu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantSpinorGamma mu) a b =
++      gammaCoefficient mu a * standardCell4Basis b (gammaColumn mu a) :=
++  gamma_apply mu a (standardCell4Basis b)
++
++private theorem gamma_five_entry (a b : Fin 4) :
++    covariantSpinorOperatorEntry covariantObservableGammaFive a b =
++      standardCell4Basis b (gammaFiveColumn a) :=
++  gamma_five_apply a (standardCell4Basis b)
++
++private theorem gamma_lower_entry (mu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantObservableGammaLower mu) a b =
++      gammaSignature mu * covariantSpinorOperatorEntry (covariantSpinorGamma mu) a b := by
++  by_cases timeIndex : mu = 0 <;>
++    simp [covariantSpinorOperatorEntry, covariantObservableGammaLower, gammaSignature, timeIndex]
++
++private theorem axial_upper_entry (mu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantObservableAxialUpper mu) a b =
++      gammaCoefficient mu a * standardCell4Basis b (gammaFiveColumn (gammaColumn mu a)) := by
++  simp only [covariantSpinorOperatorEntry, covariantObservableAxialUpper,
++    gamma_apply, gamma_five_apply]
++
++private theorem axial_lower_entry (mu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantObservableAxialLower mu) a b =
++      gammaSignature mu * covariantSpinorOperatorEntry (covariantObservableAxialUpper mu) a b := by
++  by_cases timeIndex : mu = 0 <;>
++    simp [covariantSpinorOperatorEntry, covariantObservableAxialLower,
++      covariantObservableAxialUpper, covariantObservableGammaLower, gammaSignature, timeIndex]
++
++private theorem sigma_entry (mu nu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b =
++      (Complex.I / 2) *
++        (gammaCoefficient mu a * gammaCoefficient nu (gammaColumn mu a) *
++            standardCell4Basis b (gammaColumn nu (gammaColumn mu a)) -
++          gammaCoefficient nu a * gammaCoefficient mu (gammaColumn nu a) *
++            standardCell4Basis b (gammaColumn mu (gammaColumn nu a))) := by
++  simp only [covariantSpinorOperatorEntry, covariantSpinorSigma, gamma_apply, mul_assoc]
++
++private theorem sigma_lower_entry (mu nu a b : Fin 4) :
++    covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) a b =
++      gammaSignature mu * gammaSignature nu *
++        covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b := by
++  by_cases muTime : mu = 0 <;> by_cases nuTime : nu = 0 <;>
++    simp [covariantSpinorOperatorEntry, covariantObservableSigmaLower,
++      gammaSignature, muTime, nuTime]
++
++-- The diagonal tensor entries vanish, and reversing both factors preserves
++-- their product. The pair normalization then leaves one term per pair.
++private theorem tensor_sum_of_pairs (f : Fin 4 → Fin 4 → ℂ)
++    (diagonal : ∀ mu, f mu mu = 0) (symmetric : ∀ mu nu, f nu mu = f mu nu) :
++    covariantObservableTensorPairNormalization * (∑ mu, ∑ nu, f mu nu) =
++      f 0 1 + f 0 2 + f 0 3 + f 1 2 + f 1 3 + f 2 3 := by
++  simp only [covariant_observable_tensor_pair_normalization_eq_half, Fin.sum_univ_four, diagonal]
++  rw [symmetric 0 1, symmetric 0 2, symmetric 0 3,
++    symmetric 1 2, symmetric 1 3, symmetric 2 3]
++  ring
++
++-- Each Clifford operator is monomial on the coordinate basis. With the
++-- two output rows fixed, its scalar coefficient and input column are
++-- determined. Grouping the resulting products proves all input columns
++-- at once.
++private theorem fierz_of_rows (a b c d : Fin 4) : covariantObservableFierzEntry a b c d := by
++  have diagonal (mu : Fin 4) :
++      covariantSpinorOperatorEntry (covariantSpinorSigma mu mu) a b *
++        covariantSpinorOperatorEntry (covariantObservableSigmaLower mu mu) c d = 0 := by
++    simp [covariantSpinorOperatorEntry, covariant_observable_sigma_diagonal_zero]
++  have antisymmetric (mu nu row column : Fin 4) :
++      covariantSpinorOperatorEntry (covariantSpinorSigma nu mu) row column =
++        -covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) row column :=
++    congrFun (covariant_observable_sigma_antisymmetric mu nu (standardCell4Basis column)) row
++  have symmetric (mu nu : Fin 4) :
++      covariantSpinorOperatorEntry (covariantSpinorSigma nu mu) a b *
++          covariantSpinorOperatorEntry (covariantObservableSigmaLower nu mu) c d =
++        covariantSpinorOperatorEntry (covariantSpinorSigma mu nu) a b *
++          covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d := by
++    rw [sigma_lower_entry nu mu, sigma_lower_entry mu nu,
++      antisymmetric mu nu a b, antisymmetric mu nu c d]
++    ring
++  unfold covariantObservableFierzEntry
++  rw [tensor_sum_of_pairs _ diagonal symmetric]
++  fin_cases a <;> fin_cases c <;>
++    simp only [covariant_observable_spinor_channel_normalization_eq_quarter, Fin.sum_univ_four,
++      gamma_lower_entry, axial_lower_entry, sigma_lower_entry, gamma_entry, gamma_five_entry,
++      axial_upper_entry, sigma_entry] <;>
++    norm_num [gammaColumn, gammaCoefficient, gammaFiveColumn, gammaSignature] <;>
++    ring_nf <;> norm_num [Complex.I_sq] <;> ring
+@@ -554,12 +269,6 @@
+-              covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d) := by
+-  change covariantObservableFierzEntry a b c d
+-  fin_cases a <;> fin_cases b
+-  all_goals first
+-    | exact covariant_observable_fierz_00 c d | exact covariant_observable_fierz_01 c d
+-    | exact covariant_observable_fierz_02 c d | exact covariant_observable_fierz_03 c d
+-    | exact covariant_observable_fierz_10 c d | exact covariant_observable_fierz_11 c d
+-    | exact covariant_observable_fierz_12 c d | exact covariant_observable_fierz_13 c d
+-    | exact covariant_observable_fierz_20 c d | exact covariant_observable_fierz_21 c d
+-    | exact covariant_observable_fierz_22 c d | exact covariant_observable_fierz_23 c d
+-    | exact covariant_observable_fierz_30 c d | exact covariant_observable_fierz_31 c d
+-    | exact covariant_observable_fierz_32 c d | exact covariant_observable_fierz_33 c d
++              covariantSpinorOperatorEntry (covariantObservableSigmaLower mu nu) c d) :=
++  fierz_of_rows a b c d
++
++/-- Close a Fierz matrix-entry goal using the public completeness theorem. -/
++macro "covariantObservableFierzFinish" : tactic =>
++  `(tactic| exact covariant_observable_fierz_completeness _ _ _ _)
+--- a/LeanPool/LatticeDiracDerivation/BilinearObservables.lean
++++ b/LeanPool/LatticeDiracDerivation/BilinearObservables.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.SpinSums
+-public import LeanDirac.PositiveFrequencyCurrentBridge
++public import LeanPool.LatticeDiracDerivation.SpinSums
++public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
+--- a/LeanPool/LatticeDiracDerivation/BrillouinZoneAudit.lean
++++ b/LeanPool/LatticeDiracDerivation/BrillouinZoneAudit.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.GlobalSpectrum
++public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
+--- a/LeanPool/LatticeDiracDerivation/C19Fourier.lean
++++ b/LeanPool/LatticeDiracDerivation/C19Fourier.lean
+@@ -0,0 +1,18 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
++module  -- shake: keep-all
++
++public import LeanPool.LatticeDiracDerivation.NativeAction
++public import LeanPool.C19Core.C19Fourier
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/LatticeDiracDerivation/C19Geometry.lean
++++ b/LeanPool/LatticeDiracDerivation/C19Geometry.lean
+@@ -0,0 +1,17 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
++module  -- shake: keep-all
++
++public import LeanPool.C19Core.C19Geometry
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/LatticeDiracDerivation/CanonicalSpectralExactChain.lean
++++ b/LeanPool/LatticeDiracDerivation/CanonicalSpectralExactChain.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,5 +15,5 @@
+-public import LeanDirac.CanonicalSpectralReadout
+-public import LeanDirac.FinitePeriodicSector
+-public import LeanDirac.UniformVacuumDiscreteTime
+-public import LeanDirac.UniformVacuumVerletTime
+-public import LeanDirac.PositionSpaceFreeDirac
++public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
++public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
++public import LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac
+@@ -28 +34 @@
+-variable {Mode : Type}
++variable {Mode : Type*}
+--- a/LeanPool/LatticeDiracDerivation/CanonicalSpectralReadout.lean
++++ b/LeanPool/LatticeDiracDerivation/CanonicalSpectralReadout.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.PositiveFrequencyCurrentBridge
++public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
+--- a/LeanPool/LatticeDiracDerivation/CenteredStepTransport.lean
++++ b/LeanPool/LatticeDiracDerivation/CenteredStepTransport.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,3 +15,3 @@
+-public import LeanDirac.TransportObservables
+-public import LeanDirac.UniformVacuumVerletDispersion
+-public import LeanDirac.UniformVacuumVerletStability
++public import LeanPool.LatticeDiracDerivation.TransportObservables
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability
+--- a/LeanPool/LatticeDiracDerivation/CompleteBilinears.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteBilinears.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.GeneratedLorentzTransformations
+-public import LeanDirac.NonforwardGordon
++public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
++public import LeanPool.LatticeDiracDerivation.NonforwardGordon
+--- a/LeanPool/LatticeDiracDerivation/CompleteCovariantFreeSpinor.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteCovariantFreeSpinor.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,5 +15,5 @@
+-public import LeanDirac.SpinorSectorBasis
+-public import LeanDirac.CovariantSpinSums
+-public import LeanDirac.MomentumHelicity
+-public import LeanDirac.NonforwardGordon
+-public import LeanDirac.PropagatorResidues
++public import LeanPool.LatticeDiracDerivation.SpinorSectorBasis
++public import LeanPool.LatticeDiracDerivation.CovariantSpinSums
++public import LeanPool.LatticeDiracDerivation.MomentumHelicity
++public import LeanPool.LatticeDiracDerivation.NonforwardGordon
++public import LeanPool.LatticeDiracDerivation.PropagatorResidues
+@@ -28 +34,4 @@
+-/-- Certificate combining the covariant free-spinor equation, spin sums, residues, and antiparticle branch. -/
++/--
++Certificate combining the covariant free-spinor equation, spin sums, residues, and
++antiparticle branch.
++-/
+--- a/LeanPool/LatticeDiracDerivation/CompleteCovariantObservables.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteCovariantObservables.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,7 +15,7 @@
+-public import LeanDirac.CovariantObservableFramework
+-public import LeanDirac.AntiparticleResidueClosure
+-public import LeanDirac.GeneratedLorentzTransformations
+-public import LeanDirac.CovariantSolutionTransport
+-public import LeanDirac.CompleteBilinears
+-public import LeanDirac.BilinearCliffordClosure
+-public import LeanDirac.MovingSpinInvariant
++public import LeanPool.LatticeDiracDerivation.CovariantObservableFramework
++public import LeanPool.LatticeDiracDerivation.AntiparticleResidueClosure
++public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
++public import LeanPool.LatticeDiracDerivation.CovariantSolutionTransport
++public import LeanPool.LatticeDiracDerivation.CompleteBilinears
++public import LeanPool.LatticeDiracDerivation.BilinearCliffordClosure
++public import LeanPool.LatticeDiracDerivation.MovingSpinInvariant
+@@ -30 +36,4 @@
+-/-- Certificate combining finite Lorentz transport, covariant bilinears, and moving-spin invariants. -/
++/--
++Certificate combining finite Lorentz transport, covariant bilinears, and moving-spin
++invariants.
++-/
+--- a/LeanPool/LatticeDiracDerivation/CompleteDiracDerivation.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteDiracDerivation.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,3 +15,3 @@
+-public import LeanDirac.SubstrateActionFreeDirac
+-public import LeanDirac.CompleteCovariantObservables
+-public import LeanDirac.NormalizationClassification
++public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
++public import LeanPool.LatticeDiracDerivation.CompleteCovariantObservables
++public import LeanPool.LatticeDiracDerivation.NormalizationClassification
+--- a/LeanPool/LatticeDiracDerivation/CompleteFreeDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteFreeDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,13 +15,13 @@
+-public import LeanDirac.UniformVacuumDiscreteTime
+-public import LeanDirac.UniformVacuumVerletDispersion
+-public import LeanDirac.PositiveFrequencyCurrentBridge
+-public import LeanDirac.CanonicalSpectralReadout
+-public import LeanDirac.CanonicalSpectralExactChain
+-public import LeanDirac.PositiveFrequencyPacketBridge
+-public import LeanDirac.ReadoutCharacterization
+-public import LeanDirac.FlavorClassification
+-public import LeanDirac.FinitePeriodicFourierBasis
+-public import LeanDirac.FinitePeriodicSector
+-public import LeanDirac.NativeCubicalCompression
+-public import LeanDirac.PositionSpaceFreeDirac
+-public import LeanDirac.CovariantFreeDirac
++public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
++public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
++public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
++public import LeanPool.LatticeDiracDerivation.CanonicalSpectralExactChain
++public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge
++public import LeanPool.LatticeDiracDerivation.ReadoutCharacterization
++public import LeanPool.LatticeDiracDerivation.FlavorClassification
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
++public import LeanPool.LatticeDiracDerivation.NativeCubicalCompression
++public import LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac
++public import LeanPool.LatticeDiracDerivation.CovariantFreeDirac
+@@ -36 +42 @@
+-variable {Mode : Type}
++variable {Mode : Type*}
+--- a/LeanPool/LatticeDiracDerivation/CompleteFreeFermion.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteFreeFermion.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.DiscreteSymmetries
+-public import LeanDirac.PacketBenchmarks
++public import LeanPool.LatticeDiracDerivation.DiscreteSymmetries
++public import LeanPool.LatticeDiracDerivation.PacketBenchmarks
+@@ -26 +32,4 @@
+-/-- Certificate combining the finite-lattice spectrum, artifact bounds, symmetries, and transport readouts. -/
++/--
++Certificate combining the finite-lattice spectrum, artifact bounds, symmetries, and
++transport readouts.
++-/
+--- a/LeanPool/LatticeDiracDerivation/CompleteFreeSpinor.lean
++++ b/LeanPool/LatticeDiracDerivation/CompleteFreeSpinor.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.ScopeAudit
++public import LeanPool.LatticeDiracDerivation.ScopeAudit
+@@ -20 +26,4 @@
+-/-- Certificate combining the projected free spinors, spin sums, helicity, and forward Gordon identity. -/
++/--
++Certificate combining the projected free spinors, spin sums, helicity, and forward
++Gordon identity.
++-/
+--- a/LeanPool/LatticeDiracDerivation/ComplexStructureSelection.lean
++++ b/LeanPool/LatticeDiracDerivation/ComplexStructureSelection.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.OrientationCovariance
++public import LeanPool.LatticeDiracDerivation.OrientationCovariance
+@@ -22,0 +29 @@
++/-- Quaternion coordinates of the signed yz flip K. -/
+@@ -24,0 +32 @@
++/-- Quaternion coordinates of the signed xy flip A. -/
+--- a/LeanPool/LatticeDiracDerivation/ComplexStructureSphere.lean
++++ b/LeanPool/LatticeDiracDerivation/ComplexStructureSphere.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.QuaternionMultiplication
++public import LeanPool.LatticeDiracDerivation.QuaternionMultiplication
+@@ -34,0 +41 @@
++/-- Purely imaginary quaternions whose three imaginary coefficients have unit length. -/
+--- a/LeanPool/LatticeDiracDerivation/ContinuumOperatorConvergence.lean
++++ b/LeanPool/LatticeDiracDerivation/ContinuumOperatorConvergence.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,3 +15,3 @@
+-public import LeanDirac.NonrelativisticLimit
+-public import LeanDirac.UniformVacuumDiscreteTime
+-public import LeanDirac.UniformVacuumVerletTime
++public import LeanPool.LatticeDiracDerivation.NonrelativisticLimit
++public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
+@@ -23 +29,4 @@
+-/-- Certificate for componentwise convergence of the rescaled C19 operator to its continuum Dirac operator. -/
++/--
++Certificate for componentwise convergence of the rescaled C19 operator to its
++continuum Dirac operator.
++-/
+--- a/LeanPool/LatticeDiracDerivation/CopyClassification.lean
++++ b/LeanPool/LatticeDiracDerivation/CopyClassification.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,3 +15,3 @@
+-public import LeanDirac.SpectralProjectors
+-public import LeanDirac.BrillouinZoneAudit
+-public import LeanDirac.FlavorClassification
++public import LeanPool.LatticeDiracDerivation.SpectralProjectors
++public import LeanPool.LatticeDiracDerivation.BrillouinZoneAudit
++public import LeanPool.LatticeDiracDerivation.FlavorClassification
+--- a/LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/CovariantFreeDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumCurrentBridge
++public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
+--- a/LeanPool/LatticeDiracDerivation/CovariantObservableFramework.lean
++++ b/LeanPool/LatticeDiracDerivation/CovariantObservableFramework.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CompleteCovariantFreeSpinor
++public import LeanPool.LatticeDiracDerivation.CompleteCovariantFreeSpinor
+@@ -24 +30,4 @@
+-/-- Certificate collecting the covariant spinor and finite Lorentz foundations used by the observable chain. -/
++/--
++Certificate collecting the covariant spinor and finite Lorentz foundations used by
++the observable chain.
++-/
+--- a/LeanPool/LatticeDiracDerivation/CovariantSolutionTransport.lean
++++ b/LeanPool/LatticeDiracDerivation/CovariantSolutionTransport.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.GeneratedLorentzTransformations
++public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
+--- a/LeanPool/LatticeDiracDerivation/CovariantSpinSums.lean
++++ b/LeanPool/LatticeDiracDerivation/CovariantSpinSums.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.SpinorSectorBasis
++public import LeanPool.LatticeDiracDerivation.SpinorSectorBasis
+--- a/LeanPool/LatticeDiracDerivation/CovariantSpinors.lean
++++ b/LeanPool/LatticeDiracDerivation/CovariantSpinors.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,3 +15,3 @@
+-public import LeanDirac.CompleteFreeSpinor
+-public import LeanDirac.CanonicalSpectralReadout
+-public import LeanDirac.CovariantFreeDirac
++public import LeanPool.LatticeDiracDerivation.CompleteFreeSpinor
++public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
++public import LeanPool.LatticeDiracDerivation.CovariantFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/CubicalClifford.lean
++++ b/LeanPool/LatticeDiracDerivation/CubicalClifford.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -395,0 +402,42 @@
++private theorem cubical_beta_at_corner (amplitude : CubicalCell8) (corner : CubicalCorner) :
++    cubicalBeta amplitude corner =
++      (if (cubicalBit0 corner + cubicalBit1 corner + cubicalBit2 corner) % 2 = 0 then 1 else -1) *
++        amplitude corner := by
++  unfold cubicalBeta
++  split <;> simp only [one_mul, neg_mul]
++
++/-- The native square follows from the Clifford and parity relations on the cube. -/
++theorem cubical_native_hamiltonian_square (mass px py pz : ℂ) (amplitude : CubicalCell8) :
++    cubicalNativeHamiltonian mass px py pz
++        (cubicalNativeHamiltonian mass px py pz amplitude) =
++      (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) • amplitude := by
++  funext corner
++  let spatial := cubicalNativeSpatial px py pz
++  let parity : ℂ := if (cubicalBit0 corner + cubicalBit1 corner + cubicalBit2 corner) % 2 = 0
++    then 1 else -1
++  have hBeta (field : CubicalCell8) : cubicalBeta field corner = parity * field corner :=
++    cubical_beta_at_corner field corner
++  have hAxis (axis : Fin 3) : parity * cubicalGamma axis amplitude corner =
++      -cubicalGamma axis (cubicalBeta amplitude) corner :=
++    (hBeta _).symm.trans (congrFun (cubical_beta_anticommutes axis amplitude) corner)
++  have hAnti : parity * spatial amplitude corner = -spatial (cubicalBeta amplitude) corner := by
++    simp only [spatial, cubicalNativeSpatial, cubicalIncidenceLinear]
++    linear_combination pz * hAxis 0 - py * hAxis 1 - px * hAxis 2
++  have hSpatialAdd : spatial (fun j => mass * cubicalBeta amplitude j + spatial amplitude j)
++        corner = mass * spatial (cubicalBeta amplitude) corner +
++          spatial (spatial amplitude) corner := by
++    simp only [spatial, cubicalNativeSpatial, cubicalIncidenceLinear, cubicalGamma]
++    ring
++  have hSpatialSquare : spatial (spatial amplitude) corner =
++      (px ^ 2 + py ^ 2 + pz ^ 2) * amplitude corner := by
++    simpa only [spatial, cubicalNativeSpatial, neg_sq, add_assoc, add_left_comm, add_comm] using
++      congrFun (cubical_incidence_linear_square pz (-py) (-px) amplitude) corner
++  have hBetaSquare : parity * cubicalBeta amplitude corner = amplitude corner :=
++    (hBeta _).symm.trans (congrFun (cubical_beta_square amplitude) corner)
++  change mass * cubicalBeta
++      (fun j => mass * cubicalBeta amplitude j + spatial amplitude j) corner +
++    spatial (fun j => mass * cubicalBeta amplitude j + spatial amplitude j) corner = _
++  rw [hBeta, hSpatialAdd, hSpatialSquare]
++  change _ = (mass ^ 2 + px ^ 2 + py ^ 2 + pz ^ 2) * amplitude corner
++  linear_combination mass ^ 2 * hBetaSquare + mass * hAnti
++
+--- a/LeanPool/LatticeDiracDerivation/CubicalVectorBivectorIsometry.lean
++++ b/LeanPool/LatticeDiracDerivation/CubicalVectorBivectorIsometry.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.NativeAction
++public import LeanPool.LatticeDiracDerivation.NativeAction
+--- a/LeanPool/LatticeDiracDerivation/DiscreteSymmetries.lean
++++ b/LeanPool/LatticeDiracDerivation/DiscreteSymmetries.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.FiniteLorentz
++public import LeanPool.LatticeDiracDerivation.FiniteLorentz
+@@ -134 +140,4 @@
+-/-- Certificate collecting the proved parity, charge-conjugation, time-reversal, and CPT identities. -/
++/--
++Certificate collecting the proved parity, charge-conjugation, time-reversal, and CPT
++identities.
++-/
+--- a/LeanPool/LatticeDiracDerivation/EqualMetricReferenceDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/EqualMetricReferenceDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.CubicalVectorBivectorIsometry
+-public import LeanDirac.CompleteFreeDirac
++public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
++public import LeanPool.LatticeDiracDerivation.CompleteFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/ExteriorArea.lean
++++ b/LeanPool/LatticeDiracDerivation/ExteriorArea.lean
+@@ -0,0 +1,17 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
++module  -- shake: keep-all
++
++public import LeanPool.C19Core.ExteriorArea
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/LatticeDiracDerivation/FieldBridge.lean
++++ b/LeanPool/LatticeDiracDerivation/FieldBridge.lean
+@@ -1,3 +1,16 @@
+-import C19Core.Compatibility.V37
+-import LeanDirac.SubstrateActionFreeDirac
+-import LeanDirac.UniformVacuumCurrentBridge
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19Core.V37Substrate
++public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
++public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
++
++/-! # Free Dirac Sector -/
++
++@[expose] public section
+@@ -8,0 +22 @@
++/-- Copy both triplet fields from the maintained Dirac state into the V3.7 representation. -/
+@@ -9,0 +24 @@
++/-- Copy both field velocities into the V3.7 representation. -/
+@@ -10,0 +26 @@
++/-- Transport the reciprocal neighbor map into the V3.7 lattice structure. -/
+@@ -25,0 +42 @@
++/-- V3.7 action on a periodic Dirac Fourier mode with a specified phase and amplitude. -/
+@@ -35 +52,2 @@
+-      (periodicModeState chi0 t mode s.1) (periodicModeVelocity t mode s.2) (periodicC19Geometry L) := by
++      (periodicModeState chi0 t mode s.1) (periodicModeVelocity t mode s.2) (periodicC19Geometry
++        L) := by
+@@ -56 +74 @@
+-    (radius : ℝ) (hr : 0≤radius) (hk : ∀ j,|k j|≤radius) (small : 2*radius≤1) :
++    (radius : ℝ) (hr : 0 ≤ radius) (hk : ∀ j, |k j| ≤ radius) (small : 2 * radius ≤ 1) :
+@@ -64 +82,2 @@
+-  simp only [periodicNormalizedSubstrateLagrangianTangentQuotient,ite_eq_right ne,mode_action_agrees]
++  simp only [periodicNormalizedSubstrateLagrangianTangentQuotient,ite_eq_right ne,
++    mode_action_agrees]
+@@ -74,2 +93,4 @@
+-      (uniformActionToStandardDirac chi0 (fun _ => 0) (uniformVacuumContinuumGenerator chi0 (fun _ => 0) rest))
+-      (uniformPlaneWaveSpatialDerivative (fun _ => 0) (uniformActionToStandardDirac chi0 (fun _ => 0) rest))=fun _ => 0 := by
++      (uniformActionToStandardDirac chi0 (fun _ => 0) (uniformVacuumContinuumGenerator chi0 (fun
++        _ => 0) rest))
++      (uniformPlaneWaveSpatialDerivative (fun _ => 0) (uniformActionToStandardDirac chi0 (fun
++        _ => 0) rest))=fun _ => 0 := by
+@@ -80 +101,2 @@
+-    norm_num [uniformRestPositivePhase,uniformNativePhaseDensity,uniformScalarPhasePair,Fin.sum_univ_two,chi0] at eqn
++    norm_num [uniformRestPositivePhase,uniformNativePhaseDensity,uniformScalarPhasePair,
++      Fin.sum_univ_two,chi0] at eqn
+--- a/LeanPool/LatticeDiracDerivation/FiniteFramePairing.lean
++++ b/LeanPool/LatticeDiracDerivation/FiniteFramePairing.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7,2 +7 @@
+-/- Adapted from the reviewed Lean Pool version at 3bd5a9a3fa55fc75099ac90a48da4cafe8e08151.
+-See publication/NOTICE.md and publication/LICENSE-LeanPool for contributions under Apache 2.0. -/
++-- Upstream source is used under the MIT option in G. D. Partin's dual license.
+--- a/LeanPool/LatticeDiracDerivation/FiniteLorentz.lean
++++ b/LeanPool/LatticeDiracDerivation/FiniteLorentz.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.IrreducibleParticle
++public import LeanPool.LatticeDiracDerivation.IrreducibleParticle
+--- a/LeanPool/LatticeDiracDerivation/FinitePeriodicFourierBasis.lean
++++ b/LeanPool/LatticeDiracDerivation/FinitePeriodicFourierBasis.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.FinitePeriodicTangent
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
+--- a/LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean
++++ b/LeanPool/LatticeDiracDerivation/FinitePeriodicSector.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumDiscreteTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
+--- a/LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean
++++ b/LeanPool/LatticeDiracDerivation/FinitePeriodicTangent.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumEulerLagrange
++public import LeanPool.LatticeDiracDerivation.UniformVacuumEulerLagrange
+--- a/LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/FirstPrinciplesFreeDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.NativeC19CliffordRoot
++public import LeanPool.LatticeDiracDerivation.NativeC19CliffordRoot
+--- a/LeanPool/LatticeDiracDerivation/FlavorClassification.lean
++++ b/LeanPool/LatticeDiracDerivation/FlavorClassification.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CubicalClifford
++public import LeanPool.LatticeDiracDerivation.CubicalClifford
+--- a/LeanPool/LatticeDiracDerivation/FreeFermionFramework.lean
++++ b/LeanPool/LatticeDiracDerivation/FreeFermionFramework.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.LorentzSpin
++public import LeanPool.LatticeDiracDerivation.LorentzSpin
+@@ -23 +29,4 @@
+-/-- Certificate collecting the action-derived free-fermion framework used by the later spectral stages. -/
++/--
++Certificate collecting the action-derived free-fermion framework used by the later
++spectral stages.
++-/
+--- a/LeanPool/LatticeDiracDerivation/FreePropagator.lean
++++ b/LeanPool/LatticeDiracDerivation/FreePropagator.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.GordonIdentity
++public import LeanPool.LatticeDiracDerivation.GordonIdentity
+--- a/LeanPool/LatticeDiracDerivation/FreeSpinorFramework.lean
++++ b/LeanPool/LatticeDiracDerivation/FreeSpinorFramework.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CompleteFreeFermion
++public import LeanPool.LatticeDiracDerivation.CompleteFreeFermion
+@@ -23 +29,4 @@
+-/-- Certificate collecting the four-component free-spinor framework inherited from the cubical derivation. -/
++/--
++Certificate collecting the four-component free-spinor framework inherited from the
++cubical derivation.
++-/
+--- a/LeanPool/LatticeDiracDerivation/GeneratedLorentzTransformations.lean
++++ b/LeanPool/LatticeDiracDerivation/GeneratedLorentzTransformations.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.AntiparticleResidueClosure
+-public import LeanDirac.FiniteLorentz
++public import LeanPool.LatticeDiracDerivation.AntiparticleResidueClosure
++public import LeanPool.LatticeDiracDerivation.FiniteLorentz
+--- a/LeanPool/LatticeDiracDerivation/GlobalSpectrum.lean
++++ b/LeanPool/LatticeDiracDerivation/GlobalSpectrum.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.FreeFermionFramework
++public import LeanPool.LatticeDiracDerivation.FreeFermionFramework
+--- a/LeanPool/LatticeDiracDerivation/GordonIdentity.lean
++++ b/LeanPool/LatticeDiracDerivation/GordonIdentity.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.Helicity
++public import LeanPool.LatticeDiracDerivation.Helicity
+--- a/LeanPool/LatticeDiracDerivation/Helicity.lean
++++ b/LeanPool/LatticeDiracDerivation/Helicity.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.BilinearObservables
++public import LeanPool.LatticeDiracDerivation.BilinearObservables
+--- a/LeanPool/LatticeDiracDerivation/IrreducibleParticle.lean
++++ b/LeanPool/LatticeDiracDerivation/IrreducibleParticle.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CopyClassification
++public import LeanPool.LatticeDiracDerivation.CopyClassification
+@@ -30 +36,4 @@
+-/-- Embeds a two-component rest-spin state into the positive-energy half of a four-component amplitude. -/
++/--
++Embeds a two-component rest-spin state into the positive-energy half of a
++four-component amplitude.
++-/
+--- a/LeanPool/LatticeDiracDerivation/LatticeArtifacts.lean
++++ b/LeanPool/LatticeDiracDerivation/LatticeArtifacts.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.ContinuumOperatorConvergence
+-public import LeanDirac.BrillouinZoneAudit
++public import LeanPool.LatticeDiracDerivation.ContinuumOperatorConvergence
++public import LeanPool.LatticeDiracDerivation.BrillouinZoneAudit
+--- a/LeanPool/LatticeDiracDerivation/LorentzSpin.lean
++++ b/LeanPool/LatticeDiracDerivation/LorentzSpin.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CompleteFreeDirac
++public import LeanPool.LatticeDiracDerivation.CompleteFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/MomentumHelicity.lean
++++ b/LeanPool/LatticeDiracDerivation/MomentumHelicity.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CovariantSpinors
++public import LeanPool.LatticeDiracDerivation.CovariantSpinors
+--- a/LeanPool/LatticeDiracDerivation/MovingSpinInvariant.lean
++++ b/LeanPool/LatticeDiracDerivation/MovingSpinInvariant.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.BilinearCliffordClosure
+-public import LeanDirac.MomentumHelicity
++public import LeanPool.LatticeDiracDerivation.BilinearCliffordClosure
++public import LeanPool.LatticeDiracDerivation.MomentumHelicity
+--- a/LeanPool/LatticeDiracDerivation/NativeAction.lean
++++ b/LeanPool/LatticeDiracDerivation/NativeAction.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.ExteriorArea
+-public import LeanDirac.C19Geometry
++public import LeanPool.LatticeDiracDerivation.ExteriorArea
++public import LeanPool.LatticeDiracDerivation.C19Geometry
+@@ -74 +80,4 @@
+-/-- Hamiltonian companion of the quartic reference C19 action with the derived equal-grade kinetic weight. -/
++/--
++Hamiltonian companion of the quartic reference C19 action with the derived
++equal-grade kinetic weight.
++-/
+@@ -133 +142 @@
+-    a = 1 / 4 ∧ mu = chi0 ^ 2 / 2 := by
++    a = 1/4 ∧ mu = chi0 ^ 2/2 := by
+--- a/LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean
++++ b/LeanPool/LatticeDiracDerivation/NativeC19CliffordRoot.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,2 @@
+-public import LeanDirac.FinitePeriodicTangent
+-public import LeanDirac.CubicalClifford
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
++public import LeanPool.LatticeDiracDerivation.CubicalClifford
+--- a/LeanPool/LatticeDiracDerivation/NativeCubicalCompression.lean
++++ b/LeanPool/LatticeDiracDerivation/NativeCubicalCompression.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.FirstPrinciplesFreeDirac
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/NativeVariation.lean
++++ b/LeanPool/LatticeDiracDerivation/NativeVariation.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,11 @@
+-public import LeanDirac.NativeAction
+-public import C19Core.Differential
++public import LeanPool.LatticeDiracDerivation.NativeAction
++public import LeanPool.C19Core.Differential
++
++/-!
++# Generic first variation of the native two-field action
++
++This module derives the directional derivative of the full native potential.
++It imports only the native action and therefore carries no prepared rays,
++background, spinor, or downstream Dirac dependency.
++-/
++
+--- a/LeanPool/LatticeDiracDerivation/NonforwardGordon.lean
++++ b/LeanPool/LatticeDiracDerivation/NonforwardGordon.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CovariantSpinors
++public import LeanPool.LatticeDiracDerivation.CovariantSpinors
+--- a/LeanPool/LatticeDiracDerivation/NonrelativisticLimit.lean
++++ b/LeanPool/LatticeDiracDerivation/NonrelativisticLimit.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.SpectralProjectors
++public import LeanPool.LatticeDiracDerivation.SpectralProjectors
+--- a/LeanPool/LatticeDiracDerivation/NormalizationClassification.lean
++++ b/LeanPool/LatticeDiracDerivation/NormalizationClassification.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CubicalVectorBivectorIsometry
++public import LeanPool.LatticeDiracDerivation.CubicalVectorBivectorIsometry
+--- a/LeanPool/LatticeDiracDerivation/OrientationCovariance.lean
++++ b/LeanPool/LatticeDiracDerivation/OrientationCovariance.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.QuaternionSpinorEquivalence
+-public import LeanDirac.RealToComplexSpinor
++public import LeanPool.LatticeDiracDerivation.QuaternionSpinorEquivalence
++public import LeanPool.LatticeDiracDerivation.RealToComplexSpinor
+--- a/LeanPool/LatticeDiracDerivation/PacketBenchmarks.lean
++++ b/LeanPool/LatticeDiracDerivation/PacketBenchmarks.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CenteredStepTransport
++public import LeanPool.LatticeDiracDerivation.CenteredStepTransport
+--- a/LeanPool/LatticeDiracDerivation/PositionSpaceFreeDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/PositionSpaceFreeDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,2 @@
+-public import LeanDirac.UniformVacuumCurrentBridge
+-public import LeanDirac.UniformVacuumDiscreteTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
++public import LeanPool.LatticeDiracDerivation.UniformVacuumDiscreteTime
+@@ -26 +32 @@
+-variable {Mode : Type}
++variable {Mode : Type*}
+--- a/LeanPool/LatticeDiracDerivation/PositiveFrequencyCurrentBridge.lean
++++ b/LeanPool/LatticeDiracDerivation/PositiveFrequencyCurrentBridge.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumCurrentBridge
++public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
+@@ -635,38 +640,0 @@
+-theorem c19_linear_axis_moment
+-    (momentum : LatticeMomentum) (axis : Fin 3) :
+-    ∑ direction : C19Neighbor,
+-        c19Weight direction * (c19Coord axis direction : ℝ) *
+-          c19PhaseAngle momentum direction =
+-      12 * momentum axis := by
+-  have hmoment (first second : Fin 3) :
+-      (∑ direction : C19Neighbor,
+-        c19Weight direction * (c19Coord first direction : ℝ) *
+-          (c19Coord second direction : ℝ)) =
+-        (c19SecondMoment first second : ℝ) := by
+-    simp_rw [c19_weight_is_integer_weight]
+-    exact_mod_cast rfl
+-  unfold c19PhaseAngle
+-  simp_rw [Finset.mul_sum]
+-  rw [Finset.sum_comm]
+-  calc
+-    (∑ x : Fin 3, ∑ direction : C19Neighbor,
+-      c19Weight direction * (c19Coord axis direction : ℝ) *
+-        (momentum x * (c19Coord x direction : ℝ))) =
+-        ∑ x : Fin 3, momentum x *
+-          (∑ direction : C19Neighbor,
+-            c19Weight direction * (c19Coord axis direction : ℝ) *
+-              (c19Coord x direction : ℝ)) := by
+-      apply Finset.sum_congr rfl
+-      intro x _
+-      rw [Finset.mul_sum]
+-      apply Finset.sum_congr rfl
+-      intro direction _
+-      ring
+-    _ = ∑ x : Fin 3, momentum x * c19SecondMoment axis x := by
+-      apply Finset.sum_congr rfl
+-      intro x _
+-      rw [hmoment]
+-    _ = 12 * momentum axis := by
+-      simp [c19_second_moment_isotropic]
+-      ring
+-
+--- a/LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketBridge.lean
++++ b/LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketBridge.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,3 @@
+-public import LeanDirac.PositiveFrequencyPacketScope
+-public import LeanDirac.FinitePeriodicFourierBasis
++public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketScope
++public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
++public import LeanPool.LatticeDiracDerivation.FiniteFramePairing
+@@ -35,2 +42 @@
+-    (amplitude : PeriodicCubicMomentum L → ℂ) :
+-    PeriodicCubicSite L → ℂ :=
++    (amplitude : PeriodicCubicMomentum L → ℂ) : PeriodicCubicSite L → ℂ :=
+@@ -40,31 +46,7 @@
+-private theorem wInner_cWeight_fintype_sum_left
+-    [Fintype Mode] [Fintype Site]
+-    (field : Mode → Site → ℂ) (target : Site → ℂ) :
+-    ⟪(fun site => ∑ mode, field mode site), target⟫ₙ_[ℂ] =
+-      ∑ mode, ⟪field mode, target⟫ₙ_[ℂ] := by
+-  classical
+-  rw [show (fun site => ∑ mode, field mode site) =
+-      ∑ mode, field mode by
+-    funext site
+-    simp]
+-  induction (Finset.univ : Finset Mode) using Finset.induction_on with
+-  | empty => simp
+-  | @insert mode modes hmode ih =>
+-      rw [Finset.sum_insert hmode, RCLike.wInner_add_left,
+-        ih, Finset.sum_insert hmode]
+-
+-private theorem wInner_cWeight_fintype_sum_right
+-    [Fintype Mode] [Fintype Site]
+-    (source : Site → ℂ) (field : Mode → Site → ℂ) :
+-    ⟪source, (fun site => ∑ mode, field mode site)⟫ₙ_[ℂ] =
+-      ∑ mode, ⟪source, field mode⟫ₙ_[ℂ] := by
+-  classical
+-  rw [show (fun site => ∑ mode, field mode site) =
+-      ∑ mode, field mode by
+-    funext site
+-    simp]
+-  induction (Finset.univ : Finset Mode) using Finset.induction_on with
+-  | empty => simp
+-  | @insert mode modes hmode ih =>
+-      rw [Finset.sum_insert hmode, RCLike.wInner_add_right,
+-        ih, Finset.sum_insert hmode]
++private theorem periodic_quantized_character_pairing (L : ℕ) [NeZero L]
++    (first second : PeriodicCubicMomentum L) :
++    ⟪(periodicQuantizedAddChar L first : PeriodicCubicSite L → ℂ),
++      (periodicQuantizedAddChar L second : PeriodicCubicSite L → ℂ)⟫ₙ_[ℂ] =
++        if first = second then 1 else 0 := by
++  rw [AddChar.wInner_cWeight_eq_boole]
++  simp only [(periodic_quantized_add_char_injective L).eq_iff]
+@@ -77,15 +59,3 @@
+-        if first = second then star a * b else 0 := by
+-  have hinj := periodic_quantized_add_char_injective L
+-  have hchar : periodicQuantizedAddChar L first =
+-      periodicQuantizedAddChar L second ↔ first = second := hinj.eq_iff
+-  rw [show (fun site => periodicQuantizedAddChar L first site * a) =
+-      a • (periodicQuantizedAddChar L first : PeriodicCubicSite L → ℂ) by
+-    funext site
+-    simp [mul_comm]]
+-  rw [show (fun site => periodicQuantizedAddChar L second site * b) =
+-      b • (periodicQuantizedAddChar L second : PeriodicCubicSite L → ℂ) by
+-    funext site
+-    simp [mul_comm]]
+-  rw [RCLike.wInner_smul_left, RCLike.wInner_smul_right,
+-    AddChar.wInner_cWeight_eq_boole]
+-  simp [hchar, smul_eq_mul]
++        if first = second then star a * b else 0 :=
++  finite_frame_scaled_pairing (fun mode site => periodicQuantizedAddChar L mode site)
++    (periodic_quantized_character_pairing L) first second a b
+@@ -98,7 +68,3 @@
+-      ∑ mode, star (first mode) * second mode := by
+-  unfold periodicScalarSynthesis
+-  rw [wInner_cWeight_fintype_sum_left]
+-  apply Finset.sum_congr rfl
+-  intro firstMode _
+-  rw [wInner_cWeight_fintype_sum_right]
+-  simp [periodic_quantized_scaled_character_orthogonal]
++      ∑ mode, star (first mode) * second mode :=
++  finite_frame_synthesis_pairing (fun mode site => periodicQuantizedAddChar L mode site)
++    (periodic_quantized_character_pairing L) first second
+--- a/LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketScope.lean
++++ b/LeanPool/LatticeDiracDerivation/PositiveFrequencyPacketScope.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CanonicalSpectralReadout
++public import LeanPool.LatticeDiracDerivation.CanonicalSpectralReadout
+--- a/LeanPool/LatticeDiracDerivation/ProjectedSpinors.lean
++++ b/LeanPool/LatticeDiracDerivation/ProjectedSpinors.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.SpinorBasis
++public import LeanPool.LatticeDiracDerivation.SpinorBasis
+@@ -25 +31,4 @@
+-/-- Positive-energy spinor obtained by applying the positive spectral projector to a rest-spin seed. -/
++/--
++Positive-energy spinor obtained by applying the positive spectral projector to a
++rest-spin seed.
++-/
+--- a/LeanPool/LatticeDiracDerivation/PropagatorResidues.lean
++++ b/LeanPool/LatticeDiracDerivation/PropagatorResidues.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.CovariantSpinSums
+-public import LeanDirac.FreePropagator
++public import LeanPool.LatticeDiracDerivation.CovariantSpinSums
++public import LeanPool.LatticeDiracDerivation.FreePropagator
+--- a/LeanPool/LatticeDiracDerivation/QuaternionMultiplication.lean
++++ b/LeanPool/LatticeDiracDerivation/QuaternionMultiplication.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.RealCommutantClassification
++public import LeanPool.LatticeDiracDerivation.RealCommutantClassification
+@@ -42,0 +49 @@
++/-- Embed a real scalar as a quaternion with vanishing imaginary part. -/
+@@ -47,0 +55 @@
++/-- Quaternion conjugation reverses all three imaginary coefficients. -/
+@@ -49,0 +58 @@
++/-- Sum of the squares of the four real quaternion coordinates. -/
+--- a/LeanPool/LatticeDiracDerivation/QuaternionSpinorEquivalence.lean
++++ b/LeanPool/LatticeDiracDerivation/QuaternionSpinorEquivalence.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.ComplexStructureSphere
++public import LeanPool.LatticeDiracDerivation.ComplexStructureSphere
+@@ -24,0 +31 @@
++/-- Reconstruct a cube from the even and odd quaternion coefficients. -/
+@@ -38,0 +46 @@
++/-- Bijection between eight real amplitudes and two parity-ordered quaternions. -/
+@@ -61,0 +70 @@
++/-- Sum of squared real amplitudes over the eight corners. -/
+--- a/LeanPool/LatticeDiracDerivation/ReadoutCharacterization.lean
++++ b/LeanPool/LatticeDiracDerivation/ReadoutCharacterization.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.FirstPrinciplesFreeDirac
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/RealCommutantClassification.lean
++++ b/LeanPool/LatticeDiracDerivation/RealCommutantClassification.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.RealCubicalQuaternion
++public import LeanPool.LatticeDiracDerivation.RealCubicalQuaternion
+@@ -20,0 +27 @@
++/-- Unit impulse supported at corner j. -/
+--- a/LeanPool/LatticeDiracDerivation/RealCubicalIncidence.lean
++++ b/LeanPool/LatticeDiracDerivation/RealCubicalIncidence.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit b0d6a294726997d3f56e71902d75380867cc2a66.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.CubicalClifford
++public import LeanPool.LatticeDiracDerivation.CubicalClifford
+--- a/LeanPool/LatticeDiracDerivation/RealCubicalQuaternion.lean
++++ b/LeanPool/LatticeDiracDerivation/RealCubicalQuaternion.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 6d625e07be36489b870455d68f3496227b8eb442.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.RealCubicalIncidence
++public import LeanPool.LatticeDiracDerivation.RealCubicalIncidence
+@@ -20,0 +27 @@
++/-- Real-linear endomorphisms of the eight real corner amplitudes. -/
+@@ -95,0 +103 @@
++  /-- Coefficient of the identity operator. -/
+@@ -96,0 +105 @@
++  /-- Coefficient of the signed xy flip A. -/
+@@ -97,0 +107 @@
++  /-- Coefficient of the signed yz flip K. -/
+@@ -98,0 +109 @@
++  /-- Coefficient of the ordered product AK. -/
+@@ -102,0 +114 @@
++/-- Real-linear action of a quaternion in the ordered basis of signed cube operators. -/
+--- a/LeanPool/LatticeDiracDerivation/RealToComplexSpinor.lean
++++ b/LeanPool/LatticeDiracDerivation/RealToComplexSpinor.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit b0d6a294726997d3f56e71902d75380867cc2a66.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.RealCubicalIncidence
++public import LeanPool.LatticeDiracDerivation.RealCubicalIncidence
+--- a/LeanPool/LatticeDiracDerivation/Robustness.lean
++++ b/LeanPool/LatticeDiracDerivation/Robustness.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,4 +15,4 @@
+-public import LeanDirac.ScaleIdentifiability
+-public import LeanDirac.LatticeArtifacts
+-public import LeanDirac.CopyClassification
+-public import LeanDirac.ReadoutCharacterization
++public import LeanPool.LatticeDiracDerivation.ScaleIdentifiability
++public import LeanPool.LatticeDiracDerivation.LatticeArtifacts
++public import LeanPool.LatticeDiracDerivation.CopyClassification
++public import LeanPool.LatticeDiracDerivation.ReadoutCharacterization
+--- a/LeanPool/LatticeDiracDerivation/ScaleIdentifiability.lean
++++ b/LeanPool/LatticeDiracDerivation/ScaleIdentifiability.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9,2 +15,2 @@
+-public import LeanDirac.NonrelativisticLimit
+-public import LeanDirac.UniformVacuumCurrentBridge
++public import LeanPool.LatticeDiracDerivation.NonrelativisticLimit
++public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
+@@ -21 +27,4 @@
+-/-- Rest-energy readout obtained by multiplying the native mass by a declared positive conversion scale. -/
++/--
++Rest-energy readout obtained by multiplying the native mass by a declared positive
++conversion scale.
++-/
+@@ -91 +100,4 @@
+-/-- Certificate for the native rest gap, two-state degeneracy, and absence of an internally fixed SI scale. -/
++/--
++Certificate for the native rest gap, two-state degeneracy, and absence of an
++internally fixed SI scale.
++-/
+--- a/LeanPool/LatticeDiracDerivation/ScopeAudit.lean
++++ b/LeanPool/LatticeDiracDerivation/ScopeAudit.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.FreePropagator
++public import LeanPool.LatticeDiracDerivation.FreePropagator
+--- a/LeanPool/LatticeDiracDerivation/SpectralProjectors.lean
++++ b/LeanPool/LatticeDiracDerivation/SpectralProjectors.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.GlobalSpectrum
++public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
+--- a/LeanPool/LatticeDiracDerivation/SpinSums.lean
++++ b/LeanPool/LatticeDiracDerivation/SpinSums.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.ProjectedSpinors
++public import LeanPool.LatticeDiracDerivation.ProjectedSpinors
+--- a/LeanPool/LatticeDiracDerivation/SpinorBasis.lean
++++ b/LeanPool/LatticeDiracDerivation/SpinorBasis.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.FreeSpinorFramework
++public import LeanPool.LatticeDiracDerivation.FreeSpinorFramework
+--- a/LeanPool/LatticeDiracDerivation/SpinorSectorBasis.lean
++++ b/LeanPool/LatticeDiracDerivation/SpinorSectorBasis.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.CovariantSpinors
++public import LeanPool.LatticeDiracDerivation.CovariantSpinors
+--- a/LeanPool/LatticeDiracDerivation/SubstrateAction.lean
++++ b/LeanPool/LatticeDiracDerivation/SubstrateAction.lean
+@@ -0,0 +1,18 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
++module  -- shake: keep-all
++
++public import LeanPool.LatticeDiracDerivation.NativeAction
++public import LeanPool.C19Core.SubstrateAction
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/LatticeDiracDerivation/SubstrateActionFreeDirac.lean
++++ b/LeanPool/LatticeDiracDerivation/SubstrateActionFreeDirac.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.TransverseActionCompatibility
++public import LeanPool.LatticeDiracDerivation.TransverseActionCompatibility
+@@ -31 +37,4 @@
+-/-- Second symmetric difference quotient of the normalized periodic substrate Lagrangian along a tangent direction. -/
++/--
++Second symmetric difference quotient of the normalized periodic substrate Lagrangian
++along a tangent direction.
++-/
+@@ -195 +204,4 @@
+-/-- Certificate connecting the normalized substrate-action Hessian to the scoped free Dirac factorization. -/
++/--
++Certificate connecting the normalized substrate-action Hessian to the scoped free
++Dirac factorization.
++-/
+--- a/LeanPool/LatticeDiracDerivation/SubstrateActionVariation.lean
++++ b/LeanPool/LatticeDiracDerivation/SubstrateActionVariation.lean
+@@ -0,0 +1,19 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
++module  -- shake: keep-all
++
++public import LeanPool.LatticeDiracDerivation.SubstrateAction
++public import LeanPool.LatticeDiracDerivation.NativeVariation
++public import LeanPool.C19Core.SubstrateActionVariation
++
++/-! Compatibility import for clients of the original module. -/
+--- a/LeanPool/LatticeDiracDerivation/TransportObservables.lean
++++ b/LeanPool/LatticeDiracDerivation/TransportObservables.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.Robustness
++public import LeanPool.LatticeDiracDerivation.Robustness
+@@ -82 +88,4 @@
+-/-- Certificate for branch group velocities, speed bounds, and their relation to the dispersion law. -/
++/--
++Certificate for branch group velocities, speed bounds, and their relation to the
++dispersion law.
++-/
+--- a/LeanPool/LatticeDiracDerivation/TransverseActionCompatibility.lean
++++ b/LeanPool/LatticeDiracDerivation/TransverseActionCompatibility.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,2 @@
+-public import LeanDirac.SubstrateActionVariation
+-public import LeanDirac.EqualMetricReferenceDirac
++public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation
++public import LeanPool.LatticeDiracDerivation.EqualMetricReferenceDirac
+@@ -182 +188,4 @@
+-/-- Certificate that the current and quartic reference actions agree on the selected transverse tangent family only. -/
++/--
++Certificate that the current and quartic reference actions agree on the selected
++transverse tangent family only.
++-/
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumCurrentBridge.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.FirstPrinciplesFreeDirac
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
+@@ -91,0 +98,23 @@
++
++/-- Every real-energy eigenspinor obeys the current and density relation. -/
++theorem cubical_current_of_real_eigenstate (mass energy px py pz : ℝ)
++    (axis : Fin 3) (z : CubicalCell4)
++    (heigen : cubicalStandardHamiltonian mass px py pz z =
++      fun component => (energy : ℂ) * z component) :
++    energy * cubicalDiracCurrent axis z =
++      c19ContinuumSpeed * (if axis = 0 then px else if axis = 1 then py else pz) *
++        cubicalCell4Density z := by
++  calc
++    energy * cubicalDiracCurrent axis z =
++        cubicalCell4RealPair (cubicalStandardHamiltonian mass px py pz z)
++          (cubicalVelocityOperator axis z) := by
++      rw [heigen]
++      simp [cubicalDiracCurrent, cubicalCell4RealPair, Complex.mul_re, Complex.mul_im,
++        Fin.sum_univ_succ]
++      ring
++    _ = _ := by
++      fin_cases axis <;>
++        simp [cubicalCell4RealPair, cubicalCell4Density, cubicalStandardHamiltonian,
++          cubicalStandardSpatial, cubicalStandardBeta, cubicalVelocityOperator,
++          cubicalStandardAlphaX, cubicalStandardAlphaY, cubicalStandardAlphaZ,
++          Complex.normSq, Complex.mul_re, Complex.mul_im, Fin.sum_univ_succ] <;> ring
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumDiscreteTime.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumDiscreteTime.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.FirstPrinciplesFreeDirac
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumEulerLagrange.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,2 @@
+-public import LeanDirac.UniformVacuumTangent
+-public import LeanDirac.C19Fourier
++public import LeanPool.LatticeDiracDerivation.UniformVacuumTangent
++public import LeanPool.LatticeDiracDerivation.C19Fourier
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumTangent.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9,2 +15,2 @@
+-public import LeanDirac.NativeVariation
+-public import LeanDirac.C19Fourier
++public import LeanPool.LatticeDiracDerivation.NativeVariation
++public import LeanPool.LatticeDiracDerivation.C19Fourier
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumVerletDispersion.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumVerletDispersion.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,0 +7,6 @@
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumVerletStability
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumVerletStability.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumVerletStability.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.UniformVacuumVerletTime
++public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
+--- a/LeanPool/LatticeDiracDerivation/UniformVacuumVerletTime.lean
++++ b/LeanPool/LatticeDiracDerivation/UniformVacuumVerletTime.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +5,6 @@
++-/
++
++/-
++Adapted from gpartin/LeanDiracDerivation at commit 4235b8fa94d3e362d08a57a2dd18d89496fd3a2f.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
+@@ -9 +15 @@
+-public import LeanDirac.FirstPrinciplesFreeDirac
++public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
