@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import re
+import json
+import os
+import sys
 import subprocess
 from pathlib import Path
 
@@ -24,6 +27,8 @@ def check(condition: bool, message: str) -> None:
 
 
 def run(command: list[str], timeout: int = 1800, allow_info: bool = False) -> str:
+    if command[0] == "lake" and os.environ.get("C19_PACKAGES"):
+        command.insert(1, "--packages=" + os.environ["C19_PACKAGES"])
     print("+", " ".join(command), flush=True)
     completed = subprocess.run(
         command,
@@ -147,14 +152,31 @@ def check_source_hygiene() -> None:
 
 
 def check_required_declarations() -> None:
+    # Locate the actual pinned Lake package, including workspace path overrides.
+    paths = run(["lake", "env", sys.executable, "-c",
+                 "import os; print(os.environ['LEAN_PATH'])"])
+    roots = [Path(p).resolve().parents[3] for p in paths.strip().splitlines()[-1].split(os.pathsep)
+             if Path(p).parts[-4:] == (".lake", "build", "lib", "lean")
+             and (Path(p).resolve().parents[3] / "C19Core/Action.lean").is_file()]
+    check(len(roots) == 1, "exactly one C19Core source")
+    core = roots[0]
+    lock = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf8"))
+    pin = next(pkg["rev"] for pkg in lock["packages"] if pkg["name"] == "C19Core")
+    check(run(["git", "-C", str(core), "rev-parse", "HEAD"]).strip() == pin,
+          "C19Core revision matches the manifest")
+    check(not run(["git", "-C", str(core), "status", "--porcelain"]).strip(),
+          "no local C19Core overrides")
+    for local, shared in [("SubstrateAction", "Action"), ("SubstrateActionVariation", "Variation")]:
+        check(f"public import C19Core.{shared}" in (LEAN_DIR / (local + ".lean")).read_text(encoding="utf8"),
+              f"{local} exports shared declarations")
     expectations = {
-        LEAN_DIR / "SubstrateAction.lean": [
+        core / "C19Core/Action.lean": [
             "def substrateLagrangian",
             "def normalizedSubstrateC19Lagrangian",
             "structure SubstrateActionCertificate",
             "theorem substrate_action",
         ],
-        LEAN_DIR / "SubstrateActionVariation.lean": [
+        core / "C19Core/Variation.lean": [
             "def substratePotentialFirstVariation",
             "theorem substrate_potential_hasDerivAt",
             "theorem substrate_action_variation",

@@ -30,7 +30,7 @@ def prod (p q : CubeQuat) : CubeQuat :=
 theorem act_prod (p q : CubeQuat) : (p.prod q).act = p.act * q.act := by
   apply LinearMap.ext
   intro f
-  simp only [Module.End.mul_apply, act_apply, map_add, map_smul, cubeA_anticommutes_K,
+  simp only [mul_apply_eq_comp, act_apply, map_add, map_smul, cubeA_anticommutes_K,
     cubeA_square, realCubeK_square, map_neg, neg_neg, prod]
   funext c
   simp only [Pi.add_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul]

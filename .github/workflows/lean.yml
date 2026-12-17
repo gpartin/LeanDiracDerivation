@@ -25,3 +25,5 @@ jobs:
           build: false
       - name: Verify release
         run: python scripts/verify_release.py
+      - run: lake build FieldBridge
+      - run: lake env lean FieldBridgeAudit.lean

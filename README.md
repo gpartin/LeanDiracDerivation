@@ -1,3 +1,14 @@
+## Shared C19 foundation
+
+This branch targets Lean 4.36.0. Lake pins C19Core for the field types, geometry,
+substrate action, differential, variation and stencil. The public LeanDirac
+imports continue to work. The historical reference potential remains here.
+Run `python scripts/verify_release.py` for the Dirac audit. Separately run
+`lake build FieldBridge` and `lake env lean FieldBridgeAudit.lean` to check the
+full action comparison, mode certificate and zero-current rest result moved
+from [C19FieldSectors](https://github.com/gpartin/C19FieldSectors/blob/04d1a57326b30c368095cc8e95f18757ae48890e/LeanEinstein/Stage2/FreeDiracSector.lean).
+Original license in licenses/C19FieldSectors.txt.
+
 # LeanDiracDerivation
 
 LeanDiracDerivation is a machine-checked Lean 4 proof chain from a declared
