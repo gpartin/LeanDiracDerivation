@@ -156,7 +156,8 @@ def check_required_declarations() -> None:
     paths = run(["lake", "env", sys.executable, "-c",
                  "import os; print(os.environ['LEAN_PATH'])"])
     roots = [Path(p).resolve().parents[3] for p in paths.strip().splitlines()[-1].split(os.pathsep)
-             if (Path(p) / "../../../../C19Core/Action.lean").is_file()]
+             if Path(p).parts[-4:] == (".lake", "build", "lib", "lean")
+             and (Path(p).resolve().parents[3] / "C19Core/Action.lean").is_file()]
     check(len(roots) == 1, "exactly one C19Core source")
     core = roots[0]
     lock = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf8"))
