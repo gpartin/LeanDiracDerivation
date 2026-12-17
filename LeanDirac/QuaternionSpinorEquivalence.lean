@@ -49,7 +49,7 @@ theorem cubePair_action (q : CubeQuat) (f : RealCube) :
   change fromCubePair (cubePair (q.act f)) = fromCubePair _
   rw [fromCubePair_pair]
   conv => lhs; rw [← fromCubePair_pair f]
-  simp only [fromCubePair, CubeQuat.act_prod, Module.End.mul_apply, map_add]
+  simp only [fromCubePair, CubeQuat.act_prod, mul_apply_eq_comp, map_add]
 
 /-- Every cube has a unique expansion in two quaternion coefficients. -/
 theorem cube_two_generators (f : RealCube) :

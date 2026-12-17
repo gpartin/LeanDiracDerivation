@@ -74,7 +74,7 @@ theorem polar (p q : CubeQuat) (hp : p.r = 0) (hq : q.r = 0) :
   intro f
   funext c
   simp only [LinearMap.add_apply, LinearMap.smul_apply, act_apply, prod, hp, hq,
-    Pi.add_apply, Pi.smul_apply, smul_eq_mul, Module.End.one_apply, dot]
+    Pi.add_apply, Pi.smul_apply, smul_eq_mul, one_apply_eq_self, dot]
   ring
 
 theorem perpendicular_iff (p q : CubeQuat) (hp : p.OnSphere) (hq : q.OnSphere) :

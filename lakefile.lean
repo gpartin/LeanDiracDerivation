@@ -3,11 +3,11 @@ open Lake DSL
 
 package «LeanDiracDerivation» where
 
-require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.35.0-rc2"
-
 @[default_target]
 lean_lib LeanDirac
 
 lean_lib LeanDiracAudit
 
+lean_lib FieldBridge
+
+require C19Core from git "https://github.com/gpartin/C19Core.git" @ "42fa2f292425e150ec916830c7422ad3d5ef5d6b"
