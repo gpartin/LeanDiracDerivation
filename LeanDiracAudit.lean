@@ -13,6 +13,7 @@ public import LeanDirac.RealToComplexSpinor
 public import LeanDirac.ComplexStructureSelection
 public import LeanDirac.FiniteFramePairing
 public import LeanDirac.ReviewedIdentities
+public import LeanDirac.SpectralTails
 
 @[expose] public section
 
@@ -49,3 +50,10 @@ public import LeanDirac.ReviewedIdentities
 #print axioms LeanDirac.cube_no_preferred_unit
 #print axioms LeanDirac.cube_axis_choices
 #print axioms LeanDirac.cube_oriented_entry
+
+#check LeanDirac.normalized_positive_frequency_is_energy_eigenstate
+#print axioms LeanDirac.free_phase_gap
+#print axioms LeanDirac.positive_native_generator
+#print axioms LeanDirac.tangent_eigenstate
+#print axioms LeanDirac.oscillation_band
+#print axioms LeanDirac.positive_packet_convergence
