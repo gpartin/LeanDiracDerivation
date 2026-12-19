@@ -11,6 +11,7 @@ public import LeanDirac.RealToComplexSpinor
 public import LeanDirac.ComplexStructureSelection
 public import LeanDirac.FiniteFramePairing
 public import LeanDirac.ReviewedIdentities
+public import LeanDirac.SpectralTails
 
 @[expose] public section
 

@@ -60,3 +60,9 @@ substrate action.
 The phrase "electron" should therefore be reserved for a future state that
 passes the missing nonlinear, interaction, quantization, and calibration
 gates. The present endpoint is the free linearized Dirac result.
+
+## Positive spectral tails
+
+[SpectralTails](../LeanDirac/SpectralTails.lean) compares the continuous-time positive transverse C19 generator at mass 19 with its positive free Dirac counterpart. It checks the native generator and comparison eigenvector and bounds the frequency error by 40 r⁴/38 for components bounded by r ≤ 1/2. The component error adds the initial amplitude difference to the phase budget.
+
+For the series result each fixed mode enters the long-wave regime under refinement. Both sets of readout amplitudes must admit a common summable majorant. The proof derives the component match from fixed two-channel input coefficients. Dominated convergence then controls the whole series for any bounded sequence of observation times and any common spatial phases. The comparison uses corresponding shrinking native momenta. It does not prove convergence for every square-integrable datum at fixed nonzero physical momentum, for the centered time step, or for nonlinear backgrounds.
