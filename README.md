@@ -11,6 +11,8 @@ Original license in licenses/C19FieldSectors.txt.
 
 # LeanDiracDerivation
 
+[Explore the research](https://emergentphysicslab.com/research/dirac-derivation) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
+
 LeanDiracDerivation is a machine-checked Lean 4 proof chain from a declared
 two-field cubic-lattice action to the free linearized Dirac equation and a
 scoped family of free-particle consequences.
