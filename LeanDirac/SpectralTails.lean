@@ -6,6 +6,7 @@ Authors: G. D. Partin
 
 module
 
+public import LeanDirac.C19Fourier
 public import LeanDirac.CanonicalSpectralExactChain
 public import LeanDirac.GlobalSpectrum
 public import Mathlib.Analysis.Normed.Group.Tannery
@@ -18,19 +19,6 @@ positive Dirac frequency differ. A separate initial readout error is retained. -
 namespace LeanDirac
 noncomputable section
 open Filter Topology
-
-def tangentEnergy (k : LatticeMomentum) := Real.sqrt (19^2 + c19QuadraticSymbol k)
-
-theorem tangent_square (k : LatticeMomentum) :
-    tangentEnergy k ^ 2 = 19^2 + c19QuadraticSymbol k := by
-  apply Real.sq_sqrt
-  unfold c19QuadraticSymbol
-  positivity
-
-theorem tangent_lower (k : LatticeMomentum) : 19 ≤ tangentEnergy k := by
-  have hn : 0 ≤ tangentEnergy k := Real.sqrt_nonneg _
-  have hp : 0 ≤ c19QuadraticSymbol k := by unfold c19QuadraticSymbol; positivity
-  nlinarith [tangent_square k]
 
 /-- The oscillation on the lattice side is that of the native transverse generator. -/
 theorem positive_native_generator (k : LatticeMomentum) (q : UniformCell2) :
@@ -55,11 +43,7 @@ theorem tangent_eigenstate (k : LatticeMomentum) (q : UniformCell2) :
     cubicalStandardHamiltonian 19 (uniformContinuumPx k) (uniformContinuumPy k)
       (uniformContinuumPz k) z = fun j => (E:ℂ)*z j := by
   have hp : tangentEnergy k + 19 ≠ 0 := by linarith [tangent_lower k]
-  have hs : tangentEnergy k ^ 2 = 19^2 + (c19ContinuumSpeed*k 0)^2 +
-      (c19ContinuumSpeed*k 1)^2 + (c19ContinuumSpeed*k 2)^2 := by
-    rw [tangent_square,c19QuadraticSymbol,mul_pow,mul_pow,mul_pow,
-      show c19ContinuumSpeed ^ 2 = 12 by unfold c19ContinuumSpeed; norm_num]
-    ring
+  have hs := tangent_square_continuum k
   simpa only [Complex.ofReal_ofNat, uniformContinuumPx, uniformContinuumPy, uniformContinuumPz] using
     normalized_positive_frequency_is_energy_eigenstate _ _ _ _ _ hp hs q
 
