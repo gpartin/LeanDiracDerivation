@@ -54,9 +54,31 @@ existence or stability claim.
 
 These are **necessary profile equations**, not a solved profile. Conditional
 orbit persistence is now proved in the weak centered formulation. Its
-equivalence to stationarity of the two-step discrete action, the two native
-phase charges, finite-excess-energy tail, localized carrier, and motion
-remain open.
+equivalence to stationarity of the two-step discrete action, a finite-excess-
+energy tail, localized carrier, and motion remain open.
+
+## Existing charge results and the remaining scope
+
+The same V3.7 core pin is used in `LeanBellDerivation`. There,
+`LeanBellDerivation/Current.lean` proves the exact local continuity law for
+the full three-component Ψ phase charge with live χ, and
+`LeanBellDerivation/PacketCharge.lean` proves total-charge conservation on
+the infinite lattice for finite-support initial Ψ packets at every finite
+update. These are already native centered-update results. Do not re-prove
+generic Ψ conservation as a new electron-motion step. The localized electron
+candidate may have a noncompact fading tail, so the packet theorem needs a
+summability/vanishing-boundary-flux extension before it applies directly.
+
+`LeanNoetherDerivation` proves separate Ψ/χ global phase symmetry of its
+V40.5 action and a common-phase Noether theorem for differentiable
+Euler--Lagrange trajectories. Its C19Core pin is `08d4e14`, whereas this
+branch and Bell use `256162b`. That continuous-time theorem is not by itself
+an exact centered-update charge theorem for this branch. A general χ charge
+conservation theorem for the V3.7 centered update was not found in those
+repositories. The Bell dependency chain also runs through Pauli back to
+LeanDiracDerivation, so importing Bell into this repo would create a cycle;
+reuse its result through a suitable upstream/core bridge or a separate
+integration proof.
 
 ## Required proof chain
 
@@ -64,8 +86,9 @@ remain open.
    state from the two native centered equations. The one-layer weak balance
    and both virial identities are now proved, as is conditional persistence
    at every layer under unit phase turns. Next, connect the weak balance to
-   the two-step discrete action, then derive and hold both independent native
-   phase charges. No prescribed
+   the two-step discrete action, reuse the existing Ψ phase-charge theorem,
+   derive the χ counterpart if needed, and extend charge conservation to
+   the proposed fading tail. No prescribed
    track, held background, or imported Dirac dynamics may supply a missing
    force.
 2. Prove an admissible nonzero profile exists with finite **excess** energy
@@ -81,6 +104,7 @@ remain open.
    assess the physical-electron claim.
 
 The immediate open mathematical obligation remains item 1: establish the
-discrete-action stationarity link and both native charges. Then solve for
-a nonzero localized profile. The present results do not establish localized
-electron existence, stability, or motion.
+discrete-action stationarity link and adapt the already-proved Ψ charge to
+the candidate tail, with a χ-charge theorem if the profile uses χ phase.
+Then solve for a nonzero localized profile. The present results do not
+establish localized electron existence, stability, or motion.
