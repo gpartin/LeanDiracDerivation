@@ -143,7 +143,7 @@ artifacts. Independent expert physics review remains welcome.
 
 ## Published research paper
 
-- G. D. Partin, *A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action* (2026), V2 preprint: [PDF](paper/Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf) | [Zenodo DOI: 10.5281/zenodo.24444104](https://doi.org/10.5281/zenodo.24444104).
+- G. D. Partin, *A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action* (2026), historical second-release preprint: [PDF](paper/Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf) | [Zenodo DOI: 10.5281/zenodo.24444104](https://doi.org/10.5281/zenodo.24444104).
 - The archived paper predates newer Lean modules; see [paper scope and license](paper/README.md) and cite the actual code revision used as well.
 
 ## License and citation
