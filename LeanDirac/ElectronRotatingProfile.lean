@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanDirac.StaticElectronObstruction
+public import C19Core.MatterCharge
 
 /-!
 # Exact centered profile identity for a turning matter field
@@ -23,6 +24,15 @@ noncomputable section
 namespace ElectronMotionResearch
 
 variable {S E : Type}
+
+/-- The native centered step preserves the matter phase charge already
+derived in C19Core. This finite-site theorem does not assert localization. -/
+theorem native_matter_charge_step [Fintype S] [Fintype E]
+    (h : ℝ) (hh : h ≠ 0) (p s t : LeanDirac.State S)
+    (bond : E → Bond S) (step : t = LeanGauge.advance h bond p s) :
+    ∑ x, LeanGauge.Matter.charge h s t x =
+      ∑ x, LeanGauge.Matter.charge h p s x :=
+  LeanGauge.Matter.total_charge h hh p s t bond step
 
 /-- The native synchronous second difference, without importing an effective
 Dirac equation or a separate V3.7 compatibility state. -/
