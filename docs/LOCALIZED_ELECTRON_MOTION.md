@@ -34,8 +34,15 @@ and the χ spring.
 The complete potential is now proved invariant under independent unit
 global phase turns of Ψ and χ, and its first variation transforms with
 those turns. This establishes a potential-level symmetry needed for repeating
-profiles. It does not solve the nonlinear profile or prove that the centered
-update returns to it.
+profiles. The weak centered balance is covariant too: **if** one complete
+turning Ψ–χ profile solves it, the same orbit solves it at every subsequent
+layer. This is conditional on a base profile; none has been constructed.
+
+Every site's Ψ density is fixed along a global phase orbit, so its native
+matter charge-center numerator is fixed as well. Thus a global turn can
+describe a resting carrier but cannot by itself prove electron transport.
+A moving carrier requires a freely evolving spatially varying phase and/or
+shape deformation. Translation must be a consequence of the equations.
 
 Two exact virial identities follow. For Ψ, the turning inertia balances
 `Σ (|χ|²|Ψ|² + |Ψ|⁴) + 2 U_area`. A nonzero matter profile therefore requires
@@ -45,19 +52,20 @@ the local Ψ–χ coupling, `2 U_area`, and `2 U_chi_spring`. The restoring
 contribution may have either sign, so the χ identity alone gives no
 existence or stability claim.
 
-These are **necessary profile equations**, not a solved profile. A pair of
-unit factors and the weak balance at one time layer have not yet been shown
-to generate a free orbit at every subsequent layer. The two native phase
-charges, finite-excess-energy tail, localized center, and motion remain open.
+These are **necessary profile equations**, not a solved profile. Conditional
+orbit persistence is now proved in the weak centered formulation. Its
+equivalence to stationarity of the two-step discrete action, the two native
+phase charges, finite-excess-energy tail, localized carrier, and motion
+remain open.
 
 ## Required proof chain
 
 1. Derive the exact nonlinear Ψ–χ profile equations for a freely rotating
    state from the two native centered equations. The one-layer weak balance
-   and both virial identities are now proved. Next, connect the weak balance
-   to the two-step discrete action and prove persistence of the two-field
-   orbit at every layer using the established phase covariance, then derive
-   and hold both independent native phase charges. No prescribed
+   and both virial identities are now proved, as is conditional persistence
+   at every layer under unit phase turns. Next, connect the weak balance to
+   the two-step discrete action, then derive and hold both independent native
+   phase charges. No prescribed
    track, held background, or imported Dirac dynamics may supply a missing
    force.
 2. Prove an admissible nonzero profile exists with finite **excess** energy
@@ -72,6 +80,7 @@ charges, finite-excess-energy tail, localized center, and motion remain open.
    and current, retaining finite-spacing and time-step errors. Only then
    assess the physical-electron claim.
 
-The immediate open mathematical obligation remains item 1: extend the
-one-layer balance to a freely repeating orbit and its charges. The present
-results do not establish localized electron existence, stability, or motion.
+The immediate open mathematical obligation remains item 1: establish the
+discrete-action stationarity link and both native charges. Then solve for
+a nonzero localized profile. The present results do not establish localized
+electron existence, stability, or motion.

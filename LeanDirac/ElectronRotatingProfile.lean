@@ -453,4 +453,190 @@ theorem turning_next_variation_covariant [Fintype S] [Fintype E]
   rw [hfun] at hrot
   exact hrot.unique hbase
 
+private theorem phase_pair_invariant (z : ℂ) (hz : Complex.normSq z = 1)
+    (u v : C3) :
+    c3RealPair (fun k => z * u k) (fun k => z * v k) =
+      c3RealPair u v := by
+  unfold c3RealPair
+  apply Finset.sum_congr rfl
+  intro k _
+  simp [Complex.mul_re, Complex.mul_im, Complex.normSq] at hz ⊢
+  linear_combination
+    ((u k).re * (v k).re + (u k).im * (v k).im) * hz
+
+private theorem turning_next_inertia_pair [Fintype S]
+    (v : LeanDirac.Velocity S) (d : LeanDirac.State S)
+    (ap bp ac bc : ℝ) (hu : unitTurningPhases ap bp ac bc) :
+    nativeInertiaPair
+      (⟨fun i k => (⟨ap, bp⟩ : ℂ) * v.psiDot i k,
+        fun i k => (⟨ac, bc⟩ : ℂ) * v.chiDot i k⟩ : LeanDirac.Velocity S)
+      (turningNext d ap bp ac bc) = nativeInertiaPair v d := by
+  rcases hu with ⟨hp, hc⟩
+  have hzp : Complex.normSq (⟨ap, bp⟩ : ℂ) = 1 := by
+    simpa [Complex.normSq, pow_two] using hp
+  have hzc : Complex.normSq (⟨ac, bc⟩ : ℂ) = 1 := by
+    simpa [Complex.normSq, pow_two] using hc
+  unfold nativeInertiaPair
+  simp only [turningNext]
+  simp_rw [phase_pair_invariant _ hzp, phase_pair_invariant _ hzc]
+
+private theorem turning_next_centered (p q r : LeanDirac.State S)
+    (ap bp ac bc h : ℝ) :
+    nativeCentered h (turningNext p ap bp ac bc)
+      (turningNext q ap bp ac bc) (turningNext r ap bp ac bc) =
+      (⟨fun i k => (⟨ap, bp⟩ : ℂ) * (nativeCentered h p q r).psiDot i k,
+        fun i k => (⟨ac, bc⟩ : ℂ) * (nativeCentered h p q r).chiDot i k⟩ :
+        LeanDirac.Velocity S) := by
+  apply congrArg₂ (fun x y => (⟨x, y⟩ : LeanDirac.Velocity S))
+  · funext i k
+    simp [nativeCentered, turningNext]
+    ring
+  · funext i k
+    simp [nativeCentered, turningNext]
+    ring
+
+private theorem phase_inverse_left (a b : ℝ) (hu : a ^ 2 + b ^ 2 = 1) :
+    (⟨a, b⟩ : ℂ) * (⟨a, -b⟩ : ℂ) = 1 := by
+  apply Complex.ext
+  · simp [Complex.mul_re, pow_two] at hu ⊢
+    nlinarith
+  · simp [Complex.mul_im]
+    ring
+
+private theorem turning_next_previous (q : LeanDirac.State S)
+    (ap bp ac bc : ℝ) (hu : unitTurningPhases ap bp ac bc) :
+    turningNext (turningPrevious q ap bp ac bc) ap bp ac bc = q := by
+  rcases hu with ⟨hp, hc⟩
+  have hp' := phase_inverse_left ap bp hp
+  have hc' := phase_inverse_left ac bc hc
+  apply congrArg₂ (fun x y => (⟨x, y⟩ : LeanDirac.State S))
+  · funext i k
+    simp only [turningPrevious]
+    rw [← mul_assoc, hp']
+    simp
+  · funext i k
+    simp only [turningPrevious]
+    rw [← mul_assoc, hc']
+    simp
+
+/-- A native centered solution triple remains a solution when all three
+layers undergo the same independent unit phase turns. Thus the two-field
+weak equations preserve their symmetry without a held field. -/
+theorem centered_balance_phase_covariant [Fintype S] [Fintype E]
+    (p q r : LeanDirac.State S) (bond : E → Bond S)
+    (ap bp ac bc h : ℝ) (hu : unitTurningPhases ap bp ac bc)
+    (hbalance : nativeCenteredBalance h p q r bond) :
+    nativeCenteredBalance h (turningNext p ap bp ac bc)
+      (turningNext q ap bp ac bc) (turningNext r ap bp ac bc) bond := by
+  intro d
+  let d0 := turningPrevious d ap bp ac bc
+  have hd : turningNext d0 ap bp ac bc = d :=
+    turning_next_previous d ap bp ac bc hu
+  have h0 := hbalance d0
+  rw [← hd, turning_next_centered,
+    turning_next_inertia_pair (nativeCentered h p q r) d0 ap bp ac bc hu,
+    turning_next_variation_covariant q d0 bond ap bp ac bc hu]
+  exact h0
+
+/-- Repeated application of the same native two-field unit phase turn. -/
+def turningIter (q : LeanDirac.State S) (ap bp ac bc : ℝ) : ℕ →
+    LeanDirac.State S
+  | 0 => q
+  | n + 1 => turningNext (turningIter q ap bp ac bc n) ap bp ac bc
+
+/-- Once a complete centered solution triple exists, the native phase
+symmetry proves its balance at every subsequent layer. This is conditional
+on the original coupled profile and makes no localization claim. -/
+theorem centered_balance_all_turns [Fintype S] [Fintype E]
+    (p q r : LeanDirac.State S) (bond : E → Bond S)
+    (ap bp ac bc h : ℝ) (hu : unitTurningPhases ap bp ac bc)
+    (hbase : nativeCenteredBalance h p q r bond) :
+    ∀ n : ℕ, nativeCenteredBalance h
+      (turningIter p ap bp ac bc n)
+      (turningIter q ap bp ac bc n)
+      (turningIter r ap bp ac bc n) bond := by
+  intro n
+  induction n with
+  | zero => exact hbase
+  | succ n ih =>
+      exact centered_balance_phase_covariant
+        (turningIter p ap bp ac bc n)
+        (turningIter q ap bp ac bc n)
+        (turningIter r ap bp ac bc n)
+        bond ap bp ac bc h hu ih
+
+private theorem turning_iter_previous_succ (q : LeanDirac.State S)
+    (ap bp ac bc : ℝ) (hu : unitTurningPhases ap bp ac bc) :
+    ∀ n : ℕ, turningIter (turningPrevious q ap bp ac bc)
+      ap bp ac bc (n + 1) = turningIter q ap bp ac bc n := by
+  intro n
+  induction n with
+  | zero =>
+      simpa [turningIter] using turning_next_previous q ap bp ac bc hu
+  | succ n ih =>
+      change turningNext
+        (turningIter (turningPrevious q ap bp ac bc) ap bp ac bc (n + 1))
+        ap bp ac bc = turningNext (turningIter q ap bp ac bc n) ap bp ac bc
+      rw [ih]
+
+private theorem turning_iter_next (q : LeanDirac.State S)
+    (ap bp ac bc : ℝ) :
+    ∀ n : ℕ, turningIter (turningNext q ap bp ac bc)
+      ap bp ac bc n = turningIter q ap bp ac bc (n + 1) := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      change turningNext
+        (turningIter (turningNext q ap bp ac bc) ap bp ac bc n)
+        ap bp ac bc = turningNext
+          (turningIter q ap bp ac bc (n + 1)) ap bp ac bc
+      rw [ih]
+
+/-- The aligned orbit version: if one coupled rotating profile solves the
+full centered weak equations, every three consecutive layers of its free
+phase orbit solve them too. The existence of such a nonzero localized base
+profile remains an independent obligation. -/
+theorem centered_turning_orbit_all_layers [Fintype S] [Fintype E]
+    (q : LeanDirac.State S) (bond : E → Bond S)
+    (ap bp ac bc h : ℝ) (hu : unitTurningPhases ap bp ac bc)
+    (hbase : nativeCenteredBalance h
+      (turningPrevious q ap bp ac bc) q
+      (turningNext q ap bp ac bc) bond) :
+    ∀ n : ℕ, nativeCenteredBalance h
+      (turningIter q ap bp ac bc n)
+      (turningIter q ap bp ac bc (n + 1))
+      (turningIter q ap bp ac bc (n + 2)) bond := by
+  intro n
+  have hn := centered_balance_all_turns
+    (turningPrevious q ap bp ac bc) q (turningNext q ap bp ac bc)
+    bond ap bp ac bc h hu hbase (n + 1)
+  rw [turning_iter_previous_succ q ap bp ac bc hu n,
+    turning_iter_next q ap bp ac bc (n + 1)] at hn
+  exact hn
+
+/-- A global phase orbit, even when it is an exact freely repeating native
+solution, cannot by itself transport matter between sites. -/
+theorem turning_iter_preserves_matter_density (q : LeanDirac.State S)
+    (ap bp ac bc : ℝ) (hu : unitTurningPhases ap bp ac bc) :
+    ∀ (n : ℕ) (i : S),
+      density ((turningIter q ap bp ac bc n).psi i) = density (q.psi i) := by
+  intro n
+  induction n with
+  | zero => intro i; rfl
+  | succ n ih =>
+      intro i
+      have hstep := (turning_next_preserves_both_densities
+        (turningIter q ap bp ac bc n) ap bp ac bc hu i).1
+      exact hstep.trans (ih i)
+
+theorem turning_iter_matter_center_fixed [Fintype S]
+    (q : LeanDirac.State S) (coordinate : S → ℝ)
+    (ap bp ac bc : ℝ) (hu : unitTurningPhases ap bp ac bc) (n : ℕ) :
+    (∑ i, coordinate i * density ((turningIter q ap bp ac bc n).psi i)) =
+      ∑ i, coordinate i * density (q.psi i) := by
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [turning_iter_preserves_matter_density q ap bp ac bc hu n i]
+
 end ElectronMotionResearch
