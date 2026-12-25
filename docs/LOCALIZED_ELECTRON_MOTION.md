@@ -59,26 +59,26 @@ energy tail, localized carrier, and motion remain open.
 
 ## Existing charge results and the remaining scope
 
-The same V3.7 core pin is used in `LeanBellDerivation`. There,
-`LeanBellDerivation/Current.lean` proves the exact local continuity law for
-the full three-component Ψ phase charge with live χ, and
-`LeanBellDerivation/PacketCharge.lean` proves total-charge conservation on
-the infinite lattice for finite-support initial Ψ packets at every finite
-update. These are already native centered-update results. Do not re-prove
-generic Ψ conservation as a new electron-motion step. The localized electron
-candidate may have a noncompact fading tail, so the packet theorem needs a
-summability/vanishing-boundary-flux extension before it applies directly.
+The same V3.7 core pin is used in `LeanGaugeDerivation`. Its
+`LeanGauge/Noether.lean` proves the exact local continuity law and total Ψ
+phase-charge conservation for the full three-component field, live χ, and
+the native centered update on a finite lattice. This is the existing native
+charge proof; do not re-prove it as an electron-motion step. Its total-charge
+theorem assumes a finite site type. A fading tail on the infinite lattice
+still needs a summability and vanishing-boundary-flux extension before that
+total-charge result applies directly to the electron candidate.
 
-`LeanNoetherDerivation` proves separate Ψ/χ global phase symmetry of its
-V40.5 action and a common-phase Noether theorem for differentiable
-Euler--Lagrange trajectories. Its C19Core pin is `08d4e14`, whereas this
-branch and Bell use `256162b`. That continuous-time theorem is not by itself
-an exact centered-update charge theorem for this branch. A general χ charge
-conservation theorem for the V3.7 centered update was not found in those
-repositories. The Bell dependency chain also runs through Pauli back to
-LeanDiracDerivation, so importing Bell into this repo would create a cycle;
-reuse its result through a suitable upstream/core bridge or a separate
-integration proof.
+`LeanNoetherDerivation` proves separate Ψ/χ global phase symmetry and a
+common-phase Noether theorem for differentiable Euler--Lagrange trajectories.
+It also proves a generic finite-site flux balance, which does not by itself
+identify the charge update with the full native centered equations. Its
+C19Core pin `08d4e14` is later than this branch's `256162b`; that revision
+adds background and coarse-graining proofs without changing the action.
+A general χ charge conservation theorem for the V3.7 centered update was
+not found in these repositories. `LeanGaugeDerivation` depends on
+`LeanDiracDerivation`, so importing it into this repo would create a cycle;
+move the established Ψ charge theorem upstream or use a separate integration
+proof, while preserving the existing proof as the source.
 
 ## Required proof chain
 
@@ -86,15 +86,15 @@ integration proof.
    state from the two native centered equations. The one-layer weak balance
    and both virial identities are now proved, as is conditional persistence
    at every layer under unit phase turns. Next, connect the weak balance to
-   the two-step discrete action, reuse the existing Ψ phase-charge theorem,
-   derive the χ counterpart if needed, and extend charge conservation to
-   the proposed fading tail. No prescribed
+   the two-step discrete action. No prescribed
    track, held background, or imported Dirac dynamics may supply a missing
    force.
 2. Prove an admissible nonzero profile exists with finite **excess** energy
    relative to its freely evolving reference, a tail that fades without an
-   artificial cutoff, and a conserved native matter charge. Establish that
-   its spin readout identifies the same pattern throughout its orbit.
+   artificial cutoff, and a conserved native matter charge. Use the existing
+   finite-site Ψ charge theorem and extend it to this actual tail if needed;
+   derive a χ counterpart only if its phase is part of the candidate. Establish
+   that its spin readout identifies the same pattern throughout its orbit.
 3. Prove a freely evolving family with nonzero displacement of its charge
    center while excess energy remains localized. The center must be read
    from the native fields. Translation of an initial profile is a target
@@ -104,7 +104,6 @@ integration proof.
    assess the physical-electron claim.
 
 The immediate open mathematical obligation remains item 1: establish the
-discrete-action stationarity link and adapt the already-proved Ψ charge to
-the candidate tail, with a χ-charge theorem if the profile uses χ phase.
-Then solve for a nonzero localized profile. The present results do not
+discrete-action stationarity link. Then solve for a nonzero localized profile
+and apply the existing native Ψ charge result to that profile. The present results do not
 establish localized electron existence, stability, or motion.
