@@ -18,12 +18,48 @@ be an equilibrium of this action. The theorem includes all χ orientations
 and all finite amplitudes. It does not rule out a phase-rotating or traveling
 state.
 
+## Next result: exact turning-profile balance
+
+`LeanDirac/ElectronRotatingProfile.lean` now derives the native centered
+second difference for a proposed pair of global phase turns. The Ψ and χ
+turns have independent real and imaginary phase components. Unit phase
+factors preserve each field's density at every site. The module writes the
+weak centered balance using the first variation of the **complete V3.7
+potential** and proves its exact two-rate profile form for every Ψ and χ
+direction. The separate equivalence of that weak balance to stationarity of
+the two-step discrete action is not yet in this module.
+The proof retains the sixth-power χ well, all directed exterior-area bonds,
+and the χ spring.
+
+The complete potential is now proved invariant under independent unit
+global phase turns of Ψ and χ, and its first variation transforms with
+those turns. This establishes a potential-level symmetry needed for repeating
+profiles. It does not solve the nonlinear profile or prove that the centered
+update returns to it.
+
+Two exact virial identities follow. For Ψ, the turning inertia balances
+`Σ (|χ|²|Ψ|² + |Ψ|⁴) + 2 U_area`. A nonzero matter profile therefore requires
+a nontrivial matter turn; the static case cannot hide in χ's response. For χ,
+turning inertia balances the signed sixth-power restoring contribution,
+the local Ψ–χ coupling, `2 U_area`, and `2 U_chi_spring`. The restoring
+contribution may have either sign, so the χ identity alone gives no
+existence or stability claim.
+
+These are **necessary profile equations**, not a solved profile. A pair of
+unit factors and the weak balance at one time layer have not yet been shown
+to generate a free orbit at every subsequent layer. The two native phase
+charges, finite-excess-energy tail, localized center, and motion remain open.
+
 ## Required proof chain
 
 1. Derive the exact nonlinear Ψ–χ profile equations for a freely rotating
-   state from the two native centered equations. Keep both independent phase
-   charges and the χ response. No prescribed track, held background, or
-   imported Dirac dynamics may supply a missing force.
+   state from the two native centered equations. The one-layer weak balance
+   and both virial identities are now proved. Next, connect the weak balance
+   to the two-step discrete action and prove persistence of the two-field
+   orbit at every layer using the established phase covariance, then derive
+   and hold both independent native phase charges. No prescribed
+   track, held background, or imported Dirac dynamics may supply a missing
+   force.
 2. Prove an admissible nonzero profile exists with finite **excess** energy
    relative to its freely evolving reference, a tail that fades without an
    artificial cutoff, and a conserved native matter charge. Establish that
@@ -36,6 +72,6 @@ state.
    and current, retaining finite-spacing and time-step errors. Only then
    assess the physical-electron claim.
 
-The immediate open mathematical obligation is item 1. The present result
-closes only the static alternative and must not be presented as a localized
-electron existence, stability, or motion proof.
+The immediate open mathematical obligation remains item 1: extend the
+one-layer balance to a freely repeating orbit and its charges. The present
+results do not establish localized electron existence, stability, or motion.
