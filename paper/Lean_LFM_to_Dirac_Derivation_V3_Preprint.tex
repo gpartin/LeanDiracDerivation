@@ -1,0 +1,204 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=.88in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Lean verified C19 to Dirac derivation}\rhead{G. D. Partin}\cfoot{\thepage}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\ii}{\mathrm i}
+\title{\textbf{A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action}}
+\author{Greg D. Partin\\\small LFM Research, Los Angeles, California, USA\\\small ORCID: \href{https://orcid.org/0009-0004-0327-6528}{0009-0004-0327-6528}}
+\date{December 25, 2026\\[0.3em]\small Revised research preprint, edition 3.0.0\\\small Owner commit \texttt{6a6afda36147dd5a787dc027943e82d88efec9c5}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present the revised machine-checked derivation of the free linearized Dirac equation from a reciprocal two-field cubic C19 lattice action. The earlier edition declared a kinetic weight 1197 and used a quartic reference action. The present production action instead has equal kinetic weights, a sixth-power substrate-density well and a direct substrate spring. Lean proves the relative weight one is uniquely selected under a common inherited Euclidean cubical metric, and proves exact action and first-variation compatibility with the audited equal-metric reference on the selected transverse family, not full nonlinear equivalence. The finite-periodic Hessian yields two identical second-order channels and a lossless four-complex-coordinate cubical Clifford readout. The native rest gap is 19 and the continuum free Dirac generator has an explicit C19 spatial remainder. New results include a real eight-corner representation with a quaternionic commutant and sphere of compatible complex structures, representation-level spin one-half, covariant free observables and a global oriented-root obstruction. For summably dominated positive-frequency data, exact native and tangent spectral components converge together at bounded times under modewise long-wave refinement. These remain conditional free tangent results, not a nonlinear electron, interacting particle, general fixed-physical-scale continuum limit or empirical theory.
+\end{abstract}
+\noindent\textbf{Edition and license.} The November 22, 2026 edition (version 2.0.0; \href{https://doi.org/10.5281/zenodo.24444104}{DOI 10.5281/zenodo.24444104}) remains accessible and its prior rights unchanged. This revised manuscript is also licensed \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}; Lean source licenses are separate.
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}
+The standard Dirac equation is first order and acts on a four-component complex spinor. Here that structure is recovered as a readout of a specified lower-level reciprocal action, with only two native complex three-component fields at each site. The earlier preprint established a chain from its declared action to a free tangent, phase-space readout and cubical Clifford root. This revision retains that method and claim boundary while updating the production action and certified results.
+The route runs from the action, its real-coordinate first variation, the uniform vacuum and simultaneous two-channel Hessian to the lossless first-order readout, Clifford factorization and controlled free Dirac limit. Downstream certificates classify representations, spinors, free observables and spectral convergence. These are mathematical consequences of a specified model, not assertions that the native variables describe nature.
+\section{Native lattice framework and reciprocal action}
+At site $i$ let $\Psi_i,\chi_i\in\C^3$ and set
+\[
+ \rho_{\Psi,i}=\|\Psi_i\|^2,\quad \rho_{\chi,i}=\|\chi_i\|^2,\quad
+ W_i=\chi_i\wedge\Psi_i.
+\]
+There is no independently declared spinor, gamma matrix, maintained background or gauge-link variable. The directed C19 neighbor set $N$ has six face displacements of weight two and twelve edge displacements of weight one. The production constants are
+\[
+ \chi_0=19,\quad\kappa=19,\quad B=\chi_0/\kappa=1.
+\]
+The real action is
+\begin{align}
+ U_{\mathrm{loc}}&=\sum_i\left[
+ \frac{(\rho_{\chi,i}-361)^6}{4\cdot19^8}
+ +\tfrac12\rho_{\chi,i}\rho_{\Psi,i}+\tfrac14\rho_{\Psi,i}^2\right],\\
+ U_{\mathrm{area}}&=\sum_{i,n\in N}
+ \frac{w_n}{2\cdot361}\|W_{i+n}-W_i\|^2,\\
+ U_{\mathrm{spring}}&=\sum_{i,n\in N}
+ \frac{w_n}{2}\|\chi_{i+n}-\chi_i\|^2,\\
+ T&=\tfrac12\sum_i(\|\dot\Psi_i\|^2+\|\dot\chi_i\|^2),\quad
+ L=T-U,\quad U=U_{\mathrm{loc}}+U_{\mathrm{area}}+U_{\mathrm{spring}}.
+\end{align}
+Both directions of every bond are counted. Exterior coordinates $(01,02,12)$ and cross-product order $(12,-02,01)$ have equal norm. The theorem \path{LeanDirac.substrate_action} certifies the constants, action and nonnegative Hamiltonian. \path{LeanDirac.substrate_action_variation} derives directional variations of all potential contributions before linearization. In real-coordinate notation the two reciprocal equations are
+\[
+ \ddot\Psi_i=-\nabla_{\R,\Psi_i}U,\qquad \ddot\chi_i=-\nabla_{\R,\chi_i}U .
+\]
+For $F=(\Psi,\chi)$ the native centered update at time step $d$ is
+\[
+ F_i^{j+1}=2F_i^j-F_i^{j-1}-d^2\nabla_{\R,F_i}U(F^j).
+\]
+Both incident bond endpoints enter this variation; no imposed linearized force is introduced.
+\subsection{Why the kinetic normalization changed}
+The previous edition declared $\kappa=1/63$, $B=1197$ and explicitly did not derive it. The new proof defines a norm-preserving invertible correspondence between cubical vector and bivector coordinates and relative kinetic metric
+\[
+ K_B(v,w)=\|v\|^2+B\|w\|^2.
+\]
+A common cubical rotation preserves this metric for every $B$; rotation alone cannot fix the normalization. Requiring both grades inherit one common Euclidean metric forces the coefficients to agree: testing a nonzero unit bivector gives $B=1$. Together with $B=\chi_0/\kappa$, this implies $\kappa=19$. The declarations \path{cubical_vector_bivector_isometry}, \path{kinetic_metric_classification}, and \path{equal_inherited_metric_forces_B_one} express the precise assumption and consequence. This is conditional metric uniqueness, not an empirical derivation of inertia or a uniqueness theorem for the action. Historical candidates $B=1197,19,1$ have squared radial responses $38/63,38,722$ respectively in the \emph{quartic reference} radial calculation. They do not describe the present sixth-power radial law. The reference radial theorem is retained as a control, not repurposed as a production claim.
+\section{Vacuum, full tangent and finite C19 dispersion}
+The zero-energy uniform representative is $\Psi_i=0$, $\chi_i=19e_3$, both velocities zero. Nonnegative weights and potential make it a global minimum. Take transverse matter perturbations $\Psi_i=\varepsilon(f_i,g_i,0)$, $\chi_i=19e_3$. The exact potential expansion is
+\begin{align}
+ U(\varepsilon)&=\varepsilon^2 Q(f,g)+\frac{\varepsilon^4}{4}\sum_i(|f_i|^2+|g_i|^2)^2,\\
+ Q(f,g)&=\frac{361}{2}\sum_i(|f_i|^2+|g_i|^2)+\frac12\sum_{i,n\in N}w_n
+ (|f_{i+n}-f_i|^2+|g_{i+n}-g_i|^2).
+\end{align}
+The sixth-power well and direct spring vanish on this family. More strongly the checked statement equates the production and audited equal-metric reference action, directional first variation against arbitrary directions on this family, and finite-periodic tangent quotients. The relevant reference Hessian may be reused without equating full nonlinear actions. The linear substrate response to these transverse perturbations is zero, not a maintained substrate condition in nonlinear evolution.
+The theorem \path{periodic_modal_action_hessian} treats both profiles simultaneously. On valid finite-periodic momenta $k$ the exact transport symbol is
+\[
+ K_{19}(k)=\sum_{n\in N}w_n|1-e^{\ii k\cdot n}|^2.
+\]
+The first moment vanishes and $\sum_nw_n n_a n_b=12\delta_{ab}$, so that
+\[
+ K_{19}(k)=12|k|^2+R_{\rm space}(k),\quad |R_{\rm space}(k)|\leq40r^4
+\]
+if $|k_a|\leq r$ for each coordinate and $0\leq r\leq1/2$. Both transverse scalar modes satisfy
+\[
+ \ddot f_k=-E_k^2f_k,\quad\ddot g_k=-E_k^2g_k,\quad
+ E_k^2=361+K_{19}(k).
+\]
+The continuum coordinate speed is $c_{19}=\sqrt{12}$ and positive rest frequency $m=\chi_0=19$. Neither is calibrated to physical units. The direct theorem \path{substrate_action_mode_to_free_dirac} ties the first variation, Hessian, native generator, restricted readout uniqueness, and remainder to the zero continuum covariant residual.
+\section{Lossless phase space and cubical Clifford root}
+The two complex second-order channels have phase $(f_k,g_k,\dot f_k,\dot g_k)\in\C^4$. The proved readout has an inverse for nonzero mass and intertwines the continuum generator with first-order Dirac evolution. The direct certificate also shows uniqueness among candidates reproducing both original position coordinates and intertwining the specified continuum generator with the Dirac Hamiltonian.
+Signed cubical incidence supplies $\beta$ and $\alpha_a$ satisfying
+\[
+ \beta^2=I,\quad\alpha_a^2=I,\quad
+ \{\alpha_a,\alpha_b\}=2\delta_{ab}I,\quad\{\alpha_a,\beta\}=0.
+\]
+The proved basis change yields
+\[
+ H_D=m\beta+c_{19}\sum_a\alpha_a k_a,\quad
+ H_D^2=(m^2+12|k|^2)I.
+\]
+This acts on the continuum tangent readout rather than exactly factoring the global finite-lattice linear spatial symbol. Define $\gamma^0=\beta$, $\gamma^a=\beta\alpha_a$ with Minkowski Clifford metric $\operatorname{diag}(1,-1,-1,-1)$. The checked finite continuum superpositions obey
+\[
+ (\ii\gamma^0\partial_t+\ii c_{19}\gamma^a\partial_a-m)\psi=0.
+\]
+The mapped spatial defect remains for the exact native generator. The complex eight-coordinate cubical root has a commuting flavor involution giving projectors $(I\pm F)/2$ onto two exhaustive rank-four invariant sectors of zero intersection, each carrying the free Dirac operator. The sectors are not identified with electron and positron or physical species.
+\section{Centered evolution, density and current}
+For $d=\Delta t$ the exact scalar lattice recurrence obeys
+\[
+ f_k^{j+1}-2f_k^j+f_k^{j-1}=-d^2E_k^2 f_k^j,\quad
+ 4d^{-2}\sin^2(\Omega_d d/2)=E_k^2.
+\]
+The low real phase branch has $0\leq d^2E_k^2\leq4$. Strict interior conditions give the oscillatory stability region; endpoint degeneracies are not coercive stability for arbitrary initial data. Two-layer velocity reconstruction, same-readout centered defect and modified-energy invariants remain in the chain. As $d\to0$ the admitted low phase frequency tends to $E_k$, not the exact continuum spatial symbol.
+The Dirac density and current are $\rho_D=\psi^\dagger\psi$ and $j_D^a=c_{19}\psi^\dagger\alpha_a\psi$. For a single positive-frequency mode the normalized readout identifies positive native phase charge and Dirac density, and compares the literal C19 bond flux to the Dirac current with a vanishing long-wave remainder. In multi-momentum packets, pointwise interference terms differ; spatially integrated finite-periodic identities use character orthogonality to cancel mixed terms. See \path{normalized_density_is_positive_native_u1}, \path{periodic_integrated_positive_packet_charge_bridge}, and \path{periodic_integrated_positive_packet_current_bridge}. Mixed signed-frequency data are not generally a positive particle probability density. No measured charge or Born detection theorem follows.
+
+\section{Representation-level spin and covariant free observables}
+The expanded chain includes the cubical Lorentz algebra, generated transformations, spin-one-half spectrum and double-cover sign. The algebra applies to the derived free representation; exact ordinary Lorentz symmetry of raw finite-spacing dynamics is not claimed.
+Number eight real corner amplitudes by $(x,y,z)\in\{0,1\}^3$. Define
+\[
+ (Kf)(x,y,z)=(-1)^z f(x,1-y,1-z).
+\]
+Lean verifies $K^2=-I$ and commutation with parity and the three signed transport flips. For cyclic oriented products $P_0=\Gamma_1\Gamma_2$, $P_1=\Gamma_2\Gamma_0$, $P_2=\Gamma_0\Gamma_1$, put $T_j=-sP_j$. Because $[T_0,T_1]=-2s^2P_2$, requiring $[T_0,T_1]=T_2$ and nonzero $s$ uniquely sets $s=1/2$ and $T_j^2=-I/4$. The proved real-to-complex map in the negative-flavor frame,
+\[
+ \Phi f=(f_0-\ii f_3,\,f_5+\ii f_6,\,f_4-\ii f_7,\,-f_1-\ii f_2),
+\]
+has a checked inverse, takes $K$ to multiplication by $\ii$ and intertwines the native-oriented real Hamiltonian with the standard four-component free Hamiltonian. It transports derivatives at a given time in both directions, not nonlinear physical rotations. See \path{realCube_spin_half} and \path{realCube_dirac_trajectory_iff}.
+The downstream proof also includes covariant transformed spinors, bilinears, helicity, Gordon identities, spectral projectors, propagator residues, and a sixteen-channel Clifford/Fierz completeness identity with its finite-count normalization. The inherited Pauli--Lubanski square acts as $-3m^2/4$ on the stated mass shell. These are algebraic or continuum-free readout statements, not additional native interacting equations. The card identifies \path{lorentz_spin_half_from_native_action}, \path{complete_covariant_observables}, \path{covariant_observable_fierz_completeness}, and \path{covariant_observable_on_shell_pauli_lubanski_spin_half}.
+\section{Quaternionic commutant and compatible complex structures}
+Besides $K$, let $A$ be the signed $xy$ flip (sign from the output $y$ bit). Both commute with parity and all signed transport operators; $A^2=K^2=-I$ and $AK=-KA$. Every real-linear map commuting with the full free Hamiltonian family (independently varying mass and momentum) has a unique form
+\[
+ F=aI+bA+cK+dAK,\qquad a,b,c,d\in\R.
+\]
+Composition is quaternion multiplication. The proof isolates each generator, then propagates the image of the first corner impulse through the signed flips. Parity permits precisely four real coordinates; all commuting maps arise this way.
+A compatible complex structure is a commuting map squaring to $-I$. The vector part of its square is $2a(b,c,d)$. A real scalar cannot square to $-1$, so $a=0$; the scalar part enforces $b^2+c^2+d^2=1$. The structures form the sphere of purely imaginary unit quaternions. Every real cube has unique quaternion coefficients on its two corner generators; the sum of squared lengths is the native eight-coordinate Euclidean norm. For each fixed compatible unit $J$ a constant orthogonal frame intertwines $J$ with $K$ for the whole free Hamiltonian family, transporting derivative equations in both directions. A time-dependent frame introduces extra derivative terms outside this proof. No point of the sphere is invariant under all frame symmetries; specifying the oriented matrix entry selects $K$ as extra data. The declarations \path{cube_commutant_classification}, \path{cube_complex_sphere}, \path{cube_two_generators}, \path{cube_sphere_trajectory}, \path{cube_no_preferred_unit}, and \path{cube_oriented_entry} express this classification. It does not select physical orientation or derive local gauge interaction.
+\section{New spectral error and convergence theorem}
+The earlier edition treated finite sums and integrated charge/current identities. The new continuous-time positive-frequency result treats summably dominated families. Define
+\[
+ E(k)=\sqrt{361+K_{19}(k)},\quad E_*(k)=\sqrt{361+12|k|^2}.
+\]
+Both are at least 19; since $(E-E_*)(E+E_*)=R_{\rm space}(k)$,
+\[
+ |E-E_*|\leq40r^4/38,\qquad 0\leq r\leq1/2,\quad |k_a|\leq r.
+\]
+For coefficients $a,b$, common spatial phase $x$ and time $t$,
+\[
+ |ae^{\ii(x-Et)}-be^{\ii(x-E_*t)}|
+ \leq |a-b|+|b||t|40r^4/38.
+\]
+This follows by adding and subtracting one phase term and using $|e^{\ii u}-e^{\ii v}|\leq|u-v|$.
+Each fixed mode index enters a shrinking momentum band; no uniform band cutoff across all indices is required. Native and comparison amplitudes have a common summable envelope. Matching follows from fixed two-channel input coefficients and the normalized branch embedding. At bounded possibly varying observation times, dominated convergence controls the spectral sum difference for common even varying spatial phases. \path{positive_packet_convergence} verifies the native generator and actual comparison eigenstate, not imposed oscillators. It does not establish convergence for all square-integrable data, fixed nonzero physical momentum, centered finite time steps, or nonlinear backgrounds.
+
+\section{Global obstructions and physical limits}
+The exact global native squared transport is a nonnegative local bond sum. This does not make the continuum-oriented Clifford transport an exact local square root on the entire Brillouin zone. \path{free_fermion_no_global_exact_local_oriented_root} rules out the specified odd periodic factorization by an axial Brillouin-zone boundary witness. Odd periodic coefficients vanish there whereas exact native transport is nonzero. This is not a no-go theorem for all possible lattice operators. A dimensionless mass 19 does not choose a physical energy-conversion factor (\path{free_fermion_absolute_energy_scale_not_selected}).
+No nonlinear localized electron, physical flavor selection, electromagnetic interaction, charge calibration, magnetic moment, spin-statistics, general fixed-physical-scale finite-time Dirac convergence or experimental validation is established here. Other C19 cards report gauge, optical, and measurement constructions separately with their own limitations; they are not incorporated into the free Dirac claim.
+\section{Formal verification and version record}
+The verified \href{https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/lattice-dirac-derivation.yaml}{LeanPool project card} pins standalone source to
+\href{https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada}{3dea633b9ffa}. This revision cites the later owner commit
+\href{https://github.com/gpartin/LeanDiracDerivation/tree/6a6afda36147dd5a787dc027943e82d88efec9c5}{6a6afda36147}, whose full Lean proof workflow passed. Accepted \href{https://github.com/LeanPool/lean-pool/pull/1371}{PR 1371} provides quaternion classification; \href{https://github.com/LeanPool/lean-pool/pull/1396}{PR 1396} preserves reviewed adaptations; \href{https://github.com/LeanPool/lean-pool/pull/1443}{PR 1443} adds spectral and readout results. The prior edition used \path{e009e580f51e25c8d6184d74d5ea9a520000cf74}. The active import is:
+\begin{verbatim}
+import LeanDirac
+#check LeanDirac.complete_dirac_derivation
+#check LeanDirac.substrate_action_mode_to_free_dirac
+\end{verbatim}
+\begin{longtable}{p{.32\linewidth}p{.58\linewidth}}
+\toprule
+Stage & Declaration or certificate (namespace LeanDirac)\\\midrule
+\endhead
+Action & \path{substrate_action}, \path{substrate_action_variation}\\
+Normalization & \path{kinetic_metric_classification}, \path{equal_inherited_metric_forces_B_one}\\
+Hessian & \path{substrate_transverse_action_compatibility}, \path{periodic_modal_action_hessian}\\
+Readout and root & \path{substrate_action_mode_to_free_dirac}, \path{cubical_flavor_classification}\\
+Free equation & \path{complete_dirac_derivation}, \path{lorentz_spin_half_from_native_action}\\
+Observables & \path{complete_covariant_observables}, \path{covariant_observable_fierz_completeness}\\
+Real representation & \path{realCube_dirac_trajectory_iff}, \path{realCube_spin_half}\\
+Commutant & \path{cube_commutant_classification}, \path{cube_complex_sphere}\\
+Packet limit & \path{positive_packet_convergence}\\
+Obstructions & \path{free_fermion_no_global_exact_local_oriented_root}, \path{free_fermion_absolute_energy_scale_not_selected}\\
+\bottomrule
+\end{longtable}
+To reproduce the owner revision:
+\begin{verbatim}
+git clone https://github.com/gpartin/LeanDiracDerivation.git
+cd LeanDiracDerivation
+git checkout 6a6afda36147dd5a787dc027943e82d88efec9c5
+python scripts/verify_release.py
+lake build FieldBridge
+lake env lean FieldBridgeAudit.lean
+\end{verbatim}
+The verifier builds production facade and audit, rejects unfinished proofs and forbidden declarations, and checks compiled axiom dependencies against the standard allowance \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Lean 4.36.0 and dependencies are pinned in the manifest. This revision does not report a new proof build beyond the cited successful workflow.
+\subsection{Edition 3.0.0 changelog}
+\begin{itemize}
+\item Replaces the historical declared kinetic normalization and quartic production action with the current action, conditional equal-metric classification, and restricted compatibility theorem.
+\item Retains the free Dirac, finite spacing, time and density/current scope, including both cubical rank-four copies.
+\item Adds real-coordinate spin, quaternion commutant, compatible complex structures and scoped covariant observables.
+\item Adds summable positive-frequency spectral convergence and oriented-root and absolute-unit obstructions.
+\item Updates source pins and scope; the prior archive and its license remain unchanged.
+\end{itemize}
+G. D. Partin directed the mathematical program and reviewed the results. AI agents assisted Lean implementation, proof exploration, refactoring, verification and manuscript preparation. The LeanPool card records provenance. Independent scrutiny is welcome.
+\section{Related work and conclusion}
+The Dirac--Kahler and lattice-fermion literature established connections between incidence, differential forms and Clifford structure; lattice species multiplicity and locality are classical subjects. The two-copy classification does not claim to evade general lattice no-go theorems. The contribution is the explicit machine-checked route from one reciprocal lattice action to its selected free Dirac tangent, together with conditional normalization, representation classification, bounded errors and obstructions. It supplies a mathematical starting point for separate nonlinear and observational tests, not their physical completion.
+\begin{thebibliography}{9}
+\bibitem{dirac} P. A. M. Dirac, The quantum theory of the electron, Proc. R. Soc. Lond. A 117, 610--624 (1928). \href{https://doi.org/10.1098/rspa.1928.0023}{doi:10.1098/rspa.1928.0023}.
+\bibitem{nn} H. B. Nielsen and M. Ninomiya, A no-go theorem for regularizing chiral fermions, Phys. Lett. B 105, 219--223 (1981). \href{https://doi.org/10.1016/0370-2693(81)91026-1}{doi:10.1016/0370-2693(81)91026-1}.
+\bibitem{bj} P. Becher and H. Joos, The Dirac--Kahler equation and fermions on the lattice, Z. Phys. C 15, 343--365 (1982). \href{https://doi.org/10.1007/BF01614426}{doi:10.1007/BF01614426}.
+\bibitem{rabin} J. M. Rabin, Homology theory of lattice fermion doubling, Nuclear Phys. B 201, 315--332 (1982). \href{https://doi.org/10.1016/0550-3213(82)90434-5}{doi:10.1016/0550-3213(82)90434-5}.
+\bibitem{teixeira} F. L. Teixeira, Differential forms in lattice field theories: An overview, ISRN 487270 (2013). \href{https://doi.org/10.1155/2013/487270}{doi:10.1155/2013/487270}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28, 625--635 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, CPP (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{old} G. D. Partin, A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action, v2.0.0 (2026), \href{https://doi.org/10.5281/zenodo.24444104}{doi:10.5281/zenodo.24444104}.
+\end{thebibliography}
+\end{document}
+
