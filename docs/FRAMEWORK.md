@@ -62,8 +62,9 @@ U_{\chi\text{-spring}}=\sum_{(i,n)\in C19}
 U=U_{\rm local}+U_{\rm area}+U_{\chi\text{-spring}}.
 \]
 
-The C19 incidences are directed. `SubstrateAction.lean` defines these terms
-before importing any Dirac or spinor completion theorem.
+The C19 incidences are directed. `C19Core.Action` defines these terms;
+`SubstrateAction.lean` imports that action before any Dirac or spinor
+completion theorem. LeanDirac does not define a second production action.
 
 This action differs globally from the compact quartic reference action in
 `NativeAction.lean`: the current radial well has sixth power and the current

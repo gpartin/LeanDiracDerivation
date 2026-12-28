@@ -36,8 +36,9 @@ LeanDirac.substrate_action_mode_to_free_dirac :
   LeanDirac.SubstrateActionModeToFreeDirac
 ```
 
-The theorem starts from the action defined in `LeanDirac/SubstrateAction.lean`,
-uses the first variation derived in `LeanDirac/SubstrateActionVariation.lean`,
+The theorem starts from `C19Core.Action`, imported through
+`LeanDirac/SubstrateAction.lean`, and uses the first variation from
+`C19Core.Variation`, bridged in `LeanDirac/SubstrateActionVariation.lean`,
 and reaches the covariant free Dirac residual with an explicit C19 spatial
 remainder bound. No Dirac matrix, spinor equation, or measured electron mass
 is an input to the substrate action.
