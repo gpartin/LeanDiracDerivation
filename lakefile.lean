@@ -10,4 +10,4 @@ lean_lib LeanDiracAudit
 
 lean_lib FieldBridge
 
-require C19Core from git "https://github.com/gpartin/C19Core.git" @ "6e13055f085dd4d867eaabdab9ec70e44fb68b7c"
+require C19Core from git "https://github.com/gpartin/C19Core.git" @ "0604380407f4bf6806e378802ae226bcc0826383"
