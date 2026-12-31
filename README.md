@@ -1,6 +1,6 @@
 ## Shared C19 foundation
 
-This branch targets Lean 4.36.0. Lake pins C19Core for the field types, geometry,
+This branch targets Lean 4.37.0. Lake pins C19Core for the field types, geometry,
 substrate action, differential, variation and stencil. The public LeanDirac
 imports continue to work. The historical reference potential remains here.
 Run `python scripts/verify_release.py` for the Dirac audit. Separately run
