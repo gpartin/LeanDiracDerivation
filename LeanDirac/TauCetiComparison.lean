@@ -134,6 +134,7 @@ theorem both_native_hamiltonians (m px py pz : ℂ) (w : WeylCell) :
   have h := hamiltonian_eq m px py pz (fromWeyl w)
   rw [to_from] at h
   rw [h, from_to]
+  exact ⟨rfl, rfl⟩
 
 /-- Independent imported gamma residual, with native continuum speed. -/
 def externalResidual (m : ℝ) (w dt : WeylCell) (dx : Fin 3 → WeylCell) : WeylCell :=
