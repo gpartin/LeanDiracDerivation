@@ -15,6 +15,9 @@ public import LeanDirac.SpectralTails
 public import LeanDirac.PhyslibComparison
 public import LeanDirac.TauCetiComparison
 public import LeanDirac.Zitterbewegung
+public import LeanDirac.PhaseHarmonyAndVelocityVariance
+public import LeanDirac.FiniteStepPacketRecovery
+public import LeanDirac.ZitterProjectiveCycle
 
 @[expose] public section
 
