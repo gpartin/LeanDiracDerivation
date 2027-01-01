@@ -74,3 +74,43 @@ gates. The present endpoint is the free linearized Dirac result.
 [SpectralTails](../LeanDirac/SpectralTails.lean) compares the continuous-time positive transverse C19 generator at mass 19 with its positive free Dirac counterpart. It checks the native generator and comparison eigenvector and bounds the frequency error by 40 r⁴/38 for components bounded by r ≤ 1/2. The component error adds the initial amplitude difference to the phase budget.
 
 For the series result each fixed mode enters the long-wave regime under refinement. Both sets of readout amplitudes must admit a common summable majorant. The proof derives the component match from fixed two-channel input coefficients. Dominated convergence then controls the whole series for any bounded sequence of observation times and any common spatial phases. The comparison uses corresponding shrinking native momenta. It does not prove convergence for every square-integrable datum at fixed nonzero physical momentum, for the centered time step, or for nonlinear backgrounds.
+
+
+## Recovered historical finite packets and free transport identities
+
+[FiniteStepPacketRecovery](../LeanDirac/FiniteStepPacketRecovery.lean) recovers
+the historical finite coherent packet result on the current tangent action:
+actual stable native characteristic amplitudes obey the committed recurrence,
+and finite-mode phase errors retain the separate temporal angular-frequency
+mismatch, the spatial long-wave bound, and the initial readout difference.
+The same phase multiplier conserves the integrated tangent-chart density and
+current; abstract finite orthonormal character frames remain mathematical
+comparisons, not a claim that every finite group realizes the native lattice.
+The result is for prepared free modes, not general nonlinear dynamics or exact
+finite-spacing Dirac evolution.
+
+[PhaseHarmonyAndVelocityVariance](../LeanDirac/PhaseHarmonyAndVelocityVariance.lean)
+recovers the plane phase rate along the current-derived free tangent transport:
+E minus k dot v equals 19 squared divided by E (the Hamiltonian momentum is
+p = c k). The dimensionless rate relative to the rest phase is 19/E and is the
+special-relativistic square-root speed factor in this continuum chart. For
+any nonzero positive-energy eigenspinor with nonzero momentum, the same
+Hamiltonian-derived longitudinal velocity expectation has variance equal to
+c squared times this phase-rate ratio squared, and its normalized RMS is the
+same ratio. This is an operator expectation, not a classical trajectory or
+an independent physical clock observation.
+
+[ZitterProjectiveCycle](../LeanDirac/ZitterProjectiveCycle.lean) recovers the
+coherent rest two-branch projective sign/return at the beat period: one cycle
+negates the spinor, two return it, while density, current and integrated
+position readout repeat after one. It compares the two cubical copies'
+2-pi and 4-pi endpoint signs and distinguishes spatial spin from the time
+Hamiltonian. This does not identify the generators, establish a localized
+physical electron, predict its spin origin, or make an SI-period claim.
+
+The original proof checkpoints are immutable historical source references:
+DIRAC-019/020 [5cc58423](https://github.com/gpartin/LeanDiracDerivation/tree/5cc58423edf7697a9a60df6aac32bb28f9508427),
+DIRAC-023 [c4b7a9c](https://github.com/gpartin/LeanDiracDerivation/tree/c4b7a9c4b46dbf0ab0f199cc02bdef2f5e3bcf36),
+DIRAC-024 [45e9d4c](https://github.com/gpartin/LeanDiracDerivation/tree/45e9d4cfc86c7697a433573d3f8b672a9abe4793), and
+DIRAC-025 [54ce792](https://github.com/gpartin/LeanDiracDerivation/tree/54ce7925832a1596adbbff6e1b65ac613c9dca96).
+The recovery uses the current action proofs, not the old action implementation.
