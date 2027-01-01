@@ -38,7 +38,7 @@ def fromWeyl (w : WeylCell) : CubicalCell4 :=
 
 theorem from_to (z : CubicalCell4) : fromWeyl (toWeyl z) = z := by
   funext j
-  fin_cases j <;> simp [fromWeyl, toWeyl] <;> ring
+  fin_cases j <;> simp [fromWeyl, toWeyl]
 
 theorem to_from (w : WeylCell) : toWeyl (fromWeyl w) = w := by
   funext j
@@ -84,6 +84,56 @@ theorem gamma_space (a : Fin 3) (z : CubicalCell4) :
       norm_num [Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Fin.sum_univ_two,
         Matrix.fromBlocks, toWeyl, cubicalGammaSpace, cubicalGammaTime, cubicalAlpha,
         cubicalStandardBeta, cubicalStandardAlphaZ] <;> ring
+
+/-- Imported Hamiltonian written in the independent Weyl gamma matrices. -/
+def externalHamiltonian (m px py pz : ℂ) (w : WeylCell) : WeylCell :=
+  (TauCeti.diracGamma 0).mulVec (fun j => m * w j +
+    px * (TauCeti.diracGamma 2).mulVec w j +
+    py * (TauCeti.diracGamma 3).mulVec w j +
+    pz * (TauCeti.diracGamma 1).mulVec w j)
+
+/-- The native Hamiltonian intertwines with the imported gamma product on
+every four-component vector, without assuming an energy eigenstate. -/
+theorem hamiltonian_eq (m px py pz : ℂ) (z : CubicalCell4) :
+    externalHamiltonian m px py pz (toWeyl z) =
+      toWeyl (cubicalStandardHamiltonian m px py pz z) := by
+  unfold externalHamiltonian
+  have h0 := gamma_space 0 z
+  have h1 := gamma_space 1 z
+  have h2 := gamma_space 2 z
+  change (TauCeti.diracGamma 2).mulVec (toWeyl z) = _ at h0
+  change (TauCeti.diracGamma 3).mulVec (toWeyl z) = _ at h1
+  change (TauCeti.diracGamma 1).mulVec (toWeyl z) = _ at h2
+  rw [h0, h1, h2]
+  let r : CubicalCell4 := fun j => m * z j + px * cubicalGammaSpace 0 z j +
+    py * cubicalGammaSpace 1 z j + pz * cubicalGammaSpace 2 z j
+  have hr : (fun j => m * toWeyl z j +
+      px * toWeyl (cubicalGammaSpace 0 z) j +
+      py * toWeyl (cubicalGammaSpace 1 z) j +
+      pz * toWeyl (cubicalGammaSpace 2 z) j) = toWeyl r := by
+    funext j
+    rcases j with i | i <;> fin_cases i <;> simp [toWeyl, r]
+    all_goals ring
+  rw [hr, gamma_time]
+  congr 1
+  funext j
+  fin_cases j <;>
+    simp [r, cubicalStandardHamiltonian, cubicalStandardSpatial, cubicalGammaSpace,
+      cubicalGammaTime, cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
+      cubicalStandardAlphaY, cubicalStandardAlphaZ]
+  all_goals ring
+
+/-- Each of the exhaustive native cube copies intertwines with the same
+imported four-component Hamiltonian, on every Weyl vector. -/
+theorem both_native_hamiltonians (m px py pz : ℂ) (w : WeylCell) :
+    cubicalNativeHamiltonian m px py pz (cubicalDiracEmbedPlus (fromWeyl w)) =
+      cubicalDiracEmbedPlus (fromWeyl (externalHamiltonian m px py pz w)) ∧
+    cubicalNativeHamiltonian m px py pz (cubicalDiracEmbedMinus (fromWeyl w)) =
+      cubicalDiracEmbedMinus (fromWeyl (externalHamiltonian m px py pz w)) := by
+  rw [cubical_hamiltonian_intertwines_plus, cubical_hamiltonian_intertwines_minus]
+  have h := hamiltonian_eq m px py pz (fromWeyl w)
+  rw [to_from] at h
+  rw [h, from_to]
 
 /-- Independent imported gamma residual, with native continuum speed. -/
 def externalResidual (m : ℝ) (w dt : WeylCell) (dx : Fin 3 → WeylCell) : WeylCell :=

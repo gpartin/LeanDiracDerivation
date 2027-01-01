@@ -70,3 +70,5 @@ public import LeanDirac.TauCetiComparison
 #print axioms LeanDirac.TauCetiComparison.positive_slash
 #print axioms LeanDirac.TauCetiComparison.two_native_copies_shell
 #print axioms LeanDirac.TauCetiComparison.moving_native_witness
+#print axioms LeanDirac.TauCetiComparison.hamiltonian_eq
+#print axioms LeanDirac.TauCetiComparison.both_native_hamiltonians

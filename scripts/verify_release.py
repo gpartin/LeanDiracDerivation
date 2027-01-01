@@ -213,6 +213,7 @@ def check_axiom_output(output: str) -> None:
         "LeanDirac.TauCetiComparison.finite_native_fields",
         "LeanDirac.TauCetiComparison.positive_slash",
         "LeanDirac.TauCetiComparison.two_native_copies_shell",
+        "LeanDirac.TauCetiComparison.both_native_hamiltonians",
         "LeanDirac.TauCetiComparison.moving_native_witness",
     ]
     for declaration in required:
