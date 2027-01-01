@@ -215,6 +215,11 @@ def check_axiom_output(output: str) -> None:
         "LeanDirac.TauCetiComparison.two_native_copies_shell",
         "LeanDirac.TauCetiComparison.both_native_hamiltonians",
         "LeanDirac.TauCetiComparison.moving_native_witness",
+        "LeanDirac.Zitterbewegung.periodic_rest_action",
+        "LeanDirac.Zitterbewegung.trajectory_derivative",
+        "LeanDirac.Zitterbewegung.velocity_cross_term",
+        "LeanDirac.Zitterbewegung.position_derivative",
+        "LeanDirac.Zitterbewegung.frequency_and_amplitude",
     ]
     for declaration in required:
         check(declaration in output, f"audit reports {declaration}")

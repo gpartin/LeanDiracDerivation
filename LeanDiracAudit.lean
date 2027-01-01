@@ -16,6 +16,7 @@ public import LeanDirac.ReviewedIdentities
 public import LeanDirac.SpectralTails
 public import LeanDirac.PhyslibComparison
 public import LeanDirac.TauCetiComparison
+public import LeanDirac.Zitterbewegung
 
 @[expose] public section
 
@@ -72,3 +73,12 @@ public import LeanDirac.TauCetiComparison
 #print axioms LeanDirac.TauCetiComparison.moving_native_witness
 #print axioms LeanDirac.TauCetiComparison.hamiltonian_eq
 #print axioms LeanDirac.TauCetiComparison.both_native_hamiltonians
+
+#print axioms LeanDirac.Zitterbewegung.periodic_rest_action
+#print axioms LeanDirac.Zitterbewegung.rest_eigenbranches
+#print axioms LeanDirac.Zitterbewegung.density_one
+#print axioms LeanDirac.Zitterbewegung.pure_branch_currents_zero
+#print axioms LeanDirac.Zitterbewegung.trajectory_derivative
+#print axioms LeanDirac.Zitterbewegung.velocity_cross_term
+#print axioms LeanDirac.Zitterbewegung.position_derivative
+#print axioms LeanDirac.Zitterbewegung.frequency_and_amplitude
