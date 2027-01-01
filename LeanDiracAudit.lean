@@ -14,6 +14,7 @@ public import LeanDirac.ComplexStructureSelection
 public import LeanDirac.FiniteFramePairing
 public import LeanDirac.ReviewedIdentities
 public import LeanDirac.SpectralTails
+public import LeanDirac.PhyslibComparison
 
 @[expose] public section
 
@@ -57,3 +58,6 @@ public import LeanDirac.SpectralTails
 #print axioms LeanDirac.tangent_eigenstate
 #print axioms LeanDirac.oscillation_band
 #print axioms LeanDirac.positive_packet_convergence
+
+#print axioms LeanDirac.PhyslibComparison.positive_slash
+#print axioms LeanDirac.PhyslibComparison.finite_native_fields
