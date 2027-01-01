@@ -25,6 +25,14 @@
   spacing.
 - Downstream theorems establish scoped Lorentz, spin-one-half, spectral,
   free-spinor, bilinear, helicity, Gordon, and propagator identities.
+- The restored free-sector zitterbewegung calculation uses the current native
+  rest-mode spectral readout: coherent positive/negative-energy evolution has
+  density one and axial current `sqrt(12) cos(38 t)`; either pure branch has
+  zero current. Its integrated readout has amplitude `sqrt(12)/38`, half the
+  native reduced Compton length. It is an expectation-value result, not a
+  measured or localized electron trajectory. The earlier historical proof
+  used a superseded action, and the old projective spin-cycle result is not
+  reinstated by this module.
 
 ## Interpretation
 

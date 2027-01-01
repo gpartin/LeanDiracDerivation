@@ -14,6 +14,7 @@ public import LeanDirac.ReviewedIdentities
 public import LeanDirac.SpectralTails
 public import LeanDirac.PhyslibComparison
 public import LeanDirac.TauCetiComparison
+public import LeanDirac.Zitterbewegung
 
 @[expose] public section
 
