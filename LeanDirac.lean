@@ -12,6 +12,7 @@ public import LeanDirac.ComplexStructureSelection
 public import LeanDirac.FiniteFramePairing
 public import LeanDirac.ReviewedIdentities
 public import LeanDirac.SpectralTails
+public import LeanDirac.PhyslibComparison
 
 @[expose] public section
 
