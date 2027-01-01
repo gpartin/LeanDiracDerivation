@@ -68,7 +68,7 @@ theorem rest_eigenbranches (t : ℝ) :
        (fun j => -(chi0 : ℂ) * negativeBranch t j) := by
   constructor <;> funext j <;> fin_cases j <;>
     simp [cubicalStandardHamiltonian, cubicalStandardSpatial,
-      cubicalStandardBeta, positiveBranch, negativeBranch] <;> ring
+      cubicalStandardBeta, positiveBranch, negativeBranch]
 
 theorem density_one (t : ℝ) : cubicalCell4Density (coherentState t) = 1 := by
   simp [cubicalCell4Density, coherentState, positiveBranch, negativeBranch,
@@ -145,8 +145,7 @@ theorem trajectory_derivative (t : ℝ) (j : Fin 4) :
   constructor <;> fin_cases j <;>
     simp [coherentState, positiveBranch, negativeBranch, cubicalStandardHamiltonian,
       cubicalStandardSpatial, cubicalStandardBeta, Complex.mul_re, Complex.mul_im] <;>
-    first | exact hc | exact hs | exact hs.neg |
-      exact hasDerivAt_const t 0 |
+    first | exact hasDerivAt_const t 0 |
       (apply hc.congr_deriv; ring) |
       (apply hs.congr_deriv; ring) |
       (apply hs.neg.congr_deriv; ring)
@@ -157,8 +156,14 @@ theorem position_derivative (t : ℝ) : HasDerivAt positionReadout (velocity t) 
   have h := ((hasDerivAt_const_mul (x := t) (2 * chi0)).sin).const_mul
     (c19ContinuumSpeed / (2 * chi0))
   apply h.congr_deriv
-  have hmass : (2 * chi0 : ℝ) ≠ 0 := by norm_num [chi0]
-  field_simp [hmass] <;> ring
+  calc
+    c19ContinuumSpeed / (2 * chi0) *
+        (Real.cos (2 * chi0 * t) * (2 * chi0)) =
+      (c19ContinuumSpeed / (2 * chi0) * (2 * chi0)) *
+        Real.cos (2 * chi0 * t) := by ring
+    _ = c19ContinuumSpeed * Real.cos (2 * chi0 * t) := by
+      rw [show c19ContinuumSpeed / (2 * chi0) * (2 * chi0) =
+        c19ContinuumSpeed by norm_num [chi0]]
 
 theorem frequency_and_amplitude :
     2 * chi0 = 38 ∧ c19ContinuumSpeed / (2 * chi0) = Real.sqrt 12 / 38 ∧
@@ -167,7 +172,7 @@ theorem frequency_and_amplitude :
   · norm_num [chi0, c19ContinuumSpeed]
   · unfold freeFermionNativeComptonLength
     have hmass : chi0 ≠ 0 := by norm_num [chi0]
-    field_simp [hmass] <;> ring
+    field_simp [hmass]
 
 end
 end LeanDirac.Zitterbewegung
