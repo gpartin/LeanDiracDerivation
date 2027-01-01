@@ -34,8 +34,7 @@ theorem gamma_time (z : CubicalCell4) :
   funext j
   fin_cases j <;>
     norm_num [Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_succ,
-      Matrix.cons_val_two, Matrix.cons_val_three, cubicalGammaTime, cubicalStandardBeta] <;>
-    ring
+      Matrix.cons_val_two, Matrix.cons_val_three, cubicalGammaTime, cubicalStandardBeta]
 
 theorem gamma_space (a : Fin 3) (z : CubicalCell4) :
     (externalGamma (Sum.inr a)).mulVec z = cubicalGammaSpace a z := by
@@ -46,7 +45,7 @@ theorem gamma_space (a : Fin 3) (z : CubicalCell4) :
     norm_num [Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_succ,
       Matrix.cons_val_two, Matrix.cons_val_three, cubicalGammaSpace, cubicalGammaTime,
       cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> first | ring | simp
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> ring_nf <;> simp
 
 /-- Imported upper-index gamma matrices reproduce the native covariant
 derivative residual, including the speed factor on the spatial derivatives. -/
