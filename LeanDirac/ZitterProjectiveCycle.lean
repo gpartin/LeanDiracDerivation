@@ -39,7 +39,7 @@ theorem period_pos : 0 < period := by
 theorem period_eq_two_pi_over_gap : period = 2 * Real.pi / (2 * chi0) := by
   unfold period
   have h : chi0 ≠ 0 := by norm_num [chi0]
-  field_simp [h] <;> ring
+  field_simp [h]
 
 theorem one_cycle_negates (t : ℝ) :
     coherentState (t + period) = fun j => -coherentState t j := by
@@ -129,7 +129,7 @@ theorem one_cycle_not_state_return (t : ℝ) :
     exact Complex.ext (by simpa using hre) (by simpa using him)
   have hd := density_one t
   rw [hz] at hd
-  simp [cubicalCell4Density, Fin.sum_univ_succ] at hd
+  simp [cubicalCell4Density] at hd
 
 /-- The spatial generator on the two selected rest branches has the same
 spin eigenvalue, while the rest Hamiltonian gives opposite energies

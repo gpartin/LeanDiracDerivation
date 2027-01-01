@@ -69,14 +69,6 @@ theorem normalized_finite_fourier_basis_orthonormal
     exact_mod_cast (Fintype.card_ne_zero : Fintype.card G ≠ 0)
   field_simp [hcard]
 
-def finiteFourierSpatialFrame
-    (G : Type) [AddCommGroup G] [Fintype G] :
-    FiniteSpatialFrame (AddChar G ℂ) G := by
-  classical
-  exact
-    { basis := normalizedFiniteFourierBasis
-      orthonormal := normalized_finite_fourier_basis_orthonormal }
-
 /-! The spatial character and the momentum carried by a positive-frequency
 mode must be the same label.  The following construction closes that bridge
 rather than silently pairing an arbitrary orthonormal basis vector with an
@@ -286,8 +278,9 @@ theorem cell4_spatial_synthesis_current_parseval
 def finiteFourierSpatialFrame
     (G : Type) [AddCommGroup G] [Fintype G] : FiniteSpatialFrame (AddChar G ℂ) G := by
   classical
-  exact { basis := normalizedFiniteFourierBasis,
-    orthonormal := normalized_finite_fourier_basis_orthonormal }
+  exact
+    { basis := normalizedFiniteFourierBasis
+      orthonormal := normalized_finite_fourier_basis_orthonormal }
 
 theorem complex_unit_phase_power_error
     (first second : ℂ) (step : ℕ)
@@ -344,7 +337,7 @@ theorem native_angular_gap (dt : ℝ) (k : LatticeMomentum) (r : ℝ)
         |uniformVacuumModalFrequency 19 k - tangentEnergy k| := by
       exact abs_sub_le (uniformVerletAngularFrequency 19 dt k)
         (uniformVacuumModalFrequency 19 k) (tangentEnergy k)
-    _ ≤ _ := add_le_add_left (free_phase_gap k r hr hb hs) _
+    _ ≤ _ := add_le_add (le_refl _) (free_phase_gap k r hr hb hs)
 
 /-- One exact native characteristic step compared with the continuum branch. -/
 theorem native_root_step_error (dt : ℝ) (k : LatticeMomentum) :
@@ -396,8 +389,8 @@ theorem native_mode_component_error (dt : ℝ) (k : LatticeMomentum)
   rw [norm_mul,norm_mul,show ‖x‖ = 1 by
       simp [x,norm_pow,uniform_verlet_characteristic_root_norm],one_mul]
   rw [mul_comm ‖x-y‖ ‖b‖]
-  exact add_le_add_left (mul_le_mul_of_nonneg_left
-    (native_phase_finite_step_error dt k n r hr hb hs) (norm_nonneg _)) _
+  exact add_le_add (le_refl _) (mul_le_mul_of_nonneg_left
+    (native_phase_finite_step_error dt k n r hr hb hs) (norm_nonneg b))
 
 /-- Coherent finite Fourier synthesis, valid for any explicit finite frame.
 Take the actual periodic C19 character basis and momentum labels for native use. -/

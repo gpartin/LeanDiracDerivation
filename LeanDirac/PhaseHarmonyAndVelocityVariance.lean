@@ -67,8 +67,8 @@ theorem positive_readout_current_is_group_velocity
 
 private theorem tangent_energy_gap (k : LatticeMomentum) :
     c19ContinuumSpeed ^ 2 * (∑ j, k j ^ 2) = tangentEnergy k ^ 2 - 19 ^ 2 := by
-  simp only [Fin.sum_univ_succ]
-  nlinarith [tangent_square_continuum k]
+  simp [Fin.sum_univ_succ]
+  linear_combination -(tangent_square_continuum k)
 
 /-- A plane-wave phase sampled along the current-derived group transport. -/
 def transportPhaseRate (k : LatticeMomentum) : ℝ :=
@@ -133,7 +133,6 @@ theorem transport_clock_ratio_square (k : LatticeMomentum) :
       c19ContinuumSpeed ^ 2 * (∑ j, k j ^ 2) / tangentEnergy k ^ 2 := by
     simp [transportSpeedSq, groupVelocity, Fin.sum_univ_succ]
     field_simp [hc, he]
-    ring
   rw [transport_clock_ratio_eq_mass_div_energy, hv, tangent_energy_gap]
   field_simp [he]
   ring
@@ -261,7 +260,6 @@ theorem longitudinal_mean_on_positive_eigenstate (k : LatticeMomentum) (hk : k �
             (momentumMagnitude k * tangentEnergy k) := by
         simp [momentumDirection, groupVelocity, Fin.sum_univ_succ]
         field_simp [hr, he]
-        ring
       _ = _ := by rw [← hs]; field_simp [hr, he]
   unfold longitudinalMean longitudinalCurrent
   simp only [current_of_tangent_eigenstate k z heigen, ← mul_assoc]
