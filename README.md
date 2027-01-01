@@ -152,3 +152,17 @@ artifacts. Independent expert physics review remains welcome.
 
 Lean source is available under the MIT license. See `LICENSE`, `LICENSING.md`,
 `CITATION.cff`, and [docs/RELATED_WORK.md](docs/RELATED_WORK.md).
+
+### Independent Tau Ceti free-sector comparison
+
+`LeanDirac/TauCetiComparison.lean` uses the independent
+[Tau Ceti Dirac matrices](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/LinearAlgebra/CliffordAlgebra/Dirac/ThreeOne.lean)
+at the pinned Lean 4.37.0 revision. The reversible map of native standard
+coordinates (upper, lower) to (upper + lower, upper - lower) intertwines
+the imported time gamma and all three spatial gammas, with spatial index
+order (2,3,1). The exact native finite reconstruction has zero independent
+gamma residual; both native cube sectors share the imported free on-shell
+momentum equation, including a nonzero moving readout. This comparison
+requires no Physlib declaration, though the separate Physlib bridge is
+retained. It does not establish interacting fermions, exact finite-spacing
+Lorentz covariance, or physical electron localization.
