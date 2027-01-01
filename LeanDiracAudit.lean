@@ -15,6 +15,7 @@ public import LeanDirac.FiniteFramePairing
 public import LeanDirac.ReviewedIdentities
 public import LeanDirac.SpectralTails
 public import LeanDirac.PhyslibComparison
+public import LeanDirac.TauCetiComparison
 
 @[expose] public section
 
@@ -61,3 +62,11 @@ public import LeanDirac.PhyslibComparison
 
 #print axioms LeanDirac.PhyslibComparison.positive_slash
 #print axioms LeanDirac.PhyslibComparison.finite_native_fields
+
+#print axioms LeanDirac.TauCetiComparison.gamma_time
+#print axioms LeanDirac.TauCetiComparison.gamma_space
+#print axioms LeanDirac.TauCetiComparison.finite_native_fields
+#print axioms LeanDirac.TauCetiComparison.positive_phase_preimage
+#print axioms LeanDirac.TauCetiComparison.positive_slash
+#print axioms LeanDirac.TauCetiComparison.two_native_copies_shell
+#print axioms LeanDirac.TauCetiComparison.moving_native_witness

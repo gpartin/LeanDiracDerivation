@@ -3,6 +3,18 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "type": "git",
       "url": "https://github.com/leanprover-community/physlib.git",
       "rev": "1086452ebb02c5a1390630040c8ccf2f857d510e",

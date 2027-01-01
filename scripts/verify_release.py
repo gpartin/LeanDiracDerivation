@@ -210,6 +210,10 @@ def check_axiom_output(output: str) -> None:
     required = [
         "LeanDirac.substrate_action_mode_to_free_dirac",
         "LeanDirac.complete_dirac_derivation",
+        "LeanDirac.TauCetiComparison.finite_native_fields",
+        "LeanDirac.TauCetiComparison.positive_slash",
+        "LeanDirac.TauCetiComparison.two_native_copies_shell",
+        "LeanDirac.TauCetiComparison.moving_native_witness",
     ]
     for declaration in required:
         check(declaration in output, f"audit reports {declaration}")
