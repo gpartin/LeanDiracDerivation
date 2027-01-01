@@ -46,7 +46,7 @@ theorem gamma_space (a : Fin 3) (z : CubicalCell4) :
     norm_num [Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_succ,
       Matrix.cons_val_two, Matrix.cons_val_three, cubicalGammaSpace, cubicalGammaTime,
       cubicalAlpha, cubicalStandardBeta, cubicalStandardAlphaX,
-      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> ring
+      cubicalStandardAlphaY, cubicalStandardAlphaZ] <;> first | ring | simp
 
 /-- Imported upper-index gamma matrices reproduce the native covariant
 derivative residual, including the speed factor on the spatial derivatives. -/
@@ -59,12 +59,13 @@ def externalResidual (m : ℝ) (z dt : CubicalCell4)
 
 theorem residual_eq (m : ℝ) (z dt : CubicalCell4) (dx : Fin 3 → CubicalCell4) :
     externalResidual m z dt dx = cubicalCovariantDiracResidual m z dt dx := by
-  simp only [externalResidual, gamma_time, gamma_space, cubicalCovariantDiracResidual]
+  unfold externalResidual cubicalCovariantDiracResidual
+  simp_rw [gamma_time, gamma_space]
 
 /-- The native finite Fourier reconstruction, not an assumed external
 solution, satisfies the residual expressed in the independently defined
 Physlib gamma matrices. -/
-theorem finite_native_fields {Mode : Type*} [Fintype Mode] (momentum : Mode → LatticeMomentum)
+theorem finite_native_fields {Mode : Type} [Fintype Mode] (momentum : Mode → LatticeMomentum)
     (phase : Mode → UniformTwoChannelPhase) (site : InfiniteCubicSite) :
     externalResidual chi0
         (finiteDiracField chi0 momentum phase site)
@@ -83,8 +84,8 @@ theorem slash_apply (k : Lorentz.Vector) (z : CubicalCell4) :
   rw [Fermion.Dirac.Slash.slash_eq_sum, Matrix.sum_mulVec]
   funext j
   simp only [Fintype.sum_sum_type, Fin.sum_univ_one, Matrix.smul_mulVec,
-    Finset.sum_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    minkowskiMatrix.inl_0_inl_0, minkowskiMatrix.inr_i_inr_i, one_mul, neg_one_mul,
+    Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
+    minkowskiMatrix.inl_0_inl_0, minkowskiMatrix.inr_i_inr_i, one_mul,
     Complex.ofReal_neg, gamma_time, gamma_space, neg_mul, Finset.sum_neg_distrib,
     sub_eq_add_neg]
 
@@ -122,7 +123,8 @@ theorem positive_slash (k : Lorentz.Vector) (q : UniformCell2)
   have hh := normalized_positive_frequency_is_energy_eigenstate chi0
     (k (Sum.inl 0)) (k (Sum.inr 0)) (k (Sum.inr 1)) (k (Sum.inr 2)) hd hshell q
   change cubicalStandardHamiltonian (chi0 : ℂ) (k (Sum.inr 0) : ℂ)
-    (k (Sum.inr 1) : ℂ) (k (Sum.inr 2) : ℂ) (positiveReadout k q) = _ at hh
+    (k (Sum.inr 1) : ℂ) (k (Sum.inr 2) : ℂ) (positiveReadout k q) =
+      (fun j => (k (Sum.inl 0) : ℂ) * positiveReadout k q j) at hh
   rw [slash_apply]
   have h0 := congrFun hh 0
   have h1 := congrFun hh 1
